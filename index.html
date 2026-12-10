@@ -378,7 +378,7 @@
   .yv-date{ color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; padding-top:1px; }
   .yv-holidays{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
   .yv-empty{ padding:18px; color:var(--muted); font-size:.9rem; }
-  .weekrow[hidden], .cal-grid[hidden], .selected-strip[hidden], .year-view[hidden], .today-alert[hidden], .followed-export[hidden]{ display:none !important; }
+  .weekrow[hidden], .cal-grid[hidden], .selected-strip[hidden], .year-view[hidden], .today-alert[hidden], .followed-export[hidden], .push-form[hidden], .push-actions[hidden]{ display:none !important; }
 
   /* ---- keresési találatok ---- */
   #search-result .sr-label{ display:block; margin-bottom:6px; }
@@ -404,6 +404,21 @@
   .followed-export label{ display:flex; align-items:center; gap:8px; min-height:28px; }
   .followed-export input{ accent-color:var(--accent); width:18px; height:18px; }
   .fe-btn{ align-self:flex-start; background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
+
+  /* ---- értesítések ---- */
+  .push-card p{ margin:0 0 8px; font-size:.85rem; line-height:1.45; }
+  .push-card .push-note{ color:var(--muted); font-size:.8rem; }
+  .push-form{ display:flex; flex-direction:column; gap:2px; margin:4px 0 8px; font-size:.88rem; }
+  .push-form label{ display:flex; align-items:center; gap:10px; min-height:36px; }
+  .push-form input[type=checkbox]{ accent-color:var(--accent); width:20px; height:20px; flex:none; }
+  .push-times{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:4px; }
+  .push-times label{ gap:6px; }
+  .push-times select{ font:inherit; font-size:.88rem; min-height:36px; padding:4px 8px; border-radius:8px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink); }
+  .push-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .push-actions .fe-btn{ min-height:40px; }
+  .push-status{ min-height:1.2em; font-size:.84rem; font-weight:600; }
+  .push-status:empty{ display:none; }
 
   footer{
     margin-top:22px; font-size:.78rem; color:var(--muted); text-align:center;
@@ -513,6 +528,30 @@
           <button type="button" class="fe-btn" id="followed-export-btn">Naptárba (.ics)</button>
         </div>
       </div>
+
+      <div class="card push-card" id="push-card">
+        <h2>Értesítések</h2>
+        <p>Értesítést kaphatsz a telefonodra vagy a gépedre akkor is, ha az oldal nincs megnyitva. Egy időpontban egyetlen, összevont üzenet érkezik.</p>
+        <div class="push-form" id="push-form">
+          <label><input type="checkbox" data-pref="kovetettAznap" checked> Követett névnapok aznap reggel</label>
+          <label><input type="checkbox" data-pref="kovetettElozo"> Követett névnapok előző este</label>
+          <label><input type="checkbox" data-pref="napiNevek"> Mai névnapok minden reggel</label>
+          <label><input type="checkbox" data-pref="munkaszunet"> Munkaszüneti napok előző este</label>
+          <label><input type="checkbox" data-pref="katolikus"> Katolikus ünnepek aznap reggel</label>
+          <label><input type="checkbox" data-pref="emlek"> Emléknapok és gyásznapok aznap reggel</label>
+          <div class="push-times">
+            <label>Reggel <select id="push-reggel"><option value="6">6:00</option><option value="7" selected>7:00</option><option value="8">8:00</option><option value="9">9:00</option><option value="10">10:00</option><option value="11">11:00</option></select></label>
+            <label>Este <select id="push-este"><option value="17">17:00</option><option value="18" selected>18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option></select></label>
+          </div>
+        </div>
+        <p class="push-status" id="push-status" role="status" aria-live="polite"></p>
+        <div class="push-actions" id="push-actions">
+          <button type="button" class="fe-btn" id="push-on">Értesítések bekapcsolása</button>
+          <button type="button" class="share-btn" id="push-test" hidden>Próbaértesítés</button>
+          <button type="button" class="share-btn" id="push-off" hidden>Kikapcsolás</button>
+        </div>
+        <p class="push-note">Az üzenet a választott órában érkezik (például 7:00 és 8:00 között). Bekapcsoláskor a szerverünkre (Cloudflare) kerül a böngésződ push-címe, a választott értesítések és időpontok, valamint a követett nevek. Kikapcsoláskor ezek törlődnek.</p>
+      </div>
     </div>
 
     <div class="cal-card">
@@ -541,6 +580,7 @@
     Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
     A piros jelölésű napok Magyarország hivatalos munkaszüneti napjai, a lilák a katolikus egyházi év főbb ünnepei — a húsvéthez kötött, mozgó ünnepek (pl. nagypéntek, pünkösd, úrnapja) minden évre automatikusan újraszámolva.
     A kék karikás napok nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
+    A követett nevek és a beállítások a böngésződben maradnak; csak ha bekapcsolod az értesítéseket, akkor kerül a szerverre a push-cím, a választott értesítések, az időpontok és a követett nevek, kikapcsoláskor ezek törlődnek.
     <div class="legend" aria-label="Jelmagyarázat">
       <span class="htag"><span class="dot nat"></span>Munkaszüneti nap</span>
       <span class="htag"><span class="dot cat"></span>Katolikus ünnep</span>
@@ -552,6 +592,7 @@
 
 <script src="nevek-bovitett.js"></script>
 <script src="kalendarium-core.js"></script>
+<script src="ertesites.js" defer></script>
 <script>
 (function(){
   "use strict";
@@ -608,6 +649,7 @@
     try { localStorage.setItem('kalendarium-reminder-email', v); } catch (e) {}
   }
   var followed = loadFollowed();
+  window.KalendariumFollowed = function(){ return followed.slice(); };
 
   function nameChipHtml(name){
     var isF = followed.indexOf(name) !== -1;
@@ -656,6 +698,8 @@
     var idx = followed.indexOf(name);
     if (idx === -1) followed.push(name); else followed.splice(idx, 1);
     saveFollowed();
+    // az értesítő (ertesites.js) ebből frissíti a szerveren tárolt névlistát
+    document.dispatchEvent(new CustomEvent('kalendarium-followed'));
     renderHero();
     refreshSelectedStrip();
     renderFollowedList();

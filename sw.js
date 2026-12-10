@@ -1,8 +1,8 @@
 // Kalendárium service worker: a HTML és a JS hálózat-először (ne ragadjon be régi verzió),
 // a többi saját fájl gyorsítótárból, háttérben frissítve. Verzióváltáskor a VERSION nő.
-var VERSION = 'v5';
+var VERSION = 'v6';
 var CACHE = 'kalendarium-' + VERSION;
-var CORE = ['./', 'index.html', 'kalendarium-core.js', 'nevek-bovitett.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+var CORE = ['./', 'index.html', 'kalendarium-core.js', 'nevek-bovitett.js', 'ertesites.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); }).then(function(){ return self.skipWaiting(); }));
@@ -54,5 +54,30 @@ self.addEventListener('fetch', function(e){
       }).catch(function(){ return hit; });
       return hit || net;
     });
+  }));
+});
+
+// Push-értesítés a Workertől (worker/): { title, body, url, tag }.
+self.addEventListener('push', function(e){
+  var data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(data.title || 'Kalendárium', {
+    body: data.body || '',
+    tag: data.tag || 'kalendarium',
+    icon: 'icon-192.png',
+    badge: 'icon-192.png',
+    data: { url: data.url || './' }
+  }));
+});
+
+// Koppintásra a már nyitott ablak kerül előre, különben új nyílik (a hatókörhöz viszonyított címmel).
+self.addEventListener('notificationclick', function(e){
+  e.notification.close();
+  var target = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(list){
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) return list[i].focus();
+    }
+    return self.clients.openWindow(target);
   }));
 });

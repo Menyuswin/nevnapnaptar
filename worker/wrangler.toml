@@ -1,0 +1,22 @@
+name = "nevnap-ertesito"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+
+# A feliratkozások. Az id helyére a "wrangler kv namespace create SUBS" kimenete kerül.
+[[kv_namespaces]]
+binding = "SUBS"
+id = "IDE_JON_A_KV_NEVTER_AZONOSITOJA"
+
+# 5 percenként; csak a reggeli (6–11) és esti (17–21) budapesti órákban dolgozik,
+# minden futás a feliratkozók egy tizenketted szeletével (azonosító szerint).
+[triggers]
+crons = ["*/5 * * * *"]
+
+# A titkos párja (VAPID_PRIVATE_KEY) "wrangler secret put"-tal kerül fel, helyben a .dev.vars-ból jön.
+# MAX_ALKERES: egy cron-futás KV- és push-kéréseinek felső határa (ingyenes csomag: 50 alkérés).
+[vars]
+VAPID_PUBLIC_KEY = "BPqkW3VMyoCT3ObKPkN_i1bgqqPwm8YRSoTxTQKKUjUjIks1EQKPdRogQVLkPnG20qgTZUS6vWjoVzd-biWeD8g"
+VAPID_SUBJECT = "https://menyuswin.github.io/nevnapnaptar/"
+MAX_ALKERES = "45"

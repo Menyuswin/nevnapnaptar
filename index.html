@@ -542,7 +542,9 @@
     }).join('');
   }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-  function shortDate(o){ return o.day + '. ' + MONTH_NAMES[o.month - 1].slice(0, 3) + '.'; }
+  var MONTH_SHORT = ['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
+  function shortDate(o){ return MONTH_SHORT[o.month - 1] + ' ' + o.day + '.'; }
+  function dayCase(d){ return d === 1 ? 'jén' : [2,3,6,8,13,16,18,20,23,26,28,30].indexOf(d) !== -1 ? 'án' : 'én'; }
   function longDate(o){ return o.year + '. ' + MONTH_NAMES[o.month - 1] + ' ' + o.day + '.'; }
   function isoDate(o){ return o.year + '-' + K.pad2(o.month) + '-' + K.pad2(o.day); }
   function whenText(diff){ return diff === 0 ? 'ma' : diff === 1 ? 'holnap' : diff + ' nap múlva'; }
@@ -607,7 +609,7 @@
   function buildMailto(names){
     var email = (document.getElementById('reminder-email').value || '').trim();
     var subject = names.length === 1 ? 'Névnap ma: ' + names[0] : 'Mai névnapok: ' + names.join(', ');
-    var body = 'Ma, ' + todayD + '. ' + MONTH_NAMES[todayM - 1] + ' van ' + names.join(' és ') + ' névnapja.' +
+    var body = 'Ma, ' + MONTH_NAMES[todayM - 1] + ' ' + todayD + '-' + dayCase(todayD) + ' van ' + names.join(' és ') + ' névnapja.' +
       '\n\n— Küldve a Kalendáriumból (https://menyuswin.github.io/nevnapnaptar/)';
     return 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
@@ -712,7 +714,7 @@
       var li = document.createElement('li');
       var dateSpan = document.createElement('span');
       dateSpan.className = 'u-date';
-      dateSpan.textContent = WEEKDAY_SHORT[d.getDay()] + ' · ' + MONTH_NAMES[mo-1].slice(0,3) + '. ' + da + '.';
+      dateSpan.textContent = WEEKDAY_SHORT[d.getDay()] + ' · ' + MONTH_SHORT[mo-1] + ' ' + da + '.';
       var main = document.createElement('span');
       main.className = 'u-main';
       var nameSpan = document.createElement('span');
@@ -798,7 +800,7 @@
       el.tabIndex = 0;
       el.setAttribute('role', 'button');
       var holidayLabel = c.holidays.length ? ', ' + c.holidays.map(function(h){ return h.label; }).join(', ') : '';
-      el.setAttribute('aria-label', c.day + '. ' + MONTH_NAMES[c.month-1] + (c.names.length ? ', ' + c.names.join(', ') : leap ? ', szökőnap, nincs névnap' : ', nincs névnap') + holidayLabel);
+      el.setAttribute('aria-label', MONTH_NAMES[c.month-1] + ' ' + c.day + '.' + (c.names.length ? ', ' + c.names.join(', ') : leap ? ', szökőnap, nincs névnap' : ', nincs névnap') + holidayLabel);
       el.addEventListener('click', function(cell){
         return function(){ selectDay(cell); };
       }(c));
@@ -818,7 +820,7 @@
     var holidays = getHolidays(c.year, c.month, c.day);
     var strip = document.getElementById('selected-strip');
     var dow = WEEKDAY_FULL[new Date(c.year, c.month - 1, c.day).getDay()];
-    var label = c.day + '. ' + MONTH_NAMES[c.month - 1] + ', ' + dow + ':';
+    var label = MONTH_NAMES[c.month - 1] + ' ' + c.day + '., ' + dow + ':';
     var empty = K.isLeapDay(c.year, c.month, c.day) ? 'szökőnap, nincs névnap' : 'nincs névnap';
     strip.innerHTML = '<span class="strip-main">' + label + ' <strong>' + (names.length ? names.map(nameChipHtml).join(', ') : empty) + '</strong>'
       + (holidays.length ? ' &nbsp;' + holidayTagsHtml(holidays) : '') + '</span>'
@@ -1034,7 +1036,11 @@
       runSearch();
     } else if ((r = /^nap=(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(h))) {
       var y = +r[1], m = +r[2], d = +r[3];
-      if (m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(y, m)) showDay({ year: y, month: m, day: d }, { keepHash: true });
+      if (m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(y, m)) {
+        showDay({ year: y, month: m, day: d }, { keepHash: true });
+        var sel = document.querySelector('#cal-grid .cell.selected');
+        if (sel) sel.scrollIntoView({ block: 'center' });
+      }
     }
   }
   window.addEventListener('hashchange', applyHash);

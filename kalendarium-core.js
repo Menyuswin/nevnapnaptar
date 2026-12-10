@@ -372,7 +372,8 @@
         var key = pad2(e.month) + pad2(e.day);
         if (seen[key]) return;
         seen[key] = true;
-        var summary = name + ' névnapja';
+        var note = opts.notes && opts.notes[name];
+        var summary = name + ' névnapja' + (note ? ' (' + note + ')' : '');
         var uidBase = 'nevnap-' + slug(name) + '-' + key;
         var shifting = e.month === 2 && e.day >= 24;
         if (!shifting) {

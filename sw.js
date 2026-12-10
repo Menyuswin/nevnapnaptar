@@ -1,6 +1,6 @@
 // Kalendárium service worker: a HTML és a JS hálózat-először (ne ragadjon be régi verzió),
 // a többi saját fájl gyorsítótárból, háttérben frissítve. Verzióváltáskor a VERSION nő.
-var VERSION = 'v6';
+var VERSION = 'v7';
 var CACHE = 'kalendarium-' + VERSION;
 var CORE = ['./', 'index.html', 'kalendarium-core.js', 'nevek-bovitett.js', 'ertesites.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
@@ -61,14 +61,28 @@ self.addEventListener('fetch', function(e){
 self.addEventListener('push', function(e){
   var data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(data.title || 'Kalendárium', {
-    body: data.body || '',
-    tag: data.tag || 'kalendarium',
-    icon: 'icon-192.png',
-    badge: 'icon-192.png',
-    data: { url: data.url || './' }
+  e.waitUntil(addNotes(data.body || '').then(function(body){
+    return self.registration.showNotification(data.title || 'Kalendárium', {
+      body: body,
+      tag: data.tag || 'kalendarium',
+      icon: 'icon-192.png',
+      badge: 'icon-192.png',
+      data: { url: data.url || './' }
+    });
   }));
 });
+
+// A „kinek?” megjegyzés csak a készüléken van, ezért itt kerül a követett nevek mellé.
+function addNotes(body){
+  return caches.match('jegyzetek.json', { cacheName: 'nevnap-jegyzetek' })
+    .then(function(res){ return res ? res.json() : {}; })
+    .then(function(notes){
+      return body.replace(/^(Ma van |Holnap lesz )(.+)( névnapja\.)$/gm, function(all, a, names, b){
+        return a + names.split(', ').map(function(n){ return notes[n] ? n + ' (' + notes[n] + ')' : n; }).join(', ') + b;
+      });
+    })
+    .catch(function(){ return body; });
+}
 
 // Koppintásra a már nyitott ablak kerül előre, különben új nyílik (a hatókörhöz viszonyított címmel).
 self.addEventListener('notificationclick', function(e){

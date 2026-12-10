@@ -59,3 +59,8 @@ Deployment is GitHub Pages serving directly from the `main` branch root — a pu
 **PWA / service worker.** `sw.js` is network-first for HTML (so a new deploy is never stuck behind a cached page; offline falls back to the cached `index.html`) and stale-while-revalidate for the other own files and Google Fonts. When you add a new static file the page needs offline, add it to `CORE` and bump `VERSION` in `sw.js`. The icons are rendered from `icon.svg`; if you change it, re-render the PNGs (headless Chromium screenshot + PIL was used).
 
 **Emoji choice matters for cross-platform rendering** — the print button intentionally uses `🖨️` (U+1F5A8 + VS16), not the visually-similar but poorly-supported `🖶` (U+1F5B6), which renders as a broken/tofu glyph on several platforms. If adding another icon-only button, check real-world font coverage before picking the codepoint.
+
+## Mobil elrendezés és megjegyzések (2026-12-10)
+
+- 760 px alatt a `.rail` `display:contents`, a sorrendet CSS `order` adja (mai nap, következő napok, naptár, beállítások). 480 px alatt a `#selected-strip` a koppintott sor alá kerül a rácsba; a rács ürítése előtt vissza kell tenni a `.cal-card`-ba.
+- „Kinek?” megjegyzés: `localStorage[kalendarium-notes]`, másolata a `nevnap-jegyzetek` gyorsítótárban a service workernek. A szerverre nem kerül fel. A gyorsítótár neve szándékosan nem `kalendarium-` kezdetű, hogy verzióváltáskor ne törlődjön.

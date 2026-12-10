@@ -157,3 +157,17 @@ test('2026-os adatjavítások: szenteste, magyar vasárnapi ünnepek, pótolt ne
   assert.ok(C.NAMEDAYS[3][18].includes('Bánk'));
   assert.ok(!C.NAMEDAYS[10][2].includes('Ida'));
 });
+
+test('követett névnap megjegyzése az .ics címében', () => {
+  const C = require('../kalendarium-core.js');
+  const ics = C.buildFollowedIcs(['Zoltán'], { fromYear: 2027, notes: { 'Zoltán': 'apu, a nagy' } });
+  assert.ok(ics.replace(/\r\n /g, '').includes('SUMMARY:Zoltán névnapja (apu\\, a nagy)'));
+});
+
+test('service worker: a megjegyzés csak a követett névnapok sorába kerül', async () => {
+  const src = require('node:fs').readFileSync(require.resolve('../sw.js'), 'utf8');
+  const caches = { match: async () => ({ json: async () => ({ 'Mária': 'anyu' }) }) };
+  const addNotes = new Function('self', 'caches', src + '; return addNotes;')({ addEventListener(){} }, caches);
+  assert.equal(await addNotes('Ma van Mária, Adrienn névnapja.\nMai névnapok: Mária'),
+    'Ma van Mária (anyu), Adrienn névnapja.\nMai névnapok: Mária');
+});

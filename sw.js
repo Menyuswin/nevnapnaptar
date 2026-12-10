@@ -1,4 +1,4 @@
-// Kalendárium service worker: a HTML hálózat-először (ne ragadjon be régi verzió),
+// Kalendárium service worker: a HTML és a JS hálózat-először (ne ragadjon be régi verzió),
 // a többi saját fájl gyorsítótárból, háttérben frissítve. Verzióváltáskor a VERSION nő.
 var VERSION = 'v1';
 var CACHE = 'kalendarium-' + VERSION;
@@ -22,8 +22,10 @@ self.addEventListener('fetch', function(e){
   var isHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
   if (isHtml) {
     e.respondWith(fetch(req).then(function(res){
-      var copy = res.clone();
-      caches.open(CACHE).then(function(c){ c.put('index.html', copy); });
+      if (res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put('index.html', copy); });
+      }
       return res;
     }).catch(function(){
       return caches.match('index.html').then(function(r){ return r || caches.match('./'); });
@@ -31,6 +33,17 @@ self.addEventListener('fetch', function(e){
     return;
   }
   var sameOrigin = url.origin === self.location.origin;
+  // a dátumlogika a HTML-lel együtt frissüljön, különben új oldal futhat régi kóddal
+  if (url.origin === self.location.origin && /\.js$/.test(url.pathname)) {
+    e.respondWith(fetch(req).then(function(res){
+      if (res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put(req, copy); });
+      }
+      return res;
+    }).catch(function(){ return caches.match(req); }));
+    return;
+  }
   var isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!sameOrigin && !isFont) return;
   e.respondWith(caches.open(CACHE).then(function(c){

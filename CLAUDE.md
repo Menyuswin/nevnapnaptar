@@ -4,7 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-"Kalendárium" (formerly "Névnapnaptár") — a Hungarian name-day calendar with national and Catholic holidays, a year overview, `.ics` export, printing, and localStorage-based followed-name reminders. Single file: `index.html`. No package.json, no build step, no dependency beyond two Google Fonts. Everything — data, styles, logic — lives in that one file inside a single `(function(){ "use strict"; ... })()` IIFE.
+"Kalendárium" (formerly "Névnapnaptár") — a Hungarian name-day calendar with national and Catholic holidays, a year overview, `.ics` export, printing, and localStorage-based followed-name reminders. Static files, no package.json, no build step, no dependency beyond two Google Fonts. Served from the `/nevnapnaptar/` sub-path, so every URL in the HTML, manifest and service worker is **relative** — never start one with `/`.
+
+- `kalendarium-core.js` — data (`NAMEDAYS`, holidays) and all date logic (Easter, leap-year rule, next occurrence, name/date search, `.ics` building). UMD-style: `window.Kalendarium` in the browser, `module.exports` in Node. No DOM access in here.
+- `index.html` — styles, markup and the UI script (an IIFE that reads `window.Kalendarium` as `K`).
+- `sw.js`, `manifest.webmanifest`, `icon.svg` (+ PNGs rendered from it: `icon-192/512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`) — the installable/offline PWA.
+- `tests/datum.test.js` — Node built-in test runner, no dependencies.
 
 ## Commands
 
@@ -14,13 +19,15 @@ Run locally:
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. There is no lint/build/test command — verify changes in a browser (or Playwright) directly. Note: `python3 -m http.server` does not send a `charset` in its `Content-Type` header, so if `<!doctype html>`/`<meta charset="utf-8">` (top of file) were ever removed, Hungarian accented characters would render as Windows-1252 mojibake under this exact server — this already happened once and was fixed; don't strip those two lines.
+Then open `http://localhost:8000`. Stop the server by its pid (no `pkill -f`).
+
+Tests (date logic only): `node --test tests/*.test.js`. UI changes still need a look in a browser at 390 px and desktop, light and dark. Note: `python3 -m http.server` does not send a `charset` in its `Content-Type` header, so if `<!doctype html>`/`<meta charset="utf-8">` (top of file) were ever removed, Hungarian accented characters would render as Windows-1252 mojibake under this exact server — this already happened once and was fixed; don't strip those two lines.
 
 Deployment is GitHub Pages serving directly from the `main` branch root — a push to `main` is a push to production. Live URL: `https://menyuswin.github.io/nevnapnaptar/`.
 
 ## Architecture
 
-**Name-day data**: `NAMEDAYS` is `{month: [ [names-for-day-1], [names-for-day-2], ... ]}` — array index `day - 1`. Feb 29 has no entry and `getNames()` special-cases it to return `[]`.
+**Name-day data**: `NAMEDAYS` is `{month: [ [names-for-day-1], ... ]}` — array index `day - 1`, describing a **common (non-leap) year**. Always read names through `K.getNames(year, month, day)`, never `NAMEDAYS` directly: in a leap year Feb 24 is the leap day (no names, `K.isLeapDay()`), and the Feb 24–28 names move one day later (Mátyás 25th … Elemér 29th). `baseDay()`/`actualDay()` convert between calendar days and the data's common-year days. `K.ENTRIES` / `K.UNIQUE_NAMES` are the search index; `K.occurrences(name, from)` gives every name-day of a name sorted by next occurrence, with the leap shift applied.
 
 **Holiday data — two independent categories, fixed + movable, merged per day**:
 - `NATIONAL_FIXED` / `CATHOLIC_FIXED`: plain objects keyed `"month-day"` → label string.
@@ -29,12 +36,18 @@ Deployment is GitHub Pages serving directly from the `main` branch root — a pu
 
 **The `[hidden]` attribute is not enough on its own here.** Several elements (`.cal-grid`, `.weekrow`, `.selected-strip`, `.year-view`, `.today-alert`) have their own `display: grid|flex` CSS rule, which beats the UA stylesheet's `[hidden] { display: none }` on specificity grounds. There's a single consolidated rule (search for `[hidden]{ display:none !important; }`) that overrides this — if you add a new element that gets toggled via the `hidden` attribute and it doesn't visually disappear, it's missing from that rule, not a JS bug.
 
-**Year view is a mode switch, not a separate page.** `renderCalendar()` (month grid) and `renderYearView()` (chronological list of the year's holidays only, grouped by month, no name-days) are mutually exclusive; `setMode()` toggles which is visible and repoints what `prev-btn`/`next-btn` do (month ± 1 vs. year ± 1). `view` (`{year, month}`) is the single source of truth for both modes and is persisted to `localStorage['kalendarium-view']`.
+**Year view is a mode switch, not a separate page.** `renderCalendar()` (month grid) and `renderYearView()` (chronological list of the year's holidays only, grouped by month, no name-days) are mutually exclusive; `setMode()` toggles which is visible and repoints what `prev-btn`/`next-btn` do (month ± 1 vs. year ± 1). `view` (`{year, month}`) is the single source of truth for both modes. It is still written to `localStorage['kalendarium-view']` for compatibility, but **not read back**: the page always opens on the current month (or on the `#nap=`/`#nev=` target). "Today" (`todayY/M/D`) is re-read on `visibilitychange`, `focus` and once a minute; `onDayChange()` re-renders when the date has changed.
 
 **Followed names / "reminder" feature is deliberately client-only — no push, no email server.** `followed` (array of exact name strings) and an optional `reminderEmail` string live in `localStorage` (`kalendarium-followed`, `kalendarium-reminder-email`) and never leave the browser. "Sending a reminder" means: if today's date matches a followed name, show `#today-alert` with a `mailto:` link (`buildMailto()`) that opens the visitor's own mail client with a prefilled subject/body — the visitor still has to hit send, and nothing fires unless they have the page open that day. This was a deliberate scope decision (a real push/email-on-schedule system needs a backend, a subscriber database, and a scheduled job — a fundamentally different, hosted project, not a fit for this static repo) — don't quietly "upgrade" this to server-sent notifications without that being an explicit, separately-scoped request.
 
 **Star-toggle UI is event-delegated, not per-element listeners.** Name chips (`nameChipHtml()`) are re-created on every render (hero, selected-day strip, calendar cells all call it), so clicks are caught by a single delegated `document.addEventListener('click', ...)` that matches `.name-chip` / `.fl-remove` via `closest()`. Add new interactive chip-like elements through this same delegation point rather than attaching listeners after each render.
 
-**`.ics` export and printing are both zero-backend, browser-native:** `buildIcs()` generates the iCalendar text for the currently viewed year's holidays and triggers a download via a `Blob` + temporary `<a download>` — no server round-trip. Printing uses a `@media print` block that hides the search box, nav buttons and sidebar cards, leaving just the visible calendar/year-view content; `window.print()` is the only JS involved.
+**Search and links.** `runSearch()` tries `K.parseDateQuery()` first ("márc 8", "03.08" = month.day, "2027-03-08"), then `K.findNames()` (exact → prefix → substring). One name: all its dates as buttons, the next one highlighted, a star chip and a share button. Several names: pick buttons (`.sr-pick`). Shareable links are `#nev=<name>` and `#nap=YYYY-MM-DD`; the hash is kept in sync with `history.replaceState` (no history spam) and read on load and on `hashchange`. All these buttons go through the single delegated click handler.
+
+**`.ics` export and printing are both zero-backend, browser-native:** `K.buildHolidayIcs(year)` (holidays of the viewed year) and `K.buildFollowedIcs(names, {fromYear, years, alarms})` (followed names) produce RFC 5545 text: CRLF, `DTSTAMP`, folding at 75 octets (`icsFold`), escaping of `\ ; , newline` (`icsEscape`), stable UIDs (`nevnap-<slug>-<MMDD>@menyuswin.github.io`, holidays `unnep-<date>-<slug>@…`). Followed names are yearly all-day events (`RRULE:FREQ=YEARLY`) with `VALARM`s (`TRIGGER:PT9H` = that morning 9:00, `-PT6H` = 18:00 the evening before). Names on Feb 24–28 can't use a plain yearly rule because of the leap shift, so they get one separate event per year for 10 years (UID suffixed with the year). This calendar file is the real, serverless reminder; Google Calendar ignores imported `VALARM`s, Apple/Outlook honour them. Download is a `Blob` + temporary `<a download>`. Printing uses a `@media print` block that hides the search box, nav buttons and sidebar cards, leaving just the visible calendar/year-view content, and resets the colour variables to the light palette (`html:root:root:root` — it has to out-rank the dark-theme selectors) so dark mode still prints light; `window.print()` is the only JS involved.
+
+**Keyboard focus survives re-renders.** Cells carry `data-date`; `renderCalendar()` remembers the focused cell's date and refocuses the new cell with the same date.
+
+**PWA / service worker.** `sw.js` is network-first for HTML (so a new deploy is never stuck behind a cached page; offline falls back to the cached `index.html`) and stale-while-revalidate for the other own files and Google Fonts. When you add a new static file the page needs offline, add it to `CORE` and bump `VERSION` in `sw.js`. The icons are rendered from `icon.svg`; if you change it, re-render the PNGs (headless Chromium screenshot + PIL was used).
 
 **Emoji choice matters for cross-platform rendering** — the print button intentionally uses `🖨️` (U+1F5A8 + VS16), not the visually-similar but poorly-supported `🖶` (U+1F5B6), which renders as a broken/tofu glyph on several platforms. If adding another icon-only button, check real-world font coverage before picking the codepoint.

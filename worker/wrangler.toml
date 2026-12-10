@@ -4,10 +4,10 @@ compatibility_date = "2026-01-01"
 workers_dev = true
 preview_urls = false
 
-# A feliratkozások. Az id helyére a "wrangler kv namespace create SUBS" kimenete kerül.
+# A feliratkozások (KV, címe: nevnap-ertesito-feliratkozasok). A kódban SUBS néven érhető el.
 [[kv_namespaces]]
 binding = "SUBS"
-id = "IDE_JON_A_KV_NEVTER_AZONOSITOJA"
+id = "ee78e5b5157d482da179a1d94eacea99"
 
 # 5 percenként; csak a reggeli (6–11) és esti (17–21) budapesti órákban dolgozik,
 # minden futás a feliratkozók egy tizenketted szeletével (azonosító szerint).

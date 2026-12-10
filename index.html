@@ -36,6 +36,7 @@
     --nat-tint:#F6DEDA;
     --cat:#6B4F9E;
     --cat-tint:#E6DEF2;
+    --mem:#3F5671;
     --shadow: 0 1px 2px rgba(15,40,33,.06), 0 8px 24px -12px rgba(15,40,33,.18);
   }
   @media (prefers-color-scheme: dark){
@@ -54,7 +55,7 @@
       --nat:#E08A78;
       --nat-tint:#3A211D;
       --cat:#B7A0E0;
-      --cat-tint:#2C2140;
+      --cat-tint:#2C2140; --mem:#9FB7D3;
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.55);
     }
   }
@@ -73,7 +74,7 @@
     --nat:#E08A78;
     --nat-tint:#3A211D;
     --cat:#B7A0E0;
-    --cat-tint:#2C2140;
+    --cat-tint:#2C2140; --mem:#9FB7D3;
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.55);
   }
 
@@ -184,6 +185,7 @@
   .hero .holidays .htag .dot{ width:7px; height:7px; border-radius:50%; flex:none; }
   .hero .holidays .htag .dot.nat{ background:#FF9782; }
   .hero .holidays .htag .dot.cat{ background:#D7C4FF; }
+  .hero .holidays .htag .dot.mem{ background:transparent; box-shadow:inset 0 0 0 1.5px #D3E2F2; }
 
   .hero .motif{
     height:7px; margin-top:16px; border-radius:4px;
@@ -225,6 +227,21 @@
   .htag .dot{ width:6px; height:6px; border-radius:50%; flex:none; }
   .htag .dot.nat{ background:var(--nat); }
   .htag .dot.cat{ background:var(--cat); }
+  /* emléknap/gyásznap: üres karika, hogy ne csak színben különbözzön a munkaszüneti naptól */
+  .htag .dot.mem{ background:transparent; box-shadow:inset 0 0 0 1.5px var(--mem); }
+
+  /* ---- további névnapok (kiválasztott nap) ---- */
+  .more-names{ flex-basis:100%; font-size:.82rem; color:var(--muted); }
+  .more-names summary{ cursor:pointer; min-height:28px; display:inline-flex; align-items:center; font-weight:600; color:var(--accent); }
+  .more-names summary:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:2px; }
+  .more-names .mn-list{ margin-top:4px; line-height:1.7; color:var(--ink); }
+  .sr-date.minor{ color:var(--muted); border-style:dashed; }
+  .sr-note{ display:block; margin-top:4px; font-size:.78rem; color:var(--muted); }
+
+  /* ---- jelmagyarázat ---- */
+  .legend{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; margin:8px 0; }
+  .legend .htag{ font-size:.76rem; }
+  footer a{ color:inherit; }
 
   /* ---- followed names (star toggle) ---- */
   .name-chip{
@@ -421,7 +438,7 @@
     html:root:root:root{
       --bg:#fff; --surface:#fff; --surface-2:#F5F8F6; --ink:#000; --muted:#444; --line:#ccc;
       --accent:#0B6E5B; --accent-ink:#fff; --gold:#B8863B; --gold-soft:#F3E9D6; --hit:#FDF3E3;
-      --nat:#B23A2E; --nat-tint:#F6DEDA; --cat:#6B4F9E; --cat-tint:#E6DEF2; --shadow:none;
+      --nat:#B23A2E; --nat-tint:#F6DEDA; --cat:#6B4F9E; --cat-tint:#E6DEF2; --mem:#3F5671; --shadow:none;
       color-scheme:light;
     }
     .today-alert, #search-result{ display:none !important; }
@@ -523,9 +540,17 @@
     A névnapok a széles körben használt magyar névnaptárt követik — egyes naptárak másod­neveket eltérően rendelhetnek egy-egy naphoz.
     Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
     A piros jelölésű napok Magyarország hivatalos munkaszüneti napjai, a lilák a katolikus egyházi év főbb ünnepei — a húsvéthez kötött, mozgó ünnepek (pl. nagypéntek, pünkösd, úrnapja) minden évre automatikusan újraszámolva.
+    A kék karikás napok jogszabályban rögzített nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
+    <div class="legend" aria-label="Jelmagyarázat">
+      <span class="htag"><span class="dot nat"></span>Munkaszüneti nap</span>
+      <span class="htag"><span class="dot cat"></span>Katolikus ünnep</span>
+      <span class="htag"><span class="dot mem"></span>Nemzeti emléknap, gyásznap</span>
+    </div>
+    A további névnapok forrása: Wikipédia, <a href="https://hu.wikipedia.org/wiki/Magyar_n%C3%A9vnapok_list%C3%A1ja_d%C3%A1tum_szerint">Magyar névnapok listája dátum szerint</a> és <a href="https://hu.wikipedia.org/wiki/Magyar_n%C3%A9vnapok_list%C3%A1ja_bet%C5%B1rendben">Magyar névnapok listája betűrendben</a>, a Wikipédia szerzői, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu">CC BY-SA 4.0</a>. A listákat egyesítettük és megtisztítottuk.
   </footer>
 </div>
 
+<script src="nevek-bovitett.js"></script>
 <script src="kalendarium-core.js"></script>
 <script>
 (function(){
@@ -615,7 +640,7 @@
   }
 
   function renderTodayAlert(){
-    var matches = getNames(todayY, todayM, todayD).filter(function(n){ return followed.indexOf(n) !== -1; });
+    var matches = followed.filter(function(n){ return K.isOwnNameDay(n, todayY, todayM, todayD); });
     var alertEl = document.getElementById('today-alert');
     if (!matches.length) { alertEl.hidden = true; return; }
     alertEl.hidden = false;
@@ -682,12 +707,21 @@
   function cssEsc(s){ return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'); }
 
   // ---- datalist ----
+  // több ezer név: csak az első fókuszkor töltjük fel, egyetlen DOM-beszúrással
   var datalist = document.getElementById('name-list');
-  K.UNIQUE_NAMES.forEach(function(n){
-    var opt = document.createElement('option');
-    opt.value = n;
-    datalist.appendChild(opt);
-  });
+  var datalistReady = false;
+  function fillDatalist(){
+    if (datalistReady) return;
+    datalistReady = true;
+    var frag = document.createDocumentFragment();
+    K.UNIQUE_NAMES.forEach(function(n){
+      var opt = document.createElement('option');
+      opt.value = n;
+      frag.appendChild(opt);
+    });
+    datalist.appendChild(frag);
+  }
+  document.getElementById('search').addEventListener('focus', fillDatalist);
 
   // ---- render hero ----
   function renderHero(){
@@ -815,6 +849,7 @@
     }
   }
 
+  var openExtra = null; // a nyitva hagyott "További névnapok" napja, hogy csillagozáskor ne csukódjon be
   function renderStrip(c){
     var names = getNames(c.year, c.month, c.day);
     var holidays = getHolidays(c.year, c.month, c.day);
@@ -825,6 +860,15 @@
     strip.innerHTML = '<span class="strip-main">' + label + ' <strong>' + (names.length ? names.map(nameChipHtml).join(', ') : empty) + '</strong>'
       + (holidays.length ? ' &nbsp;' + holidayTagsHtml(holidays) : '') + '</span>'
       + '<button type="button" class="share-btn" data-share="nap=' + isoDate(c) + '">Link másolása</button>';
+    var extra = K.getExtraNames(c.year, c.month, c.day);
+    if (extra.length) {
+      var key = isoDate(c), open = openExtra === key;
+      strip.innerHTML += '<details class="more-names" data-key="' + key + '"' + (open ? ' open' : '') + '><summary>További névnapok (' + extra.length + ')</summary>' +
+        '<div class="mn-list">' + extra.map(nameChipHtml).join(', ') + '</div></details>';
+      strip.querySelector('.more-names').addEventListener('toggle', function(ev){
+        openExtra = ev.target.open ? ev.target.getAttribute('data-key') : null;
+      });
+    }
   }
 
   function selectDay(c){
@@ -958,13 +1002,19 @@
     }
     // type === 'name'
     var occ = K.occurrences(s.name, todayObj());
-    var first = occ[0];
+    // kiemelve a legközelebbi fő névnap (ha van), nem egy mellékes dátum
+    var first = K.nextOccurrence(s.name, todayObj());
+    var hasMinor = K.isMainName(s.name) && occ.some(function(o){ return !o.main; });
     var html = nameChipHtml(s.name) + ' névnapja' + (occ.length > 1 ? 'i' : '') + ': ' +
-      '<span class="sr-dates">' + occ.map(function(o, i){
-        return '<button type="button" class="sr-date' + (i === 0 ? ' next' : '') + '" data-date="' + isoDate(o) + '">' +
-          esc(shortDate(o)) + (i === 0 ? ' · ' + esc(whenText(o.diff)) : '') + '</button>';
+      '<span class="sr-dates">' + occ.map(function(o){
+        var isNext = first && o.month === first.month && o.day === first.day && o.year === first.year;
+        var minor = hasMinor && !o.main;
+        return '<button type="button" class="sr-date' + (isNext ? ' next' : '') + (minor ? ' minor' : '') + '" data-date="' + isoDate(o) + '"' +
+          (minor ? ' title="További névnap"' : '') + '>' +
+          esc(shortDate(o)) + (isNext ? ' · ' + esc(whenText(o.diff)) : '') + '</button>';
       }).join('') + '</span>' +
-      '<button type="button" class="share-btn" data-share="nev=' + esc(encodeURIComponent(s.name)) + '">Link másolása</button>';
+      '<button type="button" class="share-btn" data-share="nev=' + esc(encodeURIComponent(s.name)) + '">Link másolása</button>' +
+      (hasMinor ? '<span class="sr-note">A szaggatott keretes dátumok további névnapok.</span>' : '');
     resultEl.innerHTML = html;
     if (first && !s.quiet) {
       searchHit = { year: first.year, month: first.month, day: first.day };

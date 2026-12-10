@@ -66,10 +66,10 @@ test('következő előfordulás: szökőév és évváltás', () => {
 });
 
 test('egy név összes névnapja, legközelebbi elöl', () => {
-  const all = K.occurrences('Mária', { year: 2026, month: 12, day: 10 });
+  const all = K.occurrences('Mária', { year: 2026, month: 12, day: 10 }).filter((o) => o.main);
   assert.equal(all.length, 4);
   assert.deepEqual([all[0].month, all[0].day], [8, 15]);
-  const istvan = K.occurrences('István', { year: 2026, month: 12, day: 10 });
+  const istvan = K.occurrences('István', { year: 2026, month: 12, day: 10 }).filter((o) => o.main);
   assert.deepEqual(istvan.map((o) => o.month + '-' + o.day), ['12-26', '8-20']);
 });
 

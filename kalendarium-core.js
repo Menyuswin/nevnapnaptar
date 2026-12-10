@@ -1,10 +1,13 @@
 // Kalendárium – közös dátum- és adatlogika (böngészőben window.Kalendarium, Node-ban module.exports).
 // Függőség és build lépés nélkül; a tests/ mappa tesztjei ezt töltik be.
 (function(root, factory){
-  var api = factory();
+  // a bővített névlista (nevek-bovitett.js) külön fájl, CC BY-SA 4.0; ha hiányzik, csak a fő nevek élnek
+  var ext = (typeof module !== 'undefined' && module.exports)
+    ? require('./nevek-bovitett.js') : (root.KalendariumNevek || null);
+  var api = factory(ext);
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Kalendarium = api;
-})(typeof self !== 'undefined' ? self : this, function(){
+})(typeof self !== 'undefined' ? self : this, function(EXT){
   "use strict";
 
   // month → array of day entries (index 0 = day 1), each entry = array of names
@@ -56,6 +59,23 @@
   var WEEKDAY_FULL = ["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
   var WEEKDAY_SHORT = ["V","H","K","Sze","Cs","P","Szo"];
 
+  // ---- nemzeti emléknapok és gyásznapok (nem munkaszüneti napok), [megnevezés, első év] ----
+  // Jogalap: febr. 25.: 58/2000. (VI. 16.) OGY hat.; jún. 4.: 2010. évi XLV. tv.;
+  // júl. 22.: 58/2011. (VII. 7.) OGY hat.; okt. 6. és nov. 4. (nemzeti gyásznap):
+  // 237/2001. (XII. 10.) Korm. rend. 2. § (2), a nov. 4-et a 491/2013. (XII. 18.) Korm. rend. vette fel;
+  // Hősök napja (május utolsó vasárnapja): 2001. évi LXIII. tv. 2. §, hatályos 2001. júl. 10-től.
+  var MEMORIAL_FIXED = {
+    "2-25": ["A kommunista diktatúrák áldozatainak emléknapja", 2001],
+    "6-4": ["A nemzeti összetartozás napja", 2010],
+    "7-22": ["A nándorfehérvári diadal emléknapja", 2011],
+    "10-6": ["Nemzeti gyásznap (aradi vértanúk)", 2002],
+    "11-4": ["Nemzeti gyásznap (1956)", 2014]
+  };
+  var HEROES_LABEL = "A magyar hősök emlékünnepe", HEROES_FROM = 2002;
+  function isHeroesDay(year, m, d){
+    return m === 5 && d >= 25 && year >= HEROES_FROM && new Date(year, 4, d).getDay() === 0;
+  }
+
   // Meeus/Jones/Butcher gregorián húsvét-algoritmus
   function easterSunday(year){
     var a = year % 19, b = Math.floor(year / 100), c = year % 100;
@@ -91,6 +111,9 @@
     if (CATHOLIC_FIXED[key]) raw.push({ type: 'cat', label: CATHOLIC_FIXED[key] });
     var catMov = movableMap(year, CATHOLIC_MOVABLE);
     if (catMov[key]) raw.push({ type: 'cat', label: catMov[key] });
+    var mem = MEMORIAL_FIXED[key];
+    if (mem && year >= mem[1]) raw.push({ type: 'mem', label: mem[0] });
+    if (isHeroesDay(year, m, d)) raw.push({ type: 'mem', label: HEROES_LABEL });
     // azonos nevű ünnepek (pl. "Karácsony" nemzeti + katolikus) összevonása
     var byLabel = {}, order = [];
     raw.forEach(function(h){
@@ -125,6 +148,12 @@
     if (b === null) return [];
     return (NAMEDAYS[m] && NAMEDAYS[m][b - 1]) || [];
   }
+  // Az adott nap további (nem fő) nevei a bővített listából; szökőévi eltolással.
+  function getExtraNames(y, m, d){
+    var b = baseDay(y, m, d);
+    if (b === null || !EXT) return [];
+    return (EXT.days[m] && EXT.days[m][b - 1]) || [];
+  }
 
   function normalize(s){
     return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -132,17 +161,39 @@
   function pad2(n){ return n < 10 ? '0' + n : '' + n; }
 
   // ---- név → napok index ----
-  var ENTRIES = []; // {month, day (alapnap), name, norm}
-  var NAME_SET = {};
+  // main: true = fő névnap (NAMEDAYS, a Wikipédia napi szócikkeinek félkövér nevei),
+  // false = csak a bővített listában szereplő, mellékes névnap.
+  var ENTRIES = []; // {month, day (alapnap), name, main}
+  var BY_NAME = {}; // név → bejegyzései
+  var MAIN_NAMES = {};
+  function addEntry(mo, day, n, main){
+    var e = { month: mo, day: day, name: n, main: main };
+    ENTRIES.push(e);
+    (BY_NAME[n] || (BY_NAME[n] = [])).push(e);
+    if (main) MAIN_NAMES[n] = true;
+  }
   for (var mo = 1; mo <= 12; mo++) {
     NAMEDAYS[mo].forEach(function(names, idx){
-      names.forEach(function(n){
-        ENTRIES.push({ month: mo, day: idx + 1, name: n, norm: normalize(n) });
-        NAME_SET[n] = true;
-      });
+      names.forEach(function(n){ addEntry(mo, idx + 1, n, true); });
+    });
+    if (EXT) EXT.days[mo].forEach(function(names, idx){
+      names.forEach(function(n){ addEntry(mo, idx + 1, n, false); });
     });
   }
-  var UNIQUE_NAMES = Object.keys(NAME_SET).sort(function(a, b){ return a.localeCompare(b, 'hu'); });
+  var UNIQUE_NAMES = Object.keys(BY_NAME).sort(function(a, b){ return a.localeCompare(b, 'hu'); });
+  var UNIQUE_NORM = UNIQUE_NAMES.map(normalize);
+  function isMainName(n){ return !!MAIN_NAMES[n]; }
+  // Egy név "saját" napjai (követés, értesítő, .ics): a fő névnapjai, ha vannak,
+  // különben a bővített lista szerinti összes napja.
+  function ownEntries(name){
+    var all = BY_NAME[name] || [];
+    return isMainName(name) ? all.filter(function(e){ return e.main; }) : all;
+  }
+  function isOwnNameDay(name, y, m, d){
+    var b = baseDay(y, m, d);
+    if (b === null) return false;
+    return ownEntries(name).some(function(e){ return e.month === m && e.day === b; });
+  }
 
   function dayDiff(fromY, fromM, fromD, y, m, d){
     return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(fromY, fromM - 1, fromD)) / 86400000);
@@ -161,8 +212,8 @@
   // Egy név összes névnapja a következő előfordulás szerint rendezve.
   function occurrences(name, from){
     var seen = {};
-    return ENTRIES.filter(function(e){ return e.name === name; })
-      .map(function(e){ return nextDateOfEntry(e, from); })
+    return (BY_NAME[name] || [])
+      .map(function(e){ var o = nextDateOfEntry(e, from); o.main = e.main; return o; })
       .filter(function(o){
         var k = o.month + '-' + o.day;
         if (seen[k]) return false;
@@ -171,8 +222,11 @@
       })
       .sort(function(a, b){ return a.diff - b.diff; });
   }
+  // A kiemelendő következő névnap: a legközelebbi fő névnap, ha a névnek van ilyen,
+  // különben a legközelebbi (mellékes) névnap.
   function nextOccurrence(name, from){
     var all = occurrences(name, from);
+    for (var i = 0; i < all.length; i++) if (all[i].main) return all[i];
     return all.length ? all[0] : null;
   }
 
@@ -180,11 +234,18 @@
   function findNames(query){
     var norm = normalize(query);
     if (!norm) return [];
-    var exact = UNIQUE_NAMES.filter(function(n){ return normalize(n) === norm; });
+    // a normalizált alakok előre kiszámolva: több ezer névnél is gyors
+    function pick(test){
+      var out = [];
+      for (var i = 0; i < UNIQUE_NORM.length; i++) if (test(UNIQUE_NORM[i])) out.push(UNIQUE_NAMES[i]);
+      // a fő névnapos nevek előre, egyébként betűrendben
+      return out.filter(isMainName).concat(out.filter(function(n){ return !isMainName(n); }));
+    }
+    var exact = pick(function(n){ return n === norm; });
     if (exact.length) return exact;
-    var pre = UNIQUE_NAMES.filter(function(n){ return normalize(n).indexOf(norm) === 0; });
+    var pre = pick(function(n){ return n.indexOf(norm) === 0; });
     if (pre.length) return pre;
-    return UNIQUE_NAMES.filter(function(n){ return normalize(n).indexOf(norm) !== -1; });
+    return pick(function(n){ return n.indexOf(norm) !== -1; });
   }
 
   // Dátumkeresés: "márc 8", "március 8.", "03.08", "3/8", "2027-03-08".
@@ -267,7 +328,8 @@
       for (var d = 1; d <= daysInMonth(year, m); d++) {
         getHolidays(year, m, d).forEach(function(h){
           var both = h.types.indexOf('nat') !== -1 && h.types.indexOf('cat') !== -1;
-          var typeLabel = both ? 'Nemzeti és katolikus ünnep' : h.types[0] === 'nat' ? 'Nemzeti ünnep' : 'Katolikus ünnep';
+          var typeLabel = both ? 'Nemzeti és katolikus ünnep' : h.types[0] === 'nat' ? 'Nemzeti ünnep'
+            : h.types[0] === 'mem' ? 'Nemzeti emléknap' : 'Katolikus ünnep';
           ev.push('BEGIN:VEVENT',
             'UID:unnep-' + icsDate(year, m, d) + '-' + slug(h.label) + UID_HOST,
             'DTSTAMP:' + stamp,
@@ -306,7 +368,7 @@
     }
     names.forEach(function(name){
       var seen = {};
-      ENTRIES.filter(function(e){ return e.name === name; }).forEach(function(e){
+      ownEntries(name).forEach(function(e){
         var key = pad2(e.month) + pad2(e.day);
         if (seen[key]) return;
         seen[key] = true;
@@ -336,7 +398,9 @@
 
   return {
     NAMEDAYS: NAMEDAYS, MONTH_NAMES: MONTH_NAMES, WEEKDAY_FULL: WEEKDAY_FULL, WEEKDAY_SHORT: WEEKDAY_SHORT,
-    ENTRIES: ENTRIES, UNIQUE_NAMES: UNIQUE_NAMES,
+    ENTRIES: ENTRIES, UNIQUE_NAMES: UNIQUE_NAMES, getExtraNames: getExtraNames, isMainName: isMainName,
+    isOwnNameDay: isOwnNameDay,
+    hasExtendedNames: !!EXT,
     easterSunday: easterSunday, getHolidays: getHolidays, isLeap: isLeap, isLeapDay: isLeapDay,
     daysInMonth: daysInMonth, getNames: getNames, baseDay: baseDay, actualDay: actualDay,
     normalize: normalize, pad2: pad2, dayDiff: dayDiff,

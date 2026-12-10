@@ -1,7 +1,21 @@
 <!doctype html>
+<html lang="hu">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalendárium</title>
+<title>Kalendárium – névnapok és ünnepek</title>
+<meta name="description" content="Magyar névnaptár ünnepekkel: kinek mikor van névnapja, keresés névre és dátumra, követett névnapok emlékeztetővel, naptárexport. Offline is működik.">
+<meta name="theme-color" content="#0B6E5B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1F1C" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Kalendárium – névnapok és ünnepek">
+<meta property="og:description" content="Kinek mikor van névnapja? Magyar névnaptár ünnepekkel, kereséssel és naptárba menthető emlékeztetővel.">
+<meta property="og:url" content="https://menyuswin.github.io/nevnapnaptar/">
+<meta property="og:image" content="https://menyuswin.github.io/nevnapnaptar/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -79,7 +93,7 @@
   /* ---- top bar ---- */
   .topbar{
     display:flex;
-    align-items:flex-end;
+    align-items:flex-start;
     justify-content:space-between;
     gap:20px;
     flex-wrap:wrap;
@@ -230,7 +244,7 @@
     font-size:.92rem; font-weight:600; box-shadow:var(--shadow);
   }
   .today-alert .mail-btn{
-    font-family:'IBM Plex Mono', monospace; font-size:.78rem; letter-spacing:.03em; text-transform:uppercase;
+    font-family:inherit; font-weight:700; font-size:.78rem; letter-spacing:.03em; text-transform:uppercase;
     text-decoration:none; color:var(--accent-ink);
     background:rgba(255,255,255,.18); border-radius:999px; padding:8px 14px;
     white-space:nowrap;
@@ -347,7 +361,32 @@
   .yv-date{ color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; padding-top:1px; }
   .yv-holidays{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
   .yv-empty{ padding:18px; color:var(--muted); font-size:.9rem; }
-  .weekrow[hidden], .cal-grid[hidden], .selected-strip[hidden], .year-view[hidden], .today-alert[hidden]{ display:none !important; }
+  .weekrow[hidden], .cal-grid[hidden], .selected-strip[hidden], .year-view[hidden], .today-alert[hidden], .followed-export[hidden]{ display:none !important; }
+
+  /* ---- keresési találatok ---- */
+  #search-result .sr-label{ display:block; margin-bottom:6px; }
+  .sr-picks, .sr-dates{ display:inline-flex; flex-wrap:wrap; gap:6px; vertical-align:middle; }
+  .sr-dates{ margin:4px 0; }
+  .sr-pick, .sr-date, .share-btn, .fe-btn{
+    font:inherit; font-size:.82rem; cursor:pointer;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:6px 11px; min-height:32px;
+  }
+  .sr-date.next{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
+  .sr-pick:hover, .sr-date:hover, .share-btn:hover, .fe-btn:hover{ border-color:var(--accent); }
+  .sr-pick:focus-visible, .sr-date:focus-visible, .share-btn:focus-visible, .fe-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+  .sr-more{ align-self:center; font-size:.8rem; }
+  #search-result .name-chip{ font-weight:700; color:var(--ink); }
+  #search-result .share-btn{ margin-left:2px; }
+  .selected-strip{ justify-content:space-between; gap:8px 12px; flex-wrap:wrap; }
+  .selected-strip .share-btn{ font-size:.78rem; padding:4px 10px; min-height:28px; }
+
+  /* ---- követettek exportja ---- */
+  .followed-export{ display:flex; flex-direction:column; gap:6px; margin-top:6px; padding-top:10px; border-top:1px solid var(--line); font-size:.85rem; }
+  .followed-export .fe-note{ margin:0; color:var(--muted); font-size:.8rem; line-height:1.4; }
+  .followed-export label{ display:flex; align-items:center; gap:8px; min-height:28px; }
+  .followed-export input{ accent-color:var(--accent); width:18px; height:18px; }
+  .fe-btn{ align-self:flex-start; background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:700; }
 
   footer{
     margin-top:22px; font-size:.78rem; color:var(--muted); text-align:center;
@@ -378,6 +417,15 @@
   }
 
   @media print{
+    /* sötét témában is világos nyomat */
+    html:root:root:root{
+      --bg:#fff; --surface:#fff; --surface-2:#F5F8F6; --ink:#000; --muted:#444; --line:#ccc;
+      --accent:#0B6E5B; --accent-ink:#fff; --gold:#B8863B; --gold-soft:#F3E9D6; --hit:#FDF3E3;
+      --nat:#B23A2E; --nat-tint:#F6DEDA; --cat:#6B4F9E; --cat-tint:#E6DEF2; --shadow:none;
+      color-scheme:light;
+    }
+    .today-alert, #search-result{ display:none !important; }
+    .selected-strip .share-btn{ display:none; }
     body{ padding:0; background:#fff; color:#000; display:block; }
     .search-wrap, .cal-nav, .selected-strip, footer, .rail{ display:none !important; }
     .layout{ display:block; }
@@ -440,7 +488,13 @@
           <input type="email" id="reminder-email" placeholder="te@pelda.hu" autocomplete="email">
         </div>
         <ul class="followed-list" id="followed-list"></ul>
-        <p class="followed-empty" id="followed-empty">Kattints egy csillagra egy névnél a mai nap kártyán vagy a kiválasztott napnál, hogy kövesd.</p>
+        <p class="followed-empty" id="followed-empty">Kattints egy csillagra egy névnél a mai nap kártyán, a kiválasztott napnál vagy a keresőben, hogy kövesd.</p>
+        <div class="followed-export" id="followed-export" hidden>
+          <p class="fe-note">Valódi emlékeztető: töltsd le, és add hozzá a telefonod naptárához. Évente ismétlődik.</p>
+          <label><input type="checkbox" id="alarm-morning" checked> Aznap reggel 9-kor</label>
+          <label><input type="checkbox" id="alarm-evening"> Előző este 6-kor</label>
+          <button type="button" class="fe-btn" id="followed-export-btn">Naptárba (.ics)</button>
+        </div>
       </div>
     </div>
 
@@ -452,7 +506,7 @@
           <button class="cal-btn today-btn" id="today-btn">Ma</button>
           <button class="cal-btn" id="next-btn" aria-label="Következő">›</button>
           <button class="cal-btn view-btn" id="year-toggle-btn" aria-pressed="false">Éves áttekintés</button>
-          <button class="cal-btn" id="export-btn" aria-label="Ünnepek letöltése naptárfájlként (.ics)" title="Naptárfájl (.ics)">📤</button>
+          <button class="cal-btn" id="export-btn" aria-label="Az év ünnepei naptárfájlként (.ics)" title="Ünnepek naptárfájlként (.ics)">📤</button>
           <button class="cal-btn" id="print-btn" aria-label="Nyomtatás" title="Nyomtatás">🖨️</button>
         </div>
       </div>
@@ -467,100 +521,19 @@
 
   <footer>
     A névnapok a széles körben használt magyar névnaptárt követik — egyes naptárak másod­neveket eltérően rendelhetnek egy-egy naphoz.
-    Február 29-éhez hagyományosan nem tartozik névnap.
+    Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
     A piros jelölésű napok Magyarország hivatalos munkaszüneti napjai, a lilák a katolikus egyházi év főbb ünnepei — a húsvéthez kötött, mozgó ünnepek (pl. nagypéntek, pünkösd, úrnapja) minden évre automatikusan újraszámolva.
   </footer>
 </div>
 
+<script src="kalendarium-core.js"></script>
 <script>
 (function(){
   "use strict";
-
-  // month → array of day entries (index 0 = day 1), each entry = array of names
-  var NAMEDAYS = {
-    1: [["Fruzsina"],["Ábel"],["Genovéva","Benjámin"],["Titusz","Leona"],["Simon"],["Boldizsár"],["Attila","Ramóna"],["Gyöngyvér"],["Marcell"],["Melánia"],["Ágota"],["Ernő"],["Veronika"],["Bódog"],["Loránd","Lóránt"],["Gusztáv"],["Antal","Antónia"],["Piroska"],["Sára","Márió"],["Fábián","Sebestyén"],["Ágnes"],["Vince","Artúr"],["Zelma","Rajmund"],["Timót"],["Pál"],["Vanda","Paula"],["Angelika"],["Károly","Karola"],["Adél"],["Martina","Gerda"],["Marcella"]],
-    2: [["Ignác"],["Karolina","Aida"],["Balázs"],["Csenge","Ráhel"],["Ágota","Ingrid"],["Dorottya","Dóra"],["Tódor","Rómeó"],["Aranka"],["Abigél","Alex"],["Elvira"],["Bertold","Marietta"],["Lívia","Lídia"],["Ella","Linda"],["Bálint","Valentin"],["Georgina","Kolos"],["Julianna","Lilla"],["Donát"],["Bernadett"],["Zsuzsanna"],["Aladár","Álmos"],["Eleonóra"],["Gerzson"],["Alfréd"],["Mátyás"],["Géza"],["Edina"],["Ákos","Bátor"],["Elemér"]],
-    3: [["Albin"],["Lujza"],["Kornélia"],["Kázmér"],["Adorján","Adrián"],["Leonóra","Inez"],["Tamás"],["Zoltán"],["Fanni","Franciska"],["Ildikó"],["Szilárd"],["Gergely"],["Krisztián","Ajtony"],["Matild"],["Kristóf"],["Henrietta"],["Gertrúd"],["Sándor","Ede"],["József"],["Klaudia"],["Benedek"],["Beáta","Izolda"],["Emőke"],["Gábor","Karina"],["Írisz","Irén"],["Emánuel"],["Hajnalka"],["Gedeon","Johanna"],["Auguszta"],["Zalán"],["Árpád"]],
-    4: [["Hugó"],["Áron"],["Buda","Richárd"],["Izidor"],["Vince"],["Vilmos","Bíborka"],["Herman"],["Dénes"],["Erhard"],["Zsolt"],["Leó","Szaniszló"],["Gyula"],["Ida"],["Tibor"],["Anasztázia","Tas"],["Csongor"],["Rudolf"],["Andrea","Ilma"],["Emma"],["Tivadar"],["Konrád"],["Csilla","Noémi"],["Béla"],["György"],["Márk"],["Ervin"],["Zita"],["Valéria"],["Péter"],["Katalin","Kitti"]],
-    5: [["Fülöp","Jakab"],["Zsigmond"],["Irma","Tímea"],["Mónika","Flórián"],["Györgyi"],["Ivett","Frida"],["Gizella"],["Mihály"],["Gergely"],["Ármin","Pálma"],["Ferenc"],["Pongrác"],["Szervác","Imola"],["Bonifác"],["Szonja","Zsófia"],["Botond","Mózes"],["Paszkál"],["Erik","Alexandra"],["Ivó","Milán"],["Bernát","Felícia"],["Konstantin"],["Júlia","Rita"],["Dezső"],["Eszter","Eliza"],["Orbán"],["Fülöp","Evelin"],["Hella"],["Emil","Csanád"],["Magdolna"],["Janka","Zsanett"],["Angéla","Petronella"]],
-    6: [["Tünde"],["Kármen","Anita"],["Klotild"],["Bulcsú"],["Fatime"],["Norbert","Cintia"],["Róbert"],["Medárd"],["Félix"],["Margit","Gréta"],["Barnabás"],["Villő"],["Antal","Anett"],["Vazul"],["Jolán","Vid"],["Jusztin"],["Alida","Laura"],["Arnold","Levente"],["Gyárfás"],["Rafael"],["Alajos","Leila"],["Paulina"],["Zoltán"],["Iván"],["Vilmos"],["János","Pál"],["László"],["Levente","Irén"],["Péter","Pál"],["Pál"]],
-    7: [["Tihamér","Annamária"],["Ottó"],["Kornél","Soma"],["Ulrik"],["Emese","Sarolta"],["Csaba"],["Apollónia"],["Ellák"],["Lukrécia"],["Amália"],["Nóra","Lili"],["Izabella","Dalma"],["Jenő"],["Örs","Stella"],["Henrik","Roland"],["Valter"],["Elek","Endre"],["Frigyes"],["Emília"],["Illés"],["Dániel","Daniella"],["Magdolna"],["Lenke"],["Kinga","Kincső"],["Kristóf","Jakab"],["Anna","Anikó"],["Olga","Liliána"],["Szabolcs"],["Márta","Flóra"],["Judit","Xénia"],["Oszkár"]],
-    8: [["Boglárka"],["Lehel"],["Hermina"],["Domonkos","Dominika"],["Krisztina"],["Berta","Bettina"],["Ibolya"],["László"],["Emőd"],["Lőrinc"],["Zsuzsanna","Tiborc"],["Klára"],["Ipoly"],["Marcell"],["Mária"],["Ábrahám"],["Jácint"],["Ilona"],["Huba"],["István"],["Sámuel","Hajna"],["Menyhért","Mirjam"],["Bence"],["Bertalan"],["Lajos","Patrícia"],["Izsó"],["Gáspár"],["Ágoston"],["Beatrix","Erna"],["Rózsa"],["Erika","Bella"]],
-    9: [["Egyed","Egon"],["Rebeka","Dorina"],["Hilda"],["Rozália"],["Viktor","Lőrinc"],["Zakariás"],["Regina"],["Mária","Adrienn"],["Ádám"],["Nikolett","Hunor"],["Teodóra"],["Mária"],["Kornél"],["Szeréna","Roxána"],["Enikő","Melitta"],["Edit"],["Zsófia"],["Diána"],["Vilhelmina"],["Friderika"],["Máté","Mirella"],["Móric"],["Tekla"],["Gellért","Mercédesz"],["Eufrozina","Kende"],["Jusztina"],["Adalbert"],["Vencel"],["Mihály"],["Jeromos"]],
-    10: [["Malvin"],["Petra"],["Helga","Ida"],["Ferenc"],["Aurél"],["Brúnó","Renáta"],["Amália"],["Koppány"],["Dénes"],["Gedeon"],["Brigitta"],["Miksa"],["Kálmán","Ede"],["Helén"],["Teréz"],["Gál"],["Hedvig"],["Lukács"],["Nándor"],["Vendel"],["Orsolya"],["Előd"],["Gyöngyi","Nikoletta"],["Salamon"],["Blanka","Bianka"],["Dömötör"],["Szabina"],["Simon","Szimonetta"],["Nárcisz"],["Alfonz"],["Farkas"]],
-    11: [["Marianna"],["Achilles"],["Győző"],["Károly"],["Imre"],["Lénárd"],["Rezső"],["Zsombor"],["Tivadar"],["Réka"],["Márton"],["Jónás","Renátó"],["Szilvia"],["Aliz"],["Albert","Lipót"],["Ödön"],["Gergő","Hortenzia"],["Jenő"],["Erzsébet"],["Jolán"],["Olivér"],["Cecília"],["Kelemen","Klementina"],["Emma"],["Katalin"],["Virág"],["Virgil"],["Stefánia"],["Taksony"],["András","Andor"]],
-    12: [["Elza"],["Melinda","Vivien"],["Ferenc","Olívia"],["Barbara","Borbála"],["Vilma"],["Miklós"],["Ambrus"],["Mária"],["Natália"],["Judit"],["Árpád"],["Gabriella"],["Luca","Otília"],["Szilárda"],["Valér"],["Aletta","Etelka"],["Lázár","Olimpia"],["Auguszta"],["Viola"],["Teofil"],["Tamás"],["Zénó"],["Viktória"],["Ádám","Éva"],["Eugénia"],["István"],["János"],["Kamilla"],["Tamás","Tamara"],["Dávid"],["Szilveszter"]]
-  };
-
-  var MONTH_NAMES = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
-  var WEEKDAY_FULL = ["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
-  var WEEKDAY_SHORT = ["V","H","K","Sze","Cs","P","Szo"];
-
-  // ---- national (hivatalos munkaszüneti nap) és katolikus ünnepek ----
-  var NATIONAL_FIXED = {
-    "1-1": "Újév", "3-15": "Nemzeti ünnep", "5-1": "A munka ünnepe",
-    "8-20": "Az államalapítás ünnepe", "10-23": "Nemzeti ünnep",
-    "11-1": "Mindenszentek", "12-25": "Karácsony", "12-26": "Karácsony másnapja"
-  };
-  var CATHOLIC_FIXED = {
-    "1-1": "Szűz Mária, Isten Anyja", "1-6": "Vízkereszt",
-    "2-2": "Gyertyaszentelő Boldogasszony", "3-19": "Szent József",
-    "3-25": "Gyümölcsoltó Boldogasszony", "6-24": "Keresztelő Szent János",
-    "6-29": "Szent Péter és Pál", "8-15": "Nagyboldogasszony",
-    "9-8": "Kisboldogasszony", "9-14": "Szent Kereszt felmagasztalása",
-    "11-1": "Mindenszentek", "11-2": "Halottak napja",
-    "12-8": "Szeplőtelen fogantatás", "12-25": "Karácsony",
-    "12-26": "Szent István első vértanú"
-  };
-  // eltolás húsvétvasárnaptól (napban), [offset, megnevezés]
-  var NATIONAL_MOVABLE = [[-2, "Nagypéntek"], [1, "Húsvéthétfő"], [50, "Pünkösdhétfő"]];
-  var CATHOLIC_MOVABLE = [
-    [-46, "Hamvazószerda"], [-7, "Virágvasárnap"], [-3, "Nagycsütörtök"], [-2, "Nagypéntek"],
-    [0, "Húsvétvasárnap"], [1, "Húsvéthétfő"], [39, "Áldozócsütörtök"],
-    [49, "Pünkösdvasárnap"], [50, "Pünkösdhétfő"], [60, "Úrnapja"]
-  ];
-
-  // Meeus/Jones/Butcher gregorián húsvét-algoritmus
-  function easterSunday(year){
-    var a = year % 19, b = Math.floor(year / 100), c = year % 100;
-    var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-    var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-    var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
-    var m = Math.floor((a + 11 * h + 22 * l) / 451);
-    var month = Math.floor((h + l - 7 * m + 114) / 31);
-    var day = ((h + l - 7 * m + 114) % 31) + 1;
-    return new Date(year, month - 1, day);
-  }
-
-  var movableCache = {};
-  function movableMap(year, offsets){
-    var key = year + ':' + offsets.length + (offsets === NATIONAL_MOVABLE ? 'n' : 'c');
-    if (movableCache[key]) return movableCache[key];
-    var easter = easterSunday(year), map = {};
-    offsets.forEach(function(o){
-      var d = new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + o[0]);
-      map[(d.getMonth() + 1) + '-' + d.getDate()] = o[1];
-    });
-    movableCache[key] = map;
-    return map;
-  }
-
-  function getHolidays(year, m, d){
-    var key = m + '-' + d, raw = [];
-    if (NATIONAL_FIXED[key]) raw.push({ type: 'nat', label: NATIONAL_FIXED[key] });
-    var natMov = movableMap(year, NATIONAL_MOVABLE);
-    if (natMov[key]) raw.push({ type: 'nat', label: natMov[key] });
-    if (CATHOLIC_FIXED[key]) raw.push({ type: 'cat', label: CATHOLIC_FIXED[key] });
-    var catMov = movableMap(year, CATHOLIC_MOVABLE);
-    if (catMov[key]) raw.push({ type: 'cat', label: catMov[key] });
-    // azonos nevű ünnepek (pl. "Karácsony" nemzeti + katolikus) összevonása
-    var byLabel = {}, order = [];
-    raw.forEach(function(h){
-      if (!byLabel[h.label]) { byLabel[h.label] = { label: h.label, types: [] }; order.push(h.label); }
-      if (byLabel[h.label].types.indexOf(h.type) === -1) byLabel[h.label].types.push(h.type);
-    });
-    return order.map(function(l){ return byLabel[l]; });
-  }
+  var K = window.Kalendarium;
+  var MONTH_NAMES = K.MONTH_NAMES, WEEKDAY_FULL = K.WEEKDAY_FULL, WEEKDAY_SHORT = K.WEEKDAY_SHORT;
+  var getHolidays = K.getHolidays, daysInMonth = K.daysInMonth;
+  function getNames(y, m, d){ return K.getNames(y, m, d); }
 
   function holidayTagsHtml(holidays){
     return holidays.map(function(h){
@@ -569,27 +542,25 @@
     }).join('');
   }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function shortDate(o){ return o.day + '. ' + MONTH_NAMES[o.month - 1].slice(0, 3) + '.'; }
+  function longDate(o){ return o.year + '. ' + MONTH_NAMES[o.month - 1] + ' ' + o.day + '.'; }
+  function isoDate(o){ return o.year + '-' + K.pad2(o.month) + '-' + K.pad2(o.day); }
+  function whenText(diff){ return diff === 0 ? 'ma' : diff === 1 ? 'holnap' : diff + ' nap múlva'; }
 
-  function isLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
-  function daysInMonth(y, m){ return new Date(y, m, 0).getDate(); }
-  function getNames(m, d){
-    if (m === 2 && d === 29) return [];
-    var entry = NAMEDAYS[m][d - 1];
-    return entry || [];
+  // ---- "ma" (éjfél után és visszatéréskor frissül) ----
+  var todayY, todayM, todayD, todayDow;
+  function readToday(){
+    var t = new Date();
+    var changed = t.getFullYear() !== todayY || t.getMonth() + 1 !== todayM || t.getDate() !== todayD;
+    todayY = t.getFullYear(); todayM = t.getMonth() + 1; todayD = t.getDate(); todayDow = t.getDay();
+    return changed;
   }
-  function normalize(s){
-    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  }
-  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  readToday();
+  function todayObj(){ return { year: todayY, month: todayM, day: todayD }; }
 
-  var today = new Date();
-  var todayY = today.getFullYear(), todayM = today.getMonth() + 1, todayD = today.getDate();
-
+  // Induláskor mindig az aktuális hónap (a mentett nézet csak kompatibilitás miatt íródik).
   var view = { year: todayY, month: todayM };
-  try {
-    var saved = JSON.parse(localStorage.getItem('kalendarium-view') || 'null');
-    if (saved && saved.year && saved.month) view = saved;
-  } catch (e) {}
+  function saveView(){ try { localStorage.setItem('kalendarium-view', JSON.stringify(view)); } catch (e) {} }
 
   var selected = null; // {year, month, day}
 
@@ -618,28 +589,16 @@
       '<span class="star" aria-hidden="true">' + (isF ? '★' : '☆') + '</span>' + esc(name) + '</button>';
   }
 
-  function nextOccurrence(name){
-    var matches = allEntries.filter(function(e){ return e.name === name; });
-    if (!matches.length) return null;
-    var best = null, bestDiff = Infinity;
-    matches.forEach(function(e){
-      var diff = daysUntil(todayY, e.month, e.day);
-      if (diff < 0) diff = daysUntil(todayY + 1, e.month, e.day);
-      if (diff < bestDiff) { bestDiff = diff; best = e; }
-    });
-    return { entry: best, diff: bestDiff };
-  }
-
   function renderFollowedList(){
     var listEl = document.getElementById('followed-list');
     var emptyEl = document.getElementById('followed-empty');
+    document.getElementById('followed-export').hidden = !followed.length;
     if (!followed.length) { listEl.innerHTML = ''; emptyEl.hidden = false; return; }
     emptyEl.hidden = true;
-    var rows = followed.map(function(name){ return { name: name, occ: nextOccurrence(name) }; })
+    var rows = followed.map(function(name){ return { name: name, occ: K.nextOccurrence(name, todayObj()) }; })
       .sort(function(a, b){ return (a.occ ? a.occ.diff : Infinity) - (b.occ ? b.occ.diff : Infinity); });
     listEl.innerHTML = rows.map(function(r){
-      var nextText = !r.occ ? '' : r.occ.diff === 0 ? 'ma' : r.occ.diff === 1 ? 'holnap'
-        : r.occ.entry.day + '. ' + MONTH_NAMES[r.occ.entry.month - 1].slice(0, 3) + '.';
+      var nextText = !r.occ ? '' : r.occ.diff <= 1 ? whenText(r.occ.diff) : shortDate(r.occ);
       return '<li><span class="fl-info"><span class="fl-name">' + esc(r.name) + '</span> <span class="fl-next">' + esc(nextText) + '</span></span>' +
         '<button type="button" class="fl-remove" data-name="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' törlése a követettek közül">×</button></li>';
     }).join('');
@@ -654,7 +613,7 @@
   }
 
   function renderTodayAlert(){
-    var matches = getNames(todayM, todayD).filter(function(n){ return followed.indexOf(n) !== -1; });
+    var matches = getNames(todayY, todayM, todayD).filter(function(n){ return followed.indexOf(n) !== -1; });
     var alertEl = document.getElementById('today-alert');
     if (!matches.length) { alertEl.hidden = true; return; }
     alertEl.hidden = false;
@@ -663,12 +622,7 @@
   }
 
   function refreshSelectedStrip(){
-    if (!selected) return;
-    renderStrip({
-      year: selected.year, month: selected.month, day: selected.day,
-      names: getNames(selected.month, selected.day),
-      holidays: getHolidays(selected.year, selected.month, selected.day)
-    });
+    if (selected) renderStrip(selected);
   }
 
   function toggleFollowed(name){
@@ -679,30 +633,55 @@
     refreshSelectedStrip();
     renderFollowedList();
     renderTodayAlert();
+    if (lastSearch) renderSearch(lastSearch);
+  }
+
+  // ---- calendar navigation helpers ----
+  function showDay(o, opts){
+    if (mode === 'year') setMode('month');
+    view = { year: o.year, month: o.month };
+    saveView();
+    selected = { year: o.year, month: o.month, day: o.day };
+    if (opts && opts.hit) searchHit = selected;
+    renderCalendar();
+    renderStrip(selected);
+    if (!(opts && opts.keepHash)) setHash('nap=' + isoDate(o));
   }
 
   document.addEventListener('click', function(e){
     var chip = e.target.closest('.name-chip');
-    if (chip) { e.preventDefault(); toggleFollowed(chip.getAttribute('data-name')); return; }
+    if (chip) {
+      e.preventDefault();
+      var name = chip.getAttribute('data-name');
+      var focusSel = chip.closest('#search-result') ? '#search-result .name-chip[data-name="' + cssEsc(name) + '"]' : null;
+      toggleFollowed(name);
+      if (focusSel) { var again = document.querySelector(focusSel); if (again) again.focus(); }
+      return;
+    }
     var rm = e.target.closest('.fl-remove');
-    if (rm) { toggleFollowed(rm.getAttribute('data-name')); }
+    if (rm) { toggleFollowed(rm.getAttribute('data-name')); return; }
+    var pick = e.target.closest('.sr-pick');
+    if (pick) {
+      var input = document.getElementById('search');
+      input.value = pick.getAttribute('data-name');
+      runSearch();
+      var first = document.querySelector('#search-result .sr-date');
+      if (first) first.focus();
+      return;
+    }
+    var jump = e.target.closest('.sr-date');
+    if (jump) {
+      var p = jump.getAttribute('data-date').split('-');
+      showDay({ year: +p[0], month: +p[1], day: +p[2] }, { hit: true, keepHash: true });
+      return;
+    }
+    if (e.target.closest('.share-btn')) shareCurrent(e.target.closest('.share-btn'));
   });
+  function cssEsc(s){ return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'); }
 
-  // ---- build search index ----
-  var allEntries = []; // {month, day, name, norm}
-  var namesSeen = {};
-  for (var m = 1; m <= 12; m++) {
-    NAMEDAYS[m].forEach(function(names, idx){
-      var d = idx + 1;
-      names.forEach(function(n){
-        allEntries.push({ month: m, day: d, name: n, norm: normalize(n) });
-        namesSeen[n] = true;
-      });
-    });
-  }
-  var uniqueNames = Object.keys(namesSeen).sort(function(a,b){ return a.localeCompare(b, 'hu'); });
+  // ---- datalist ----
   var datalist = document.getElementById('name-list');
-  uniqueNames.forEach(function(n){
+  K.UNIQUE_NAMES.forEach(function(n){
     var opt = document.createElement('option');
     opt.value = n;
     datalist.appendChild(opt);
@@ -710,14 +689,14 @@
 
   // ---- render hero ----
   function renderHero(){
-    var names = getNames(todayM, todayD);
+    var names = getNames(todayY, todayM, todayD);
     document.getElementById('hero-day').textContent = todayD;
-    document.getElementById('hero-weekday').textContent = WEEKDAY_FULL[today.getDay()];
+    document.getElementById('hero-weekday').textContent = WEEKDAY_FULL[todayDow];
     document.getElementById('hero-monthyear').textContent = MONTH_NAMES[todayM - 1] + ' · ' + todayY;
     var namesEl = document.getElementById('hero-names');
     namesEl.innerHTML = names.length
       ? names.map(nameChipHtml).join(', ')
-      : '<span class="empty">Ma nincs névnap.</span>';
+      : '<span class="empty">' + (K.isLeapDay(todayY, todayM, todayD) ? 'Ma szökőnap van, nincs névnap.' : 'Ma nincs névnap.') + '</span>';
     document.getElementById('hero-holidays').innerHTML = holidayTagsHtml(getHolidays(todayY, todayM, todayD));
   }
 
@@ -728,7 +707,7 @@
     for (var i = 1; i <= 5; i++) {
       var d = new Date(todayY, todayM - 1, todayD + i);
       var y = d.getFullYear(), mo = d.getMonth() + 1, da = d.getDate();
-      var names = getNames(mo, da);
+      var names = getNames(y, mo, da);
       var holidays = getHolidays(y, mo, da);
       var li = document.createElement('li');
       var dateSpan = document.createElement('span');
@@ -738,7 +717,7 @@
       main.className = 'u-main';
       var nameSpan = document.createElement('span');
       nameSpan.className = names.length ? 'u-names' : 'u-names empty';
-      nameSpan.textContent = names.length ? names.join(', ') : '—';
+      nameSpan.textContent = names.length ? names.join(', ') : (K.isLeapDay(y, mo, da) ? 'szökőnap' : '—');
       main.appendChild(nameSpan);
       if (holidays.length) {
         var hSpan = document.createElement('span');
@@ -764,34 +743,35 @@
     var nextMonth = month === 12 ? 1 : month + 1;
     var nextYear = month === 12 ? year + 1 : year;
     var prevMonthDays = daysInMonth(prevYear, prevMonth);
-
+    function cell(y, m, d, inMonth){
+      return { year: y, month: m, day: d, inMonth: inMonth, names: getNames(y, m, d), holidays: getHolidays(y, m, d) };
+    }
     var cells = [];
-    for (var i = 0; i < leadCount; i++) {
-      var dnum = prevMonthDays - leadCount + 1 + i;
-      cells.push({ year: prevYear, month: prevMonth, day: dnum, inMonth: false, names: getNames(prevMonth, dnum), holidays: getHolidays(prevYear, prevMonth, dnum) });
-    }
-    for (var d = 1; d <= thisMonthDays; d++) {
-      cells.push({ year: year, month: month, day: d, inMonth: true, names: getNames(month, d), holidays: getHolidays(year, month, d) });
-    }
+    for (var i = 0; i < leadCount; i++) cells.push(cell(prevYear, prevMonth, prevMonthDays - leadCount + 1 + i, false));
+    for (var d = 1; d <= thisMonthDays; d++) cells.push(cell(year, month, d, true));
     var trailCount = (7 - (cells.length % 7)) % 7;
-    for (var j = 1; j <= trailCount; j++) {
-      cells.push({ year: nextYear, month: nextMonth, day: j, inMonth: false, names: getNames(nextMonth, j), holidays: getHolidays(nextYear, nextMonth, j) });
-    }
+    for (var j = 1; j <= trailCount; j++) cells.push(cell(nextYear, nextMonth, j, false));
     return cells;
   }
 
   function renderCalendar(){
     document.getElementById('cal-title').textContent = MONTH_NAMES[view.month - 1] + ' · ' + view.year;
     var grid = document.getElementById('cal-grid');
+    // billentyűzet-fókusz megőrzése az újrarajzolás után
+    var active = document.activeElement;
+    var focusDate = active && active.classList && active.classList.contains('cell') && grid.contains(active)
+      ? active.getAttribute('data-date') : null;
     grid.innerHTML = '';
     var cells = buildCells(view.year, view.month);
     cells.forEach(function(c){
       var el = document.createElement('div');
       el.className = 'cell' + (c.inMonth ? '' : ' out');
+      el.setAttribute('data-date', isoDate(c));
       var isToday = c.year === todayY && c.month === todayM && c.day === todayD;
       if (isToday) el.classList.add('today');
       if (selected && selected.year === c.year && selected.month === c.month && selected.day === c.day) el.classList.add('selected');
       if (searchHit && searchHit.year === c.year && searchHit.month === c.month && searchHit.day === c.day) el.classList.add('hit');
+      var leap = K.isLeapDay(c.year, c.month, c.day);
 
       var dwd = document.createElement('div');
       dwd.className = 'dwd';
@@ -803,7 +783,7 @@
       dinfo.className = 'dinfo';
       var dnames = document.createElement('div');
       dnames.className = 'dnames';
-      dnames.textContent = c.names.length ? c.names.join(', ') : '';
+      dnames.textContent = c.names.length ? c.names.join(', ') : (leap ? 'szökőnap' : '');
       dinfo.appendChild(dnames);
       if (c.holidays.length) {
         var dholidays = document.createElement('div');
@@ -818,7 +798,7 @@
       el.tabIndex = 0;
       el.setAttribute('role', 'button');
       var holidayLabel = c.holidays.length ? ', ' + c.holidays.map(function(h){ return h.label; }).join(', ') : '';
-      el.setAttribute('aria-label', c.day + '. ' + MONTH_NAMES[c.month-1] + (c.names.length ? ', ' + c.names.join(', ') : ', nincs névnap') + holidayLabel);
+      el.setAttribute('aria-label', c.day + '. ' + MONTH_NAMES[c.month-1] + (c.names.length ? ', ' + c.names.join(', ') : leap ? ', szökőnap, nincs névnap' : ', nincs névnap') + holidayLabel);
       el.addEventListener('click', function(cell){
         return function(){ selectDay(cell); };
       }(c));
@@ -827,26 +807,34 @@
       }(c));
       grid.appendChild(el);
     });
+    if (focusDate) {
+      var again = grid.querySelector('.cell[data-date="' + focusDate + '"]');
+      if (again) again.focus();
+    }
   }
 
   function renderStrip(c){
-    var holidays = c.holidays || getHolidays(c.year, c.month, c.day);
+    var names = getNames(c.year, c.month, c.day);
+    var holidays = getHolidays(c.year, c.month, c.day);
     var strip = document.getElementById('selected-strip');
     var dow = WEEKDAY_FULL[new Date(c.year, c.month - 1, c.day).getDay()];
     var label = c.day + '. ' + MONTH_NAMES[c.month - 1] + ', ' + dow + ':';
-    strip.innerHTML = label + ' <strong>' + (c.names.length ? c.names.map(nameChipHtml).join(', ') : 'nincs névnap') + '</strong>'
-      + (holidays.length ? ' &nbsp;' + holidayTagsHtml(holidays) : '');
+    var empty = K.isLeapDay(c.year, c.month, c.day) ? 'szökőnap, nincs névnap' : 'nincs névnap';
+    strip.innerHTML = '<span class="strip-main">' + label + ' <strong>' + (names.length ? names.map(nameChipHtml).join(', ') : empty) + '</strong>'
+      + (holidays.length ? ' &nbsp;' + holidayTagsHtml(holidays) : '') + '</span>'
+      + '<button type="button" class="share-btn" data-share="nap=' + isoDate(c) + '">Link másolása</button>';
   }
 
   function selectDay(c){
     selected = { year: c.year, month: c.month, day: c.day };
-    renderStrip(c);
+    renderStrip(selected);
     renderCalendar();
+    setHash('nap=' + isoDate(c));
   }
 
   function goTo(year, month){
     view = { year: year, month: month };
-    try { localStorage.setItem('kalendarium-view', JSON.stringify(view)); } catch (e) {}
+    saveView();
     renderCalendar();
   }
 
@@ -890,7 +878,7 @@
 
   function goToYear(year){
     view = { year: year, month: view.month };
-    try { localStorage.setItem('kalendarium-view', JSON.stringify(view)); } catch (e) {}
+    saveView();
     renderYearView();
     document.getElementById('cal-title').textContent = String(view.year);
   }
@@ -912,52 +900,32 @@
     goTo(y, m);
   });
   document.getElementById('today-btn').addEventListener('click', function(){
-    if (mode === 'year') setMode('month');
-    goTo(todayY, todayM);
-    selectDay({ year: todayY, month: todayM, day: todayD, names: getNames(todayM, todayD) });
+    showDay(todayObj());
   });
 
   // ---- export (.ics) ----
-  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
-  function icsDate(y, m, d){ return y + pad2(m) + pad2(d); }
-  function icsEscape(s){ return String(s).replace(/([,;])/g, '\\$1'); }
-
-  function buildIcs(year){
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalendárium//HU', 'CALSCALE:GREGORIAN'];
-    for (var m = 1; m <= 12; m++) {
-      var days = daysInMonth(year, m);
-      for (var d = 1; d <= days; d++) {
-        getHolidays(year, m, d).forEach(function(h){
-          var typeLabel = h.types.indexOf('nat') !== -1 && h.types.indexOf('cat') !== -1
-            ? 'Nemzeti és katolikus ünnep' : h.types[0] === 'nat' ? 'Nemzeti ünnep' : 'Katolikus ünnep';
-          var start = icsDate(year, m, d);
-          var endD = new Date(year, m - 1, d + 1);
-          var end = icsDate(endD.getFullYear(), endD.getMonth() + 1, endD.getDate());
-          lines.push('BEGIN:VEVENT');
-          lines.push('UID:' + start + '-' + icsEscape(h.label).replace(/\s+/g, '') + '@kalendarium.local');
-          lines.push('DTSTART;VALUE=DATE:' + start);
-          lines.push('DTEND;VALUE=DATE:' + end);
-          lines.push('SUMMARY:' + icsEscape(h.label));
-          lines.push('DESCRIPTION:' + icsEscape(typeLabel));
-          lines.push('END:VEVENT');
-        });
-      }
-    }
-    lines.push('END:VCALENDAR');
-    return lines.join('\r\n');
-  }
-
-  document.getElementById('export-btn').addEventListener('click', function(){
-    var ics = buildIcs(view.year);
-    var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  function download(text, filename){
+    var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'kalendarium-unnepek-' + view.year + '.ics';
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+
+  document.getElementById('export-btn').addEventListener('click', function(){
+    download(K.buildHolidayIcs(view.year), 'kalendarium-unnepek-' + view.year + '.ics');
+  });
+
+  document.getElementById('followed-export-btn').addEventListener('click', function(){
+    if (!followed.length) return;
+    var alarms = [];
+    if (document.getElementById('alarm-morning').checked) alarms.push('morning');
+    if (document.getElementById('alarm-evening').checked) alarms.push('evening');
+    download(K.buildFollowedIcs(followed, { fromYear: todayY, years: 10, alarms: alarms }), 'kovetett-nevnapok.ics');
   });
 
   // ---- print ----
@@ -966,48 +934,110 @@
   });
 
   // ---- search ----
-  function daysUntil(y, m, d){
-    var target = new Date(y, m - 1, d);
-    var base = new Date(todayY, todayM - 1, todayD);
-    return Math.round((target - base) / 86400000);
+  var lastSearch = null; // {type:'name'|'pick'|'date'|'none', ...}
+
+  function renderSearch(s){
+    var resultEl = document.getElementById('search-result');
+    resultEl.classList.remove('hit');
+    if (s.type === 'none') { resultEl.textContent = s.text || ''; return; }
+    if (s.type === 'pick') {
+      var shown = s.names.slice(0, 12);
+      resultEl.innerHTML = '<span class="sr-label">Melyik nevet keresed?</span><span class="sr-picks">' +
+        shown.map(function(n){ return '<button type="button" class="sr-pick" data-name="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') +
+        (s.names.length > shown.length ? '<span class="sr-more">és még ' + (s.names.length - shown.length) + '</span>' : '') + '</span>';
+      return;
+    }
+    resultEl.classList.add('hit');
+    if (s.type === 'date') {
+      var names = getNames(s.date.year, s.date.month, s.date.day);
+      resultEl.innerHTML = '<strong>' + esc(longDate(s.date)) + '</strong>: ' +
+        (names.length ? names.map(nameChipHtml).join(', ') : (K.isLeapDay(s.date.year, s.date.month, s.date.day) ? 'szökőnap, nincs névnap' : 'nincs névnap')) + '.';
+      return;
+    }
+    // type === 'name'
+    var occ = K.occurrences(s.name, todayObj());
+    var first = occ[0];
+    var html = nameChipHtml(s.name) + ' névnapja' + (occ.length > 1 ? 'i' : '') + ': ' +
+      '<span class="sr-dates">' + occ.map(function(o, i){
+        return '<button type="button" class="sr-date' + (i === 0 ? ' next' : '') + '" data-date="' + isoDate(o) + '">' +
+          esc(shortDate(o)) + (i === 0 ? ' · ' + esc(whenText(o.diff)) : '') + '</button>';
+      }).join('') + '</span>' +
+      '<button type="button" class="share-btn" data-share="nev=' + esc(encodeURIComponent(s.name)) + '">Link másolása</button>';
+    resultEl.innerHTML = html;
+    if (first && !s.quiet) {
+      searchHit = { year: first.year, month: first.month, day: first.day };
+      if (mode === 'year') setMode('month');
+      goTo(first.year, first.month);
+    }
   }
 
   function runSearch(){
     var raw = document.getElementById('search').value;
-    var resultEl = document.getElementById('search-result');
-    resultEl.classList.remove('hit');
-    if (!raw.trim()) { resultEl.textContent = ''; searchHit = null; renderCalendar(); return; }
-    var norm = normalize(raw);
-    var matches = allEntries.filter(function(e){ return e.norm === norm; });
-    if (!matches.length) matches = allEntries.filter(function(e){ return e.norm.indexOf(norm) === 0; });
-    if (!matches.length) matches = allEntries.filter(function(e){ return e.norm.indexOf(norm) !== -1; });
-    if (!matches.length) {
-      resultEl.textContent = 'Nincs ilyen névnap a naptárban.';
-      searchHit = null; renderCalendar();
+    if (!raw.trim()) { lastSearch = null; searchHit = null; renderSearch({ type: 'none' }); renderCalendar(); return; }
+    var dq = K.parseDateQuery(raw);
+    if (dq) {
+      var date = dq.year ? { year: dq.year, month: dq.month, day: dq.day } : K.nextDate(dq.month, dq.day, todayObj());
+      if (date) {
+        lastSearch = { type: 'date', date: date };
+        renderSearch(lastSearch);
+        showDay(date, { hit: true, keepHash: true });
+        return;
+      }
+    }
+    var names = K.findNames(raw);
+    if (!names.length) {
+      lastSearch = { type: 'none', text: 'Nincs ilyen név vagy dátum a naptárban.' };
+      searchHit = null; renderSearch(lastSearch); renderCalendar();
       return;
     }
-    var best = null, bestDiff = Infinity;
-    matches.forEach(function(e){
-      var diff = daysUntil(todayY, e.month, e.day);
-      if (diff < 0) diff = daysUntil(todayY + 1, e.month, e.day);
-      if (diff < bestDiff) { bestDiff = diff; best = e; }
-    });
-    var y = bestDiff >= 0 && daysUntil(todayY, best.month, best.day) === bestDiff ? todayY : todayY + 1;
-    searchHit = { year: y, month: best.month, day: best.day };
-    goTo(y, best.month);
-    var when = bestDiff === 0 ? 'ma van!' : bestDiff === 1 ? 'holnap lesz' : bestDiff + ' nap múlva';
-    resultEl.classList.add('hit');
-    resultEl.innerHTML = '<strong>' + best.name + '</strong> névnapja: ' + best.day + '. ' + MONTH_NAMES[best.month - 1] + ' — ' + when + '.';
+    if (names.length > 1) {
+      lastSearch = { type: 'pick', names: names };
+      searchHit = null; renderSearch(lastSearch); renderCalendar();
+      return;
+    }
+    lastSearch = { type: 'name', name: names[0] };
+    renderSearch(lastSearch);
+    lastSearch.quiet = true; // a további újrarajzolások ne léptessék a naptárat
+    setHash('nev=' + encodeURIComponent(names[0]));
   }
 
   var searchInput = document.getElementById('search');
   searchInput.addEventListener('input', runSearch);
-  searchInput.addEventListener('change', runSearch);
   document.getElementById('search-clear').addEventListener('click', function(){
     searchInput.value = '';
     runSearch();
+    setHash('');
     searchInput.focus();
   });
+
+  // ---- megosztható hivatkozás (#nev=..., #nap=ÉÉÉÉ-HH-NN) ----
+  function setHash(h){
+    var url = location.pathname + location.search + (h ? '#' + h : '');
+    try { history.replaceState(null, '', url); } catch (e) {}
+  }
+  function shareCurrent(btn){
+    var url = location.origin + location.pathname + '#' + btn.getAttribute('data-share');
+    var done = function(){ var t = btn.textContent; btn.textContent = 'Másolva'; setTimeout(function(){ btn.textContent = t; }, 1500); };
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+      navigator.share({ url: url }).catch(function(){});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(done, function(){ prompt('Hivatkozás:', url); });
+    } else {
+      prompt('Hivatkozás:', url);
+    }
+  }
+  function applyHash(){
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    var r;
+    if ((r = /^nev=(.+)$/.exec(h))) {
+      searchInput.value = r[1];
+      runSearch();
+    } else if ((r = /^nap=(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(h))) {
+      var y = +r[1], m = +r[2], d = +r[3];
+      if (m >= 1 && m <= 12 && d >= 1 && d <= daysInMonth(y, m)) showDay({ year: y, month: m, day: d }, { keepHash: true });
+    }
+  }
+  window.addEventListener('hashchange', applyHash);
 
   // ---- reminder e-mail field ----
   var emailInput = document.getElementById('reminder-email');
@@ -1017,11 +1047,32 @@
     renderTodayAlert();
   });
 
+  // ---- napváltás: éjfél után, illetve visszatéréskor frissül a "ma" ----
+  function onDayChange(){
+    if (!readToday()) return;
+    renderHero();
+    renderUpcoming();
+    renderFollowedList();
+    renderTodayAlert();
+    if (mode === 'month') renderCalendar();
+    if (lastSearch) renderSearch(lastSearch);
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) onDayChange(); });
+  window.addEventListener('focus', onDayChange);
+  setInterval(onDayChange, 60000);
+
   // ---- init ----
+  saveView();
   renderHero();
   renderUpcoming();
   renderCalendar();
   renderFollowedList();
   renderTodayAlert();
+  if (location.hash) applyHash();
+
+  // ---- offline működés ----
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
 })();
 </script>

@@ -9,7 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `kalendarium-core.js` — data (`NAMEDAYS`, holidays) and all date logic (Easter, leap-year rule, next occurrence, name/date search, `.ics` building). UMD-style: `window.Kalendarium` in the browser, `module.exports` in Node. No DOM access in here.
 - `index.html` — styles, markup and the UI script (an IIFE that reads `window.Kalendarium` as `K`).
 - `sw.js`, `manifest.webmanifest`, `icon.svg` (+ PNGs rendered from it: `icon-192/512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`) — the installable/offline PWA.
-- `tests/datum.test.js` — Node built-in test runner, no dependencies.
+- `nevek-bovitett.js` — extended name list (only the *additional*, non-main names per day, common year), generated from two hu.wikipedia lists. **CC BY-SA 4.0** (attribution in its header, the page footer and README.md) — unlike the rest of the repo. Loaded before the core (`window.KalendariumNevek` / `require` in Node); if it's missing the core still works with main names only.
+- `tests/datum.test.js`, `tests/bovitett.test.js` — Node built-in test runner, no dependencies.
 
 ## Commands
 
@@ -29,7 +30,11 @@ Deployment is GitHub Pages serving directly from the `main` branch root — a pu
 
 **Name-day data**: `NAMEDAYS` is `{month: [ [names-for-day-1], ... ]}` — array index `day - 1`, describing a **common (non-leap) year**. Always read names through `K.getNames(year, month, day)`, never `NAMEDAYS` directly: in a leap year Feb 24 is the leap day (no names, `K.isLeapDay()`), and the Feb 24–28 names move one day later (Mátyás 25th … Elemér 29th). `baseDay()`/`actualDay()` convert between calendar days and the data's common-year days. `K.ENTRIES` / `K.UNIQUE_NAMES` are the search index; `K.occurrences(name, from)` gives every name-day of a name sorted by next occurrence, with the leap shift applied.
 
-**Holiday data — two independent categories, fixed + movable, merged per day**:
+**Extended names.** `NAMEDAYS` (main names) is untouched and is the only thing the grid, hero card and upcoming list show. `K.getExtraNames(y,m,d)` (leap shift applied) feeds the collapsible "További névnapok" in the selected-day strip. `ENTRIES` carry `main: true|false`; `occurrences()` marks each date's `main`; `nextOccurrence()` returns the next **main** date if the name has one (search highlight, followed list), else the next date. `findNames()` uses precomputed normalized names and puts main names first. Followed-name logic uses a name's *own* days (`ownEntries` / `K.isOwnNameDay`): main days if it has any, otherwise all its extended days — so following "Zoltán" doesn't fire on its minor dates, and `.ics` export follows the same rule. The datalist (~2900 options) is filled on first focus of the search box. Regenerating the data: the build scripts lived in a scratchpad (W1 date list + W3 alphabetical list, union, wiki markup stripped, main names excluded); keep the header attribution if you redo it.
+
+**Holiday data — three categories** (`nat` = munkaszüneti nap, `cat` = Catholic, `mem` = nemzeti emléknap/gyásznap, not a day off; `mem` dots are hollow rings in `--mem` blue so they differ in shape too). `MEMORIAL_FIXED` is `"m-d" → [label, firstYear]`, each with its legal basis in a comment; Hősök napja (last Sunday of May, from 2002) is computed by `isHeroesDay()`. In `.ics` their DESCRIPTION is "Nemzeti emléknap". Apr 16, Jun 16 and Aug 23 were deliberately left out (no Hungarian legal text found). Mar 15 and Oct 23 stay `nat`.
+
+**Holiday data — the original two categories, fixed + movable, merged per day**:
 - `NATIONAL_FIXED` / `CATHOLIC_FIXED`: plain objects keyed `"month-day"` → label string.
 - `NATIONAL_MOVABLE` / `CATHOLIC_MOVABLE`: arrays of `[offsetFromEasterSunday, label]`. `easterSunday(year)` is the Meeus/Jones/Butcher algorithm; `movableMap(year, offsets)` resolves offsets to that year's actual dates and is memoized in `movableCache` (cache key includes which list it is — don't reuse the same key shape for a third movable list without adjusting it).
 - `getHolidays(year, m, d)` collects from all four sources, then **merges entries whose label text is identical** (e.g. Dec 25 "Karácsony" is both a national and a Catholic entry — it becomes one chip with two colored dots) and keeps distinct labels separate (e.g. Dec 26 "Karácsony másnapja" vs "Szent István első vértanú" stay as two chips). Any new holiday source should feed into this same merge step, not bypass it.

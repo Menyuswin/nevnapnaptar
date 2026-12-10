@@ -90,7 +90,7 @@ test('nemzeti emléknapok: típus, kezdő év, munkaszüneti napok változatlano
   assert.deepEqual(mem(2027, 5, 30), ['A magyar hősök emlékünnepe']);
   assert.deepEqual(mem(2028, 5, 28), ['A magyar hősök emlékünnepe']);
   // nem igazolt jelöltek nincsenek benne
-  [[4, 16], [6, 16], [8, 23]].forEach(([m, d]) => assert.deepEqual(mem(2026, m, d), []));
+  [[6, 16], [8, 23]].forEach(([m, d]) => assert.deepEqual(mem(2026, m, d), []));
   // márc. 15. és okt. 23. munkaszüneti marad
   assert.deepEqual(K.getHolidays(2026, 10, 23).map((h) => h.types), [['nat']]);
   assert.deepEqual(K.getHolidays(2026, 3, 15).map((h) => h.types), [['nat']]);

@@ -11,14 +11,14 @@
   var NAMEDAYS = {
     1: [["Fruzsina"],["Ábel"],["Genovéva","Benjámin"],["Titusz","Leona"],["Simon"],["Boldizsár"],["Attila","Ramóna"],["Gyöngyvér"],["Marcell"],["Melánia"],["Ágota"],["Ernő"],["Veronika"],["Bódog"],["Loránd","Lóránt"],["Gusztáv"],["Antal","Antónia"],["Piroska"],["Sára","Márió"],["Fábián","Sebestyén"],["Ágnes"],["Vince","Artúr"],["Zelma","Rajmund"],["Timót"],["Pál"],["Vanda","Paula"],["Angelika"],["Károly","Karola"],["Adél"],["Martina","Gerda"],["Marcella"]],
     2: [["Ignác"],["Karolina","Aida"],["Balázs"],["Csenge","Ráhel"],["Ágota","Ingrid"],["Dorottya","Dóra"],["Tódor","Rómeó"],["Aranka"],["Abigél","Alex"],["Elvira"],["Bertold","Marietta"],["Lívia","Lídia"],["Ella","Linda"],["Bálint","Valentin"],["Georgina","Kolos"],["Julianna","Lilla"],["Donát"],["Bernadett"],["Zsuzsanna"],["Aladár","Álmos"],["Eleonóra"],["Gerzson"],["Alfréd"],["Mátyás"],["Géza"],["Edina"],["Ákos","Bátor"],["Elemér"]],
-    3: [["Albin"],["Lujza"],["Kornélia"],["Kázmér"],["Adorján","Adrián"],["Leonóra","Inez"],["Tamás"],["Zoltán"],["Fanni","Franciska"],["Ildikó"],["Szilárd"],["Gergely"],["Krisztián","Ajtony"],["Matild"],["Kristóf"],["Henrietta"],["Gertrúd"],["Sándor","Ede"],["József"],["Klaudia"],["Benedek"],["Beáta","Izolda"],["Emőke"],["Gábor","Karina"],["Írisz","Irén"],["Emánuel"],["Hajnalka"],["Gedeon","Johanna"],["Auguszta"],["Zalán"],["Árpád"]],
+    3: [["Albin"],["Lujza"],["Kornélia"],["Kázmér"],["Adorján","Adrián"],["Leonóra","Inez"],["Tamás"],["Zoltán"],["Fanni","Franciska"],["Ildikó"],["Szilárd"],["Gergely"],["Krisztián","Ajtony"],["Matild"],["Kristóf"],["Henrietta"],["Gertrúd","Patrik"],["Sándor","Ede"],["József","Bánk"],["Klaudia"],["Benedek"],["Beáta","Izolda"],["Emőke"],["Gábor","Karina"],["Írisz","Irén"],["Emánuel"],["Hajnalka"],["Gedeon","Johanna"],["Auguszta"],["Zalán"],["Árpád"]],
     4: [["Hugó"],["Áron"],["Buda","Richárd"],["Izidor"],["Vince"],["Vilmos","Bíborka"],["Herman"],["Dénes"],["Erhard"],["Zsolt"],["Leó","Szaniszló"],["Gyula"],["Ida"],["Tibor"],["Anasztázia","Tas"],["Csongor"],["Rudolf"],["Andrea","Ilma"],["Emma"],["Tivadar"],["Konrád"],["Csilla","Noémi"],["Béla"],["György"],["Márk"],["Ervin"],["Zita"],["Valéria"],["Péter"],["Katalin","Kitti"]],
     5: [["Fülöp","Jakab"],["Zsigmond"],["Irma","Tímea"],["Mónika","Flórián"],["Györgyi"],["Ivett","Frida"],["Gizella"],["Mihály"],["Gergely"],["Ármin","Pálma"],["Ferenc"],["Pongrác"],["Szervác","Imola"],["Bonifác"],["Szonja","Zsófia"],["Botond","Mózes"],["Paszkál"],["Erik","Alexandra"],["Ivó","Milán"],["Bernát","Felícia"],["Konstantin"],["Júlia","Rita"],["Dezső"],["Eszter","Eliza"],["Orbán"],["Fülöp","Evelin"],["Hella"],["Emil","Csanád"],["Magdolna"],["Janka","Zsanett"],["Angéla","Petronella"]],
     6: [["Tünde"],["Kármen","Anita"],["Klotild"],["Bulcsú"],["Fatime"],["Norbert","Cintia"],["Róbert"],["Medárd"],["Félix"],["Margit","Gréta"],["Barnabás"],["Villő"],["Antal","Anett"],["Vazul"],["Jolán","Vid"],["Jusztin"],["Alida","Laura"],["Arnold","Levente"],["Gyárfás"],["Rafael"],["Alajos","Leila"],["Paulina"],["Zoltán"],["Iván"],["Vilmos"],["János","Pál"],["László"],["Levente","Irén"],["Péter","Pál"],["Pál"]],
     7: [["Tihamér","Annamária"],["Ottó"],["Kornél","Soma"],["Ulrik"],["Emese","Sarolta"],["Csaba"],["Apollónia"],["Ellák"],["Lukrécia"],["Amália"],["Nóra","Lili"],["Izabella","Dalma"],["Jenő"],["Örs","Stella"],["Henrik","Roland"],["Valter"],["Elek","Endre"],["Frigyes"],["Emília"],["Illés"],["Dániel","Daniella"],["Magdolna"],["Lenke"],["Kinga","Kincső"],["Kristóf","Jakab"],["Anna","Anikó"],["Olga","Liliána"],["Szabolcs"],["Márta","Flóra"],["Judit","Xénia"],["Oszkár"]],
     8: [["Boglárka"],["Lehel"],["Hermina"],["Domonkos","Dominika"],["Krisztina"],["Berta","Bettina"],["Ibolya"],["László"],["Emőd"],["Lőrinc"],["Zsuzsanna","Tiborc"],["Klára"],["Ipoly"],["Marcell"],["Mária"],["Ábrahám"],["Jácint"],["Ilona"],["Huba"],["István"],["Sámuel","Hajna"],["Menyhért","Mirjam"],["Bence"],["Bertalan"],["Lajos","Patrícia"],["Izsó"],["Gáspár"],["Ágoston"],["Beatrix","Erna"],["Rózsa"],["Erika","Bella"]],
     9: [["Egyed","Egon"],["Rebeka","Dorina"],["Hilda"],["Rozália"],["Viktor","Lőrinc"],["Zakariás"],["Regina"],["Mária","Adrienn"],["Ádám"],["Nikolett","Hunor"],["Teodóra"],["Mária"],["Kornél"],["Szeréna","Roxána"],["Enikő","Melitta"],["Edit"],["Zsófia"],["Diána"],["Vilhelmina"],["Friderika"],["Máté","Mirella"],["Móric"],["Tekla"],["Gellért","Mercédesz"],["Eufrozina","Kende"],["Jusztina"],["Adalbert"],["Vencel"],["Mihály"],["Jeromos"]],
-    10: [["Malvin"],["Petra"],["Helga","Ida"],["Ferenc"],["Aurél"],["Brúnó","Renáta"],["Amália"],["Koppány"],["Dénes"],["Gedeon"],["Brigitta"],["Miksa"],["Kálmán","Ede"],["Helén"],["Teréz"],["Gál"],["Hedvig"],["Lukács"],["Nándor"],["Vendel"],["Orsolya"],["Előd"],["Gyöngyi","Nikoletta"],["Salamon"],["Blanka","Bianka"],["Dömötör"],["Szabina"],["Simon","Szimonetta"],["Nárcisz"],["Alfonz"],["Farkas"]],
+    10: [["Malvin"],["Petra"],["Helga"],["Ferenc"],["Aurél"],["Brúnó","Renáta"],["Amália"],["Koppány"],["Dénes"],["Gedeon"],["Brigitta"],["Miksa"],["Kálmán","Ede"],["Helén"],["Teréz"],["Gál"],["Hedvig"],["Lukács"],["Nándor"],["Vendel"],["Orsolya"],["Előd"],["Gyöngyi"],["Salamon"],["Blanka","Bianka"],["Dömötör"],["Szabina"],["Simon","Szimonetta"],["Nárcisz"],["Alfonz"],["Farkas"]],
     11: [["Marianna"],["Achilles"],["Győző"],["Károly"],["Imre"],["Lénárd"],["Rezső"],["Zsombor"],["Tivadar"],["Réka"],["Márton"],["Jónás","Renátó"],["Szilvia"],["Aliz"],["Albert","Lipót"],["Ödön"],["Gergő","Hortenzia"],["Jenő"],["Erzsébet"],["Jolán"],["Olivér"],["Cecília"],["Kelemen","Klementina"],["Emma"],["Katalin"],["Virág"],["Virgil"],["Stefánia"],["Taksony"],["András","Andor"]],
     12: [["Elza"],["Melinda","Vivien"],["Ferenc","Olívia"],["Barbara","Borbála"],["Vilma"],["Miklós"],["Ambrus"],["Mária"],["Natália"],["Judit"],["Árpád"],["Gabriella"],["Luca","Otília"],["Szilárda"],["Valér"],["Aletta","Etelka"],["Lázár","Olimpia"],["Auguszta"],["Viola"],["Teofil"],["Tamás"],["Zénó"],["Viktória"],["Ádám","Éva"],["Eugénia"],["István"],["János"],["Kamilla"],["Tamás","Tamara"],["Dávid"],["Szilveszter"]]
   };
@@ -34,6 +34,7 @@
     "11-1": "Mindenszentek", "12-25": "Karácsony", "12-26": "Karácsony másnapja"
   };
   var CATHOLIC_FIXED = {
+    "8-20": "Szent István király", "10-8": "Magyarok Nagyasszonya",
     "1-1": "Szűz Mária, Isten Anyja", "1-6": "Vízkereszt",
     "2-2": "Gyertyaszentelő Boldogasszony", "3-19": "Szent József",
     "3-25": "Gyümölcsoltó Boldogasszony", "6-24": "Keresztelő Szent János",
@@ -47,8 +48,8 @@
   var NATIONAL_MOVABLE = [[-2, "Nagypéntek"], [1, "Húsvéthétfő"], [50, "Pünkösdhétfő"]];
   var CATHOLIC_MOVABLE = [
     [-46, "Hamvazószerda"], [-7, "Virágvasárnap"], [-3, "Nagycsütörtök"], [-2, "Nagypéntek"],
-    [0, "Húsvétvasárnap"], [1, "Húsvéthétfő"], [39, "Áldozócsütörtök"],
-    [49, "Pünkösdvasárnap"], [50, "Pünkösdhétfő"], [60, "Úrnapja"]
+    [0, "Húsvétvasárnap"], [1, "Húsvéthétfő"], [42, "Urunk mennybemenetele"],
+    [49, "Pünkösdvasárnap"], [50, "Pünkösdhétfő"], [63, "Úrnapja"]
   ];
 
   var MONTH_NAMES = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
@@ -83,6 +84,8 @@
   function getHolidays(year, m, d){
     var key = m + '-' + d, raw = [];
     if (NATIONAL_FIXED[key]) raw.push({ type: 'nat', label: NATIONAL_FIXED[key] });
+    // december 24. 2026-tól munkaszüneti nap
+    if (key === '12-24' && year >= 2026) raw.push({ type: 'nat', label: 'Szenteste' });
     var natMov = movableMap(year, NATIONAL_MOVABLE);
     if (natMov[key]) raw.push({ type: 'nat', label: natMov[key] });
     if (CATHOLIC_FIXED[key]) raw.push({ type: 'cat', label: CATHOLIC_FIXED[key] });

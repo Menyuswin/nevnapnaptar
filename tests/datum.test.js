@@ -145,3 +145,15 @@ test('követett névnapok exportja: ismétlődés, szökőéves eltolás, emlék
   assert.deepEqual(again.map((e) => e.UID), evs.map((e) => e.UID));
   assert.ok(ics.includes('TRIGGER:PT9H') && ics.includes('TRIGGER:-PT6H'));
 });
+
+test('2026-os adatjavítások: szenteste, magyar vasárnapi ünnepek, pótolt nevek', () => {
+  const C = require('../kalendarium-core.js');
+  const labels = (y, m, d) => C.getHolidays(y, m, d).map(h => h.label);
+  assert.ok(labels(2026, 12, 24).includes('Szenteste'));
+  assert.ok(!labels(2025, 12, 24).includes('Szenteste'));
+  assert.ok(labels(2026, 5, 17).includes('Urunk mennybemenetele'));
+  assert.ok(labels(2026, 6, 7).includes('Úrnapja'));
+  assert.ok(C.NAMEDAYS[3][16].includes('Patrik'));
+  assert.ok(C.NAMEDAYS[3][18].includes('Bánk'));
+  assert.ok(!C.NAMEDAYS[10][2].includes('Ida'));
+});

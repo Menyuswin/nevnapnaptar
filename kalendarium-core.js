@@ -66,8 +66,6 @@
   // Hősök napja (május utolsó vasárnapja): 2001. évi LXIII. tv. 2. §, hatályos 2001. júl. 10-től.
   var MEMORIAL_FIXED = {
     "2-25": ["A kommunista diktatúrák áldozatainak emléknapja", 2001],
-    // 2000-es döntés, először 2001-ben tartották meg; a határozat száma nincs ellenőrizve
-    "4-16": ["A holokauszt magyarországi áldozatainak emléknapja", 2001],
     "6-4": ["A nemzeti összetartozás napja", 2010],
     "7-22": ["A nándorfehérvári diadal emléknapja", 2011],
     "10-6": ["Nemzeti gyásznap (aradi vértanúk)", 2002],

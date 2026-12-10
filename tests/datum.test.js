@@ -157,9 +157,3 @@ test('2026-os adatjavítások: szenteste, magyar vasárnapi ünnepek, pótolt ne
   assert.ok(C.NAMEDAYS[3][18].includes('Bánk'));
   assert.ok(!C.NAMEDAYS[10][2].includes('Ida'));
 });
-
-test('április 16. emléknap 2001-től', () => {
-  const C = require('../kalendarium-core.js');
-  assert.ok(C.getHolidays(2027, 4, 16).some(h => h.types.includes('mem')));
-  assert.ok(!C.getHolidays(2000, 4, 16).some(h => h.types.includes('mem')));
-});

@@ -667,6 +667,7 @@
 <script src="nevjegyek.js"></script>
 <script src="sajat-datumok.js"></script>
 <script src="mentes.js"></script>
+<script src="nevnem.js"></script>
 <script src="ertesites.js" defer></script>
 <script>
 (function(){
@@ -763,6 +764,12 @@
     return s ? '<span class="name-pair">' + button + nameLinkHtml(name) + '</span>' : button;
   }
 
+  // a példa a név neméhez igazodik; ismeretlen névnél nincs példa
+  function notePlaceholder(name){
+    var g = window.KalendariumNevnem ? window.KalendariumNevnem.nem(name) : '';
+    return g === 'ferfi' ? 'Kinek? pl. apu' : g === 'noi' ? 'Kinek? pl. anyu' : 'Kinek?';
+  }
+
   function renderFollowedList(){
     var listEl = document.getElementById('followed-list');
     var emptyEl = document.getElementById('followed-empty');
@@ -775,7 +782,7 @@
       var nextText = !r.occ ? '' : r.occ.diff <= 1 ? whenText(r.occ.diff) : shortDate(r.occ);
       return '<li><span class="fl-info"><span class="fl-name">' + nameLinkHtml(r.name) + '</span> <span class="fl-next">' + esc(nextText) + '</span>' +
         '<input type="text" class="fl-note" maxlength="40" data-name="' + esc(r.name) + '" value="' + esc(notes[r.name] || '') +
-        '" placeholder="Kinek? pl. anyu" aria-label="Megjegyzés ' + esc(r.name) + ' névnapjához"></span>' +
+        '" placeholder="' + notePlaceholder(r.name) + '" aria-label="Megjegyzés ' + esc(r.name) + ' névnapjához"></span>' +
         '<button type="button" class="fl-remove" data-name="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' törlése a követettek közül">×</button></li>';
     }).join('');
   }

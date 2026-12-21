@@ -86,3 +86,5 @@ A „híres névviselők” lista a `tools/hiresek.json`-ból jön (nevenként l
 ## Saját dátumok (2026-12-21)
 
 `sajat-datumok.js` (tiszta logika, `tests/sajat-datumok.test.js`): születésnap, évforduló, egyéb; `localStorage['kalendarium-datumok']`, a mentésfájlban `dates`. A köszöntő blokkban `d:<id>|<dátum>` kulccsal jelennek meg; feliratok az `SD` objektumban (Codex). Szerverre nem kerülnek. Még nincs: `.ics`, `BDAY` import, push (`docs/sajat-datumok-terv.md` 5–7.).
+
+`nevnem.js` (generált, `tests/nevnem.test.js`): a nevek neme a Nyelvtudományi Kutatóközpont utónévlistáiból; a „Kinek?” mező példája (apu/anyu) ettől függ.

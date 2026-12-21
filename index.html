@@ -943,7 +943,7 @@
     if (found) {
       html += '<p>' + esc(fill(CT.talalat_cim, { db: found.length })) + '</p><ul class="ct-list">' + found.map(function(f, i){
         var has = followed.indexOf(f.name) !== -1;
-        return '<li><label><input type="checkbox" data-i="' + i + '" checked><span><strong>' + esc(f.name) + '</strong>' +
+        return '<li><label><input type="checkbox" data-i="' + i + '"' + (f.sure ? ' checked' : '') + '><span><strong>' + esc(f.name) + '</strong>' +
           (has ? ' <span class="ct-note">' + esc(CT.mar_koveted) + '</span>' : '') +
           '<br><span class="ct-people">' + esc(f.people.join(', ')) + '</span></span></label></li>';
       }).join('') + '</ul><div class="ct-actions"><button type="button" class="fe-btn" data-ct="add">' + esc(CT.gomb_hozzaad) +
@@ -959,7 +959,7 @@
     box.innerHTML = html;
   }
   function showFound(contacts){
-    var list = window.KalendariumNevjegyek.match(contacts, K.UNIQUE_NAMES);
+    var list = window.KalendariumNevjegyek.match(contacts, K.UNIQUE_NAMES, K.isMainName);
     found = list.length ? list : null;
     contactsMsg = list.length ? '' : CT.nincs_talalat;
     renderContacts();

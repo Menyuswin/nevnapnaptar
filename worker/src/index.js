@@ -1,7 +1,6 @@
 // Kalendárium névnap-értesítő: Web Push feliratkozás (KV) és 5 percenkénti cron.
 import { decodeKey, receiverKey, sendPush } from "./webpush.js";
-import { allowedOrigin, buildMessage, EVENING_HOURS, localParts, MORNING_HOURS, needsNames, prefsMask,
-  shardOf, shardOfTime, slotFor, validEndpoint, validNames, validPrefs } from "./logika.js";
+import { allowedOrigin, buildMessage, EVENING_HOURS, localParts, MORNING_HOURS, needsNames, prefsMask, shardOf, shardOfTime, slotFor, validEndpoint, validNames, validPrefs, greetUrl } from "./logika.js";
 
 const routes = new Set(["/subscribe", "/unsubscribe", "/test"]);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -123,7 +122,7 @@ async function handle(request, env) {
         throw new HttpError(429, "Próbaértesítés 10 percenként egyszer kérhető");
       record.lastTest = now;
       await kv.put(key, JSON.stringify(record), { metadata: metadataOf(record) });
-      if (!await deliver(record, env, key, { title: "Kalendárium", body: "Megérkezett a próbaértesítés.", tag: "proba" }))
+      if (!await deliver(record, env, key, { title: "Kalendárium", body: "Megérkezett a próbaértesítés.", tag: "proba", url: greetUrl(localParts(now)) }))
         throw new HttpError(410, "Megszűnt feliratkozás");
     }
     return json({ ok: true });

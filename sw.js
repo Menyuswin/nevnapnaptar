@@ -1,6 +1,6 @@
 // Kalendárium service worker: a HTML és a JS hálózat-először (ne ragadjon be régi verzió),
 // a többi saját fájl gyorsítótárból, háttérben frissítve. Verzióváltáskor a VERSION nő.
-var VERSION = 'v9';
+var VERSION = 'v10';
 var CACHE = 'kalendarium-' + VERSION;
 var CORE = ['./', 'index.html', 'kalendarium-core.js', 'nevek-bovitett.js', 'ertesites.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
@@ -90,7 +90,10 @@ self.addEventListener('notificationclick', function(e){
   var target = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(list){
     for (var i = 0; i < list.length; i++) {
-      if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) return list[i].focus();
+      if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) {
+        list[i].postMessage({ type: 'kalendarium-open', url: target });
+        return list[i].focus();
+      }
     }
     return self.clients.openWindow(target);
   }));

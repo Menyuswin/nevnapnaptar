@@ -37,6 +37,8 @@ export function maskHas(mask, key) { return (mask & (1 << PREFS.indexOf(key))) !
 export function shardOf(id) { return parseInt(id.slice(0, 2), 16) % SHARDS; }
 export function shardOfTime(now) { return Math.floor(new Date(now).getUTCMinutes() / 5) % SHARDS; }
 
+// Az értesítésre koppintva ennek a napnak a köszöntése nyílik meg (index.html: #koszontes=).
+export const greetUrl = (x) => "./#koszontes=" + x.y + "-" + String(x.m).padStart(2, "0") + "-" + String(x.d).padStart(2, "0");
 const dateText = (x) => K.MONTH_NAMES[x.m - 1] + " " + x.d + ".";
 const holidays = (x, type) => K.getHolidays(x.y, x.m, x.d).filter(h => h.types.includes(type)).map(h => h.label);
 
@@ -52,11 +54,12 @@ export function slotFor(meta, local) {
 // névtől független tartalom: így a cron a rekord beolvasása nélkül átugorhat.
 export function buildMessage(mask, names, slot, local) {
   const lines = [];
+  let greet = null; // csak akkor van hivatkozás, ha követett névnap is szerepel az üzenetben
   if (slot === "reggel") {
     const day = { y: local.y, m: local.m, d: local.d };
     if (maskHas(mask, "kovetettAznap") && names) {
       const hits = names.filter(n => K.isOwnNameDay(n, day.y, day.m, day.d));
-      if (hits.length) lines.push("Ma van " + hits.join(", ") + " névnapja.");
+      if (hits.length) { lines.push("Ma van " + hits.join(", ") + " névnapja."); greet = greetUrl(day); }
     }
     if (maskHas(mask, "napiNevek")) {
       const today = K.getNames(day.y, day.m, day.d);
@@ -71,19 +74,19 @@ export function buildMessage(mask, names, slot, local) {
       const mem = holidays(day, "mem");
       if (mem.length) lines.push("Emléknap: " + mem.join(", ") + ".");
     }
-    return lines.length ? { title: "Kalendárium – " + dateText(day), body: lines.join("\n"), tag: "reggel" } : null;
+    return lines.length ? { title: "Kalendárium – " + dateText(day), body: lines.join("\n"), tag: "reggel", ...(greet && { url: greet }) } : null;
   }
   if (slot === "este") {
     const next = addDays(local, 1);
     if (maskHas(mask, "kovetettElozo") && names) {
       const hits = names.filter(n => K.isOwnNameDay(n, next.y, next.m, next.d));
-      if (hits.length) lines.push("Holnap lesz " + hits.join(", ") + " névnapja.");
+      if (hits.length) { lines.push("Holnap lesz " + hits.join(", ") + " névnapja."); greet = greetUrl(next); }
     }
     if (maskHas(mask, "munkaszunet")) {
       const nat = holidays(next, "nat");
       if (nat.length) lines.push("Holnap munkaszüneti nap: " + nat.join(", ") + ".");
     }
-    return lines.length ? { title: "Kalendárium – holnap, " + dateText(next), body: lines.join("\n"), tag: "este" } : null;
+    return lines.length ? { title: "Kalendárium – holnap, " + dateText(next), body: lines.join("\n"), tag: "este", ...(greet && { url: greet }) } : null;
   }
   return null;
 }

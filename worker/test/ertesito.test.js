@@ -100,6 +100,7 @@ test("egy időpontban egy összevont értesítés", async () => {
   assert.equal(r.calls.length, 1);
   const { title, body } = r.calls[0].message;
   assert.equal(title, "Kalendárium – október 6.");
+  assert.match(r.calls[0].message.url, /^\.\/#koszontes=\d{4}-10-06$/);
   assert.match(body, /^Ma van Renáta névnapja\.\nMai fő névnapok: Brúnó, Renáta\.\nEmléknap: /);
   assert.ok(!/Katolikus/.test(body));
 });

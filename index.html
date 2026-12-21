@@ -1323,10 +1323,33 @@
       prompt('Hivatkozás:', url);
     }
   }
+  // értesítésből érkezve: az adott nap első, még fel nem köszöntött nevének panelje
+  function openGreeting(iso){
+    var items = greetItems().filter(function(it){ return isoDate(it.date) === iso; });
+    var it = items.filter(function(x){ return !done[x.key]; })[0];
+    if (it && !(panel && panel.key === it.key)) panel = { key: it.key, tpl: 0, text: fromTemplate(0, it.name) };
+    renderGreet();
+    var row = it && greetEl.querySelector('.gr-row[data-key="' + cssEsc(it.key) + '"]');
+    (row || greetEl).scrollIntoView({ block: 'start' });
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function(e){
+      if (!e.data || e.data.type !== 'kalendarium-open') return;
+      var hash = new URL(e.data.url, location.href).hash;
+      if (!hash) return;
+      onDayChange();
+      setHash(hash.slice(1));
+      applyHash();
+    });
+    if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
+  }
   function applyHash(){
     var h = decodeURIComponent(location.hash.replace(/^#/, ''));
     var r;
-    if ((r = /^nev=(.+)$/.exec(h))) {
+    if ((r = /^koszontes=(\d{4}-\d{2}-\d{2})$/.exec(h))) {
+      setHash(''); // újratöltéskor ne nyíljon meg újra
+      openGreeting(r[1]);
+    } else if ((r = /^nev=(.+)$/.exec(h))) {
       searchInput.value = r[1];
       runSearch();
     } else if ((r = /^nap=(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(h))) {

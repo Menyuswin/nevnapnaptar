@@ -1,0 +1,1018 @@
+{
+  "feliratok": {
+    "oldal_cim": "{nev} eredete és története",
+    "eredet_cim": "A név eredete és története",
+    "idezet_cim": "Mondatok névnapi köszöntőhöz",
+    "vissza": "Vissza a naptárhoz",
+    "forras": "Forrás: Wikipédia – {cim}, CC BY-SA 4.0, átfogalmazva.",
+    "kovetes": "Kövesd a Kalendáriumban",
+    "meta_leiras": "{nev} eredete és története, beilleszthető mondatokkal névnapi köszöntőhöz.",
+    "idezet_valaszto": "Mondat beszúrása a név történetéből",
+    "idezet_nincs": "Nincs beszúrás",
+    "nevlista_cim": "Névtörténetek",
+    "ferfi_nevek": "Férfinevek",
+    "noi_nevek": "Női nevek"
+  },
+  "nevek": {
+    "László": {
+      "tortenet": [
+        "A László a szláv Ladislav és Vladislav névalakokból fejlődött ki. A magyar alakhoz a Ladiszló, a Ladszló, majd a Lacló formán át vezetett az út. A szláv név egyik eleme hatalmat, a másik dicsőséget jelent.",
+        "A 19. században Szent László király tiszteletére elevenítették fel a nevet, és hamar népszerűvé vált. Az 1990-es években is igen gyakori volt, a 2000-es években a férfinevek rangsorában a 13. és a 18. hely között szerepelt."
+      ],
+      "idezetek": [
+        "A László név két régi szláv eleme a hatalmat és a dicsőséget idézi.",
+        "A László nevet Szent László király tiszteletére elevenítették fel a 19. században."
+      ]
+    },
+    "István": {
+      "tortenet": [
+        "Az István végső eredete a görög Sztephanosz, amely koszorút jelent. A név latin alakja Stephanus, a régi magyar formák között pedig az Istefán és a szláv eredetű Csépán is szerepel. A Stefánia a név női párja.",
+        "A 16. századtól igen népszerű volt az István. A 18. századi Debrecenben a református férfiak 61 százaléka az István, a János és a Mihály néven osztozott. A keresztnevet több magyar király, köztük Szent István is viselte."
+      ],
+      "idezetek": [
+        "Az István név görög elődjének jelentése koszorú.",
+        "Az István nevet Szent István magyar király is viselte."
+      ]
+    },
+    "József": {
+      "tortenet": [
+        "A héber eredetű József nevet rendszerint úgy értelmezik, mint kérést Istenhez, hogy gyarapítsa a családot további gyermekekkel. John Marco Allegro ettől eltérő magyarázatot adott, ő egy követ jelentő héber szóból vezette le.",
+        "A József a 18. századtól a gyakori magyar férfinevek közé tartozott. A március 19-i névnaphoz tavaszi várakozás fűződik. A néphagyomány Sándor és Benedek napjával együtt ettől az időszaktól várta a melegebb időt."
+      ],
+      "idezetek": [
+        "A József név héber értelmezése a család gyarapodásáért mondott kérés.",
+        "A néphagyomány már a József-nap környékétől várta a tavaszi meleget."
+      ]
+    },
+    "János": {
+      "tortenet": [
+        "A bibliai János a héber Yohhanan névből ered, jelentése szerint Jahve kegyelmet adott. Latin előzményét a magyarban a Joános forma követte. A Jankó és a Janó ennek a névnek az önállósult becéző alakja.",
+        "A 16. és a 18. század között a János vezette a férfinevek népszerűségi sorrendjét. Még 1967-ben is az ötödik leggyakrabban adott férfinév volt. A december 27-i névnaphoz a borszentelés szokása kapcsolódik."
+      ],
+      "idezetek": [
+        "A János név bibliai jelentése Isten kegyelmét idézi.",
+        "A decemberi János-napot hagyományosan a borszentelés is kíséri."
+      ]
+    },
+    "Zoltán": {
+      "tortenet": [
+        "A Zoltán az arab szultán szóból származik, amely török közvetítéssel jutott el a magyarba. Jelentése uralkodó vagy fejedelem. A kezdő z hangot a régi írásmód magyarázza, mert egykor ezzel a betűvel az sz hangot is jelölték.",
+        "Az Árpád-kori alak, a Zolta Árpád fejedelem legifjabb fiának neveként is fennmaradt. A Zoltán a 14. századig ritkán fordult elő, a 19. század elején pedig felújították. Az Őrségben a század végén terjedt el."
+      ],
+      "idezetek": [
+        "A Zoltán név jelentése fejedelem vagy uralkodó.",
+        "Árpád fejedelem legifjabb fia a Zolta nevet viselte, amely a Zoltán Árpád-kori alakja."
+      ]
+    },
+    "Sándor": {
+      "tortenet": [
+        "A Sándor az Alexander rövidült alakjából formálódott magyar névvé. Női párja az Alexandra. Ugyanehhez a névcsaládhoz tartozik az olasz Alessandro és a spanyol Alejandro is. Magyarországon az 1990-es években a Sándor még igen gyakori volt.",
+        "A március 18-i névnapot a néphagyomány József és Benedek márciusi ünnepével kapcsolja össze. Ettől a három naptól várták az idő enyhülését. A keresztnevet viselte Csoóri Sándor költő és esszéíró is."
+      ],
+      "idezetek": [
+        "A Sándor névben az Alexander rövidült alakja él tovább magyar formában.",
+        "A néphagyomány szerint a márciusi Sándor-nappal közeledik a melegebb idő."
+      ]
+    },
+    "Gábor": {
+      "tortenet": [
+        "A Gábor a héber eredetű Gabriel magyar alakja. A nevet kétféleképpen értelmezik. Az egyik olvasat szerint Isten emberét jelöli, a másik Isten erejéről szól. A Gabriel formát már a 12. és a 13. században használták.",
+        "A magyar alak első feljegyzése 1514-ből való, Pécsváradi Gábor nevében maradt fenn. A latin forma ezt követően is sokáig használatban volt, a Gábor a 17. század után terjedt el. Az 1980-as években a Gábor volt a leggyakoribb férfinév."
+      ],
+      "idezetek": [
+        "A Gábor alak első ismert feljegyzése 1514-ből való.",
+        "A Gábor név egyik értelmezése szerint azt jelenti, hogy Isten embere."
+      ]
+    },
+    "Ferenc": {
+      "tortenet": [
+        "A Ferenc az olasz Francesco latin formájából, a Franciscus névből származik, és franciát jelent. Assisi Szent Ferenc gyermekkori beceneve volt, amelyet édesanyja francia származása miatt kapott. A név női párja a Franciska.",
+        "A keresztnév a 13. századtól Magyarországon és más országokban is népszerű volt. A 19. századi Budapesten a harmadik helyen állt a gyakorisági sorrendben. Az október 4-i Ferenc-naphoz sok helyen a szüret kezdete kötődött."
+      ],
+      "idezetek": [
+        "A Ferenc név története Assisi Szent Ferenc gyermekkori becenevével kezdődött.",
+        "Sok helyen az októberi Ferenc-nap adta meg a szüret kezdetét."
+      ]
+    },
+    "Attila": {
+      "tortenet": [
+        "Az Attila a hun király neveként ismert, eredete vitatott. Iordanes a gót atta szóból vezette le. E magyarázat szerint kicsinyítő alakról van szó, amelynek jelentése atyácska.",
+        "Rásonyi László turkológus az Etil alakot tekintette a név török előzményének. Az Etil egykor a Volga, később a Don török neve is volt. Rásonyi ebből vezette le az Etele, majd az Atila formát. Kézai Simon krónikájában az Ethela írásmód maradt fenn."
+      ],
+      "idezetek": [
+        "Az Attila nevet a hun király is viselte, Kézai Simon krónikájában Ethela alakban szerepel.",
+        "Az Attila név egyik eredetmagyarázata a Volga egykori török nevéig vezet."
+      ]
+    },
+    "Péter": {
+      "tortenet": [
+        "A Péter a görög Petrosz latin alakjából, a Petrus névből származik. A bibliai Péter apostol Kéfa vagy Kéfás nevének görög fordítása a Petrosz. Ez a sziklát jelentő görög petra szóból ered.",
+        "A név régi magyar becézéséből önállósult a Pető és a Petres. Más utat járt be a Petúr. A nyelvjárási Pétör nevet a középkorban Petur alakban írták. Ezt később Petúrnak olvasták, és Katona József terjesztette el."
+      ],
+      "idezetek": [
+        "A Péter név görög előzményében a szikla jelentése él tovább.",
+        "A Péter régi magyar becézéséből lett önálló név a Pető és a Petres."
+      ]
+    },
+    "Tamás": {
+      "tortenet": [
+        "A Tamás az arámi Teomo névből ered, amelynek jelentése iker. A görög nyelvben Thomasz alakban honosodott meg. Angolul, németül és franciául Thomas, olaszul Tommaso formában használják. A 2000-es években magyar férfinévként a hetedik és a tizenegyedik hely között szerepelt.",
+        "A magyar kalendárium három Tamás-napja három különböző névviselőhöz kapcsolódik. Március 7. Aquinói Szent Tamás régi ünnepnapja, december 21. Tamás apostol egykori emléknapja, december 29. pedig Canterburyi Szent Tamásé. A december 21-i naphoz karácsonyi népszokások is fűződnek."
+      ],
+      "idezetek": [
+        "A Tamás név arámi előzménye azt jelenti, hogy iker.",
+        "A december 21-i Tamás-nap a karácsonyi ünnepkör része a magyar néphagyományban."
+      ]
+    },
+    "Zsolt": {
+      "tortenet": [
+        "A Zsolt a régi magyar Solt személynév egyik változata, a Zoltán pedig ugyanebbe a névcsaládba tartozik. Az egyik eredetmagyarázat az ótörök sultan szóra vezeti vissza őket, és uralkodói jelentést tulajdonít neki. Czuczor Gergely és Fogarasi János mongol szóból kiinduló értelmezése a szerencsével kapcsolja össze a nevet.",
+        "A rokon alakok gyakorisága már az 1990-es években is eltért. A Zsolt igen gyakori volt, a Solt és az esetleg hozzájuk tartozó Csolt csak szórványosan fordult elő."
+      ],
+      "idezetek": [
+        "A Zsolt névben a régi magyar Solt egyik alakja él tovább.",
+        "Egy régi szótári magyarázat a Zsolt nevet a szerencsével hozza kapcsolatba."
+      ]
+    },
+    "Tibor": {
+      "tortenet": [
+        "A Tibor Európában elterjedt férfinév, eredetére több magyarázat is született. Az egyik a latin Tiburtius névig vezeti vissza a magyar Tiborc rövidülését. Egy másik a Tiberius formából indul ki, és a Tiber folyó vidékéhez köti a nevet.",
+        "Az ószláv értelmezés szent helyet, az etruszk Tibur szóból kiinduló elképzelés becsületes embert lát benne. Olyan feltevés is él, amely szerint Bod Péter egy erdélyi település nevéből alkotta meg. Magyarországon az 1990-es években igen gyakori keresztnév volt."
+      ],
+      "idezetek": [
+        "A Tibor név egyik értelmezése szerint a Tiber folyó vidékét idézi.",
+        "Az egyik eredetmagyarázat a Tibor nevet a becsületességgel kapcsolja össze."
+      ]
+    },
+    "András": {
+      "tortenet": [
+        "Az András a görög Andreasz névből alakult ki, jelentése a férfi, férfias szavakkal adható vissza. A Bibliában András apostol Jézus első tanítványa és Péter fivére. Már az Árpád-korban is a leggyakoribb magyar férfinevek közé tartozott.",
+        "November 30., Szent András emléknapja a hagyomány szerint a mulatságok végét jelezte az advent kezdetén. Több András-napi szokás a párválasztáshoz kapcsolódott. Az erdélyi Mezőpaliton például a lányok a szemükkel csillagokat válogattak az égről, mintha a kötényükbe gyűjtenék őket."
+      ],
+      "idezetek": [
+        "Az András nevet már az Árpád-korban is gyakran adták Magyarországon.",
+        "Az András név bibliai viselője András apostol, Jézus első tanítványa."
+      ]
+    },
+    "Csaba": {
+      "tortenet": [
+        "A Csaba régi magyar személynév. Török eredete az egyik feltevés, a jelentésére pedig több lehetőséget is javasoltak, köztük a pásztort és az ajándékot. A magyar mondavilágban Csaba királyfi Attila fiaként szerepel.",
+        "A középkorban ritkán adták ezt a nevet. Vörösmarty Mihály az 1824-ben megjelent Csaba szerelme című versével elevenítette fel, és Arany János művei is hozzájárultak az ismertségéhez. Szélesebb körben a 20. század második felében terjedt el. 1967-ben 2690-en kapták."
+      ],
+      "idezetek": [
+        "A Csaba név a magyar mondákban Attila fiának, Csaba királyfinak a neve.",
+        "Vörösmarty Mihály 1824-ben versben elevenítette fel a Csaba nevet."
+      ]
+    },
+    "Imre": {
+      "tortenet": [
+        "Az Imre eredete és jelentése bizonytalan. Az egyik elmélet a gót Amalrich vagy Emmerich alakból indul ki, amelynek latin megfelelője az Emericus. Egy másik szerint István király fiának Henrik nevéből fejlődött ki az a forma, amelyet Szent Imre herceg nevéből ismerünk.",
+        "Egy harmadik elképzelés az arab, vezért vagy herceget jelentő emir szót tekinti az előzményének, és a török Emre közvetítését feltételezi. A név régi alakjai között az Emrik és az Imreh is szerepel."
+      ],
+      "idezetek": [
+        "Az Imre nevet Szent Imre herceg, István király fia is viselte.",
+        "Az Emrik és az Imreh az Imre név két régi formája."
+      ]
+    },
+    "Lajos": {
+      "tortenet": [
+        "A Lajos a francia Louis névből származik, annak előzménye pedig a régi germán Chlodovech. A germán név egyik eleme a hírnévre utal, a másik a háborúra. A rokon Ludvig ugyanilyen értelmű elemekből áll. A Lajos női párja a Ludovika és a Lujza.",
+        "Ezt a nevet viselte Batthyány Lajos, az első magyar miniszterelnök, és Áprily Lajos költő, műfordító is. Az 1990-es években a Lajos még gyakori névnek számított, bár a népszerűsége már csökkent."
+      ],
+      "idezetek": [
+        "A Lajos név francia megfelelője a Louis.",
+        "A Lajos név ismert viselője volt Áprily Lajos költő és műfordító."
+      ]
+    },
+    "György": {
+      "tortenet": [
+        "A György görög előzménye a Georgiosz, amely latinul Georgius alakban élt tovább. A név földművest vagy gazdálkodót jelent. Régi magyar becenevei közül a Györe, a Györk és a Györke önálló keresztnév lett. A 15. században a György a harmadik leggyakoribb férfinév volt.",
+        "Április 24., Szent György napja egykor a tavasz kezdetét jelezte. Ekkor hajtották ki a télen bent tartott jószágot a legelőre, és erre a napra esett a pásztorok elszegődése is."
+      ],
+      "idezetek": [
+        "A György név görög előzménye a földművelő emberre utal.",
+        "Szent György napja egykor a tavasz kezdetét és a jószág kihajtásának idejét jelezte."
+      ]
+    },
+    "Balázs": {
+      "tortenet": [
+        "A Balázs az ókori római Blasio családnévből ered, amelyet a Cornelius nemzetség egyik ága viselt. A családnév eredeti jelentése bizonytalan. A királyi jelentésű görög Bazileosz névvel is azonosították.",
+        "A 16. és a 17. században a Balázs a tíz legkedveltebb név közé tartozott. Később ritkult, majd az 1980-as években újra népszerű lett. Február 3-án a balázsolás szertartásán két keresztbe tett gyertyával kérik Szent Balázs oltalmát."
+      ],
+      "idezetek": [
+        "A Balázs név egy ókori római család, a Corneliusok egyik ágának nevét őrzi.",
+        "A februári Balázs-naphoz két keresztbe tett gyertyával adott áldás kapcsolódik."
+      ]
+    },
+    "Gyula": {
+      "tortenet": [
+        "A Gyula a honfoglalás korában a második legfőbb méltóság címe volt. A szó török előzménye, a jula fáklyát jelent. A régi tisztségnévből később személynév lett, és Szent Gellért legendájában már Gyula nevű vitéz is szerepel.",
+        "A 16. századtól ritkult a név, a 18. és 19. században keltették újra életre. A latin Julius névvel már 1795-ben azonosították, és ebből a korabeli megfeleltetésből adódott, hogy a Júliát a Gyula női párjának tekintették."
+      ],
+      "idezetek": [
+        "A Gyula név egy honfoglalás kori méltóság emlékét őrzi.",
+        "A Gyula név török előzményének jelentése fáklya."
+      ]
+    },
+    "Mihály": {
+      "tortenet": [
+        "A Mihály a bibliai Mikaél magyar alakja. Héber jelentése egy kérdést fogalmaz meg. Van-e bárki, aki Istenhez fogható? A név bibliai viselője egy arkangyal, akit Dániel próféta könyve, Júdás apostol levele és A jelenések könyve is említ.",
+        "A magyar becenevek között a Misi mellett a Miska, a Misu és a Misó is megtalálható. A név női párja a Mihaéla. Az 1990-es években a Mihály gyakori névnek számított, névnapjai közé szeptember 29. is tartozik."
+      ],
+      "idezetek": [
+        "A Mihály a bibliai Mikaél név magyar alakja.",
+        "Mihály arkangyalt a Biblia több könyve is említi."
+      ]
+    },
+    "Károly": {
+      "tortenet": [
+        "A Károly régi magyar személynév, előzménye a török eredetű karul, vagyis a karvaly neve. A középkorban a germán eredetű Karl névvel is azonosították. Ebben a latin Carolus alak játszott szerepet, amely az us végződés nélkül hasonlóan hangzott, mint a Károly.",
+        "A Karl eredeti jelentése szabad férfi vagy legény. A Károly megfelelőjeként az olaszban a Carlo, a spanyolban és a portugálban a Carlos használatos. A magyar név női párja a Karola."
+      ],
+      "idezetek": [
+        "A Károly név eredetében a karvaly régi neve maradt fenn.",
+        "A Károly és a latin Carolus alakot már a középkorban összekapcsolták."
+      ]
+    },
+    "Róbert": {
+      "tortenet": [
+        "A Róbert a germán Hrodebert és Rodebert alakból fejlődött ki. A név első eleme a hírnévhez és a dicsőséghez, a második a fényességhez és az ismertséghez kapcsolódik. Angol becéző alakja a Robin, délnémet változata pedig a Rupert.",
+        "A Robin névből családnév is keletkezett. A Robinzon eredetileg Robin fiát jelölte, és keresztnévként is használják. A magyar névviselők közé tartozik Berény Róbert festő és Antal Róbert olimpiai bajnok vízilabdázó."
+      ],
+      "idezetek": [
+        "A Róbert név germán elemei a fényességet és a hírnevet idézik.",
+        "A Robin a Róbert név angol becéző alakja."
+      ]
+    },
+    "Béla": {
+      "tortenet": [
+        "A Béla eredete bizonytalan. A legvalószínűbb magyarázat a régi magyar Bél személynév kicsinyítő képzős alakjának tartja. A Bél valaminek a belső részét, például a szívet jelölhette. Egy másik feltevés a török bojla méltóságnévből eredezteti a keresztnevet.",
+        "A középkorban a Bélát az Adalbert névvel is azonosították. Az Árpád-házi királyok között négy Béla volt, I. Bélától IV. Béláig. A keresztnév a 19. században került ismét használatba."
+      ],
+      "idezetek": [
+        "A Béla név egyik magyarázata a szívet is jelölő régi Bél személynévhez vezet.",
+        "A Béla nevet négy Árpád-házi király is viselte."
+      ]
+    },
+    "Dávid": {
+      "tortenet": [
+        "A Dávid héber eredetű, és a jelentésére több magyarázat született. Lehet kedvelt vagy szeretett, de felmerült az uralkodó és az egyesítő jelentés is. Az istenszerető értelmezést elsősorban Dávid király alakjához kötik. Régi magyar becenevei közé tartozik a Dózsa.",
+        "A középkori Magyar Királyságban alig adták ezt a keresztnevet, és 1967-ben is csak heten kapták. Az 1980-as évekre a 22. helyre került, a 2000-es évek elején pedig már a hat leggyakrabban adott férfinév között volt."
+      ],
+      "idezetek": [
+        "A Dávid név egyik héber értelmezése azt mondja, hogy szeretett.",
+        "A Dávid név istenszerető értelmezése Dávid király alakjához kötődik."
+      ]
+    },
+    "Dániel": {
+      "tortenet": [
+        "A Dániel héber eredetű név, jelentése szerint Isten a név viselőjének bírája. A magyarságnak a kereszténység felvétele előtt volt egy Dan személyneve, amely később összeolvadt a Dániellel. A Dános régi magyar, a Daniló szláv változat.",
+        "Korábban főleg a reformátusok körében volt kedvelt a Dániel. 1967-ben országosan csak 56-an kapták, az 1980-as években viszont már a 23. helyen állt. A 2000-es években a hét leggyakoribb férfinév közé tartozott."
+      ],
+      "idezetek": [
+        "A Dániel héber jelentése szerint Isten a bírája annak, aki a nevet viseli.",
+        "A Dániel név régi magyar becéző alakja a Dános."
+      ]
+    },
+    "Ádám": {
+      "tortenet": [
+        "Az Ádám a Bibliában az első emberpár férfitagjának a neve. A héber szó embert jelent, így az emberi faj megnevezése lett személynév. Az angol és a francia nyelvben Adam, az olaszban Adamo, a spanyolban Adán formában használják.",
+        "A 16. és a 17. században gyakori név volt, a 19. század elejére viszont csaknem feledésbe merült. A 2010-es évek elején már a hatodik leggyakrabban választott férfinév volt az újszülöttek körében. A nevet viselte Clark Ádám, a Széchenyi lánchíd építője is."
+      ],
+      "idezetek": [
+        "Az Ádám név a héber ember szóból lett bibliai személynév.",
+        "Az Ádám nevet a Széchenyi lánchíd építője, Clark Ádám is viselte."
+      ]
+    },
+    "Krisztián": {
+      "tortenet": [
+        "A Krisztián a latin Christianus név rövidült alakjaként magyarázható, a távolabbi görög előzmény jelentése Krisztushoz tartozó. Az etimológiai magyarázatban a szláv közvetítés is szerepet kap. A horvát és szlovén rokon szavak keresztényt jelentenek, és ugyanerre a görög alakra vezethetők vissza.",
+        "A Krisztián forma a 16. századtól adatolható. A név rokona a Keresztély, női párja a Krisztina és a Krisztiána. Az 1990-es években igen gyakori volt, a 2000-es évek elején a 22. és a 28. hely között szerepelt."
+      ],
+      "idezetek": [
+        "A Krisztián név görög előzménye azt jelenti, hogy Krisztushoz tartozó.",
+        "A Krisztián alakot magyar szövegekben már a 16. századtól számon tartják."
+      ]
+    },
+    "Miklós": {
+      "tortenet": [
+        "A Miklós görög előzménye a Nikolaosz, amely szláv közvetítéssel került a magyarba. A nevet rendszerint a győzelem és a nép fogalmával értelmezik. Egy másik magyarázat a nép ragyogását olvassa ki belőle.",
+        "A Mike, a Mikes és a Mikó régi magyar becenevekből önállósult. Ezeket a Miklós mellett a Mihály régi alakjából, a Mikhálból is eredeztetik. A név angol megfelelője a Nicholas, az olasz változatok egyike a Nicola."
+      ],
+      "idezetek": [
+        "A Miklós görög előzményében a nép és a győzelem fogalma találkozik.",
+        "A Miklós név egyik értelmezése a nép ragyogását idézi."
+      ]
+    },
+    "Norbert": {
+      "tortenet": [
+        "A Norbert német közvetítéssel terjedt el, germán előzménye a Nordbert. Az első névelem északot jelent, a második fényeset vagy híreset. Női párja a Norberta. Az 1990-es években igen gyakori férfinév volt, a 2000-es években pedig a 31. és a 49. hely között szerepelt.",
+        "A magyar sportban több olimpiai bajnok viseli ezt a nevet. Rózsa Norbert úszó, Madaras Norbert és Hosnyánszky Norbert vízilabdázó. A névviselők között ott van Kroó Norbert fizikus is."
+      ],
+      "idezetek": [
+        "A Norbert névben az északot jelentő germán elem a fényességre utaló szóval társul.",
+        "A Norbert név ismert viselője Rózsa Norbert olimpiai bajnok úszó."
+      ]
+    },
+    "Bence": {
+      "tortenet": [
+        "A Bence a latin Vincentius magyar alakváltozatainak sorából született. A győztest jelentő névből lett a Vincenc, ennek ikerített párja a Bencenc. A két hosszabb alakból később Vince és Bence lett. A bencés rend magyar neve egy másik névtörténeti kapcsolatot őriz. A 18. században még Benedeket is becéztek Bencének.",
+        "A név sokáig ritka maradt. 1967-ben mindössze kilenc kisfiú kapta, az 1980-as években már a 44. helyre került, a 2000-es években pedig a leggyakrabban választott férfinév lett."
+      ],
+      "idezetek": [
+        "A Bence név latin előzményének jelentése győztes.",
+        "A Bence és a Vince ugyanannak a latin névnek két magyar alakja."
+      ]
+    },
+    "Máté": {
+      "tortenet": [
+        "A Máté a héber Matitjahu névből származik. Ennek egyik görög átírása a Mattiasz, amelyhez a magyar Mátyás név kapcsolódik. A bibliai magyar névhasználatban a Máté a név korai alakja. A hasonló héber Matanja önálló névként élt mellette.",
+        "A Máté az 1990-es években már igen gyakori volt, a 2000-es években pedig a második leggyakoribb férfinév lett. Olaszul Matteo, spanyolul Mateo, angolul Matthew alakban használják. A magyar névnap szeptember 21-re esik."
+      ],
+      "idezetek": [
+        "A Máté a héber Matitjahu régi magyar bibliai alakja.",
+        "A Máté megfelelője olaszul Matteo, spanyolul Mateo."
+      ]
+    },
+    "Pál": {
+      "tortenet": [
+        "A Pál a latin Paulus névből származik. Jelentései között az alázatos és a kicsi is szerepel. Női párja a Paula és a Paulina. Régi magyar becenevéből alakult ki a Pósa, amely később önálló keresztnév lett.",
+        "A név olaszul Paolo, spanyolul Pablo, katalánul Pau. Az 1990-es években a Pál ritka, a Pósa szórványosan előforduló utónév volt. A Pál több naptári napon ünnepelhető, köztük január 25-én és június 29-én."
+      ],
+      "idezetek": [
+        "A Pál név latin előzményének egyik jelentése az alázatot idézi.",
+        "A Pál név régi magyar becézéséből önállósult a Pósa."
+      ]
+    },
+    "Szabolcs": {
+      "tortenet": [
+        "A Szabolcs régi magyar név, amelynek eredetét többféleképpen magyarázzák. Az egyik értelmezés a beszédben megmutatkozó bölcsességgel kapcsolja össze. Más feltevések egy cobolyt vagy nyestet jelentő szláv szóra, illetve az Árpád-kori Szabó személynév kicsinyítő képzős alakjára vezetik vissza.",
+        "A név régebben Szabócs alakban is előfordult. Az 1990-es években igen gyakori volt, a 2000-es években a férfinevek rangsorában a 16. és a 37. hely között szerepelt."
+      ],
+      "idezetek": [
+        "A Szabolcs név egyik értelmezése a szavakban megmutatkozó bölcsességet idézi.",
+        "A Szabolcs név egy régi magyar alakja a Szabócs."
+      ]
+    },
+    "Roland": {
+      "tortenet": [
+        "A Roland és a Lóránt rokon név, a Lóránt a Roland magyar változata, amely a két mássalhangzó helycseréjével alakult ki. A Roland germán előzménye a Hruodnand. Ebben a hírnévre és dicsőségre utaló névelem a merészséget jelölő elemmel társul.",
+        "Olasz megfelelője az Orlandó. Az 1990-es években a Roland igen gyakori volt Magyarországon, az Orlandó csak szórványosan fordult elő. A 2000-es években a Roland a férfinevek rangsorában a 26. és a 30. hely között szerepelt."
+      ],
+      "idezetek": [
+        "A Roland név germán elemei a hírnevet és a merészséget idézik.",
+        "A Roland magyar rokona a Lóránt, olasz megfelelője az Orlandó."
+      ]
+    },
+    "Gergő": {
+      "tortenet": [
+        "A Gergő a Gergely önállósult becéző alakja. A két név közös előzménye a görög Grégoriosz, amelynek jelentése éber vagy őrködő. A latin Gregorius rövidüléséből, a Gregor formából fejlődött ki a Gergely. A Gerő szintén régi becézésből lett önálló név.",
+        "Az 1990-es években a Gergely és a Gergő egyaránt igen gyakori volt. A 2000-es években a Gergő a 10. és a 12. hely között állt, jóval előrébb a Gergelynél."
+      ],
+      "idezetek": [
+        "A Gergő önálló keresztnévként őrzi a Gergely magyar becézését.",
+        "A Gergő név görög előzménye az éberséget és az őrködést idézi."
+      ]
+    },
+    "Antal": {
+      "tortenet": [
+        "Az Antal előzménye az Antonius, egy ókori római nemzetség neve. Hogy az Antonius eredetileg mit jelentett, bizonytalan. A magyar Antalhoz az Antónia női név tartozik. Az Antos régi magyar becenévből lett önálló keresztnév, a francia Antoine és az olasz Antonio pedig a név külföldi megfelelői.",
+        "A 20. század során a név veszített népszerűségéből, az 1990-es években már ritkán választották. A magyar sportban Bolvári Antal olimpiai bajnok vízilabdázó és Kocsis Antal olimpiai bajnok ökölvívó viselte ezt a nevet."
+      ],
+      "idezetek": [
+        "Az Antal név egy ókori római nemzetség nevét őrzi.",
+        "Az Antal nevet Bolvári Antal olimpiai bajnok vízilabdázó is viselte."
+      ]
+    },
+    "Bálint": {
+      "tortenet": [
+        "A Bálint a latin Valentinus családnévből ered. Ennek alapszava, a valens erőset és egészségeset jelent. A magyar alak a Valentin, a Valent és a Balent formán keresztül alakult ki. Magyarországon már az Árpád-korban ismerték a nevet.",
+        "A Bálint-naphoz több helyen a tavasz közeledtét jelző szokások kapcsolódtak. A vadgalambok visszatérését várták ekkortájt, a szőlősgazdák közül pedig sokan ilyenkor kezdtek metszeni. A Felvidék egyes településein hóban mosakodtak az egész éves egészség reményében."
+      ],
+      "idezetek": [
+        "A Bálint név latin alapszava azt jelenti, hogy erős és egészséges.",
+        "A néphagyomány Bálint napja körül várta vissza a vadgalambokat."
+      ]
+    },
+    "Richárd": {
+      "tortenet": [
+        "A Richárd germán eredetű férfinév. Az első névelem hatalomra vagy uralkodóra utal, a második erőt és merészséget fejez ki. A Rihárd ugyanennek a névnek egyik alakja, a Rikárdó pedig a spanyol változatból ismert forma.",
+        "Angliában három király viselte a nevet, köztük I. Richárd, akit Oroszlánszívűként ismerünk. Jókai Mór is választotta ezt a nevet. A kőszívű ember fiai című regényben Baradlay Richárd viseli. Az 1990-es években a Richárd igen gyakori név volt."
+      ],
+      "idezetek": [
+        "A Richárd név germán elemei a hatalmat, az erőt és a merészséget idézik.",
+        "Jókai regényében Baradlay Richárd viseli ezt a keresztnevet."
+      ]
+    },
+    "Márk": {
+      "tortenet": [
+        "A Márk a Márkus rövidüléseként magyarázható, de a német Mark átvétele is lehet. A német forma a Markus és a Marquard rövid alakja. A Marquard jelentését a határvidék, a határerdő és a természet védelmével hozzák összefüggésbe.",
+        "Április 25-én sokfelé a határba mentek mise után, hogy a pap megáldja a zöldülő vetést. A Tiszántúlon az áldott vetés egy-egy szálát a férfiak a kalapjuk mellé tűzték, az asszonyok az imakönyvükbe tették. A búzaszentelés Magyarországon már a középkorban is szokás volt."
+      ],
+      "idezetek": [
+        "A Márk névben a Márkus rövid alakja él tovább az egyik magyarázat szerint.",
+        "Az áprilisi Márk-napon egykor a frissen zöldülő vetést áldották meg."
+      ]
+    },
+    "Levente": {
+      "tortenet": [
+        "A Levente régi magyar személynév. Az egyik magyarázat a lesz igéből vezeti le, eszerint a név kis lényt jelenthet. Egy újabb feltevés a Lovanta alakból indul ki, és egy vadászatot jelentő szláv szóból magyarázza. Ebből az olvasatból adódik a vadász jelentés.",
+        "Levente volt Árpád fejedelem legidősebb fiának a neve, és így hívták I. András és I. Béla király testvérét is. Az 1990-es években gyakori volt, a 2000-es években a tíz leggyakoribb férfinév közé tartozott."
+      ],
+      "idezetek": [
+        "Árpád fejedelem legidősebb fia a Levente nevet viselte.",
+        "A Levente név egyik eredetmagyarázata vadászt lát a név mögött."
+      ]
+    },
+    "Gergely": {
+      "tortenet": [
+        "A Gergely a görög Grégoriosz névből ered, amely éber vagy őrködő embert jelöl. A magyar név a latin Gregorius rövidüléséből, a Gregor alakból fejlődött ki. A mássalhangzók közé magánhangzó került, és egy ideig a Gerger, a Gergel és a Gergely alak is használatban volt.",
+        "A 16. és a 18. század között a Gergely a leggyakoribb férfinevek közé tartozott. A 19. és a 20. század fordulójára csaknem eltűnt, az 1980-as években viszont újra divatba jött. A Gergő és a Gerő a név önállósult becézése."
+      ],
+      "idezetek": [
+        "A Gergely név görög eredetije ébert vagy őrködőt jelent.",
+        "A Gergő és a Gerő a Gergely név becézéséből vált önálló keresztnévvé."
+      ]
+    },
+    "Ákos": {
+      "tortenet": [
+        "Az Ákos régi magyar név. Az egyik magyarázat két ótörök szóból, a fehér és a madár megfelelőjéből vezeti le. Egy másik feltevés szerint egy török nyelvi előzmény kincset jelentett. A magyarországi latin anyakönyvekben az Achatius alakot használták.",
+        "A Thuróczi-krónika 1136-hoz köti a név legrégibb magyarországi nyomát, az Ákos nemzetség említését. A név a 14. század végéig elterjedt volt, később feledésbe merült. Hosszabb szünet után a 19. század elején ismét kezdték keresztnévként adni."
+      ],
+      "idezetek": [
+        "Az Ákos név egyik ótörök értelmezése a fehér madarat idézi.",
+        "Az Ákos egy másik eredetmagyarázat szerint kincset jelenthet."
+      ]
+    },
+    "Viktor": {
+      "tortenet": [
+        "A Viktor a latin Victor névből ered. Jelentése győztes vagy győző, és a Győző keresztnév ennek magyarított alakja. A férfinévhez két női változat is tartozik, a Viktória és a Viktorina.",
+        "Az 1990-es években a Viktor igen gyakori volt, a 2000-es években a 43. és az 52. hely között szerepelt a férfinevek gyakorisági listáján. A név az irodalomban is felbukkan, Viktor Krum a Harry Potter-regények egyik szereplője."
+      ],
+      "idezetek": [
+        "A Viktor név latin előzményének jelentése győztes.",
+        "A Viktor jelentését a magyar Győző név is őrzi."
+      ]
+    },
+    "Árpád": {
+      "tortenet": [
+        "Az Árpád régi magyar férfinév, amely az árpa szóból keletkezett. A szóvégi d kicsinyíthet, de bőségre is utalhat. Ezért a név jelentését árpácskaként vagy árpában bővelkedőként is értelmezik. Női párja az Árpádina.",
+        "A keresztnevet a 19. században Árpád fejedelem tiszteletére elevenítették fel. 1967-ben még a 27. helyen állt a férfinevek között, az 1990-es években már ritkán fordult elő. A név helynevekben is fennmaradt, például a Visegrádi-hegységben található Árpád-vár nevében."
+      ],
+      "idezetek": [
+        "Az Árpád név a magyar árpa szóból keletkezett, egyik lehetséges jelentése árpácska.",
+        "Az Árpád nevet Árpád fejedelem tiszteletére újították fel a 19. században."
+      ]
+    },
+    "Márton": {
+      "tortenet": [
+        "A Márton a latin Martinus rövidült magyar alakja. A név Mars istenhez való tartozást fejez ki, és az istenség városvédő szerepe miatt a harcos jelentést is társítják hozzá. A Martin közelebb áll a latin formához, a Martos pedig régi magyar becenévként önállósult.",
+        "A Martin az 1990-es években lett hirtelen népszerű, amikor a Mártont is gyakran választották. Mindkét névhez ugyanazok a névnapok tartoznak, köztük november 11. és november 12."
+      ],
+      "idezetek": [
+        "A Márton név latin előzménye azt fejezi ki, hogy Marshoz tartozó.",
+        "A Martos régi magyar becézésként vált önállóvá a Márton névből."
+      ]
+    },
+    "Kristóf": {
+      "tortenet": [
+        "A Kristóf a görög Krisztophorosz névből származik, jelentése Krisztust hordozó. A Krisztofer az angol megfelelőből kialakult névalak. A két név közül a Kristóf volt a gyakoribb az 1990-es években, és a 2000-es évek rangsorában is előrébb szerepelt.",
+        "Szent Kristófot a hajósok és utasaik védőszentjeként tartják számon. A keresztnév a zenében és a sportban is felbukkan. Baráti Kristóf hegedűművész, Milák Kristóf pedig Európa- és világbajnok úszó."
+      ],
+      "idezetek": [
+        "A Kristóf név görög eredetije Krisztust hordozót jelent.",
+        "A Kristóf nevet a hajósok és utasaik védőszentje, Szent Kristóf is viselte."
+      ]
+    },
+    "Géza": {
+      "tortenet": [
+        "A Géza régi magyar férfinév, valószínűleg egy török méltóságnévből származik. Ennek alapján a jelentése hercegecske lehet. Czuczor Gergely és Fogarasi János a régi írott alakokat mongol szavakkal vetette össze, és a fényléssel hozta őket kapcsolatba.",
+        "A középkori oklevelek és krónikák a Geyza, a Geisa és a Geicha írásmódot is megőrizték. I. Géza király pénzein a Geuca forma szerepelt. A mai Géza alak egy 19. századi olvasat nyomán terjedt el."
+      ],
+      "idezetek": [
+        "A Géza név egyik eredetmagyarázata szerint hercegecskét jelent.",
+        "I. Géza király pénzein a Géza név Geuca alakban szerepel."
+      ]
+    },
+    "Szilárd": {
+      "tortenet": [
+        "A Szilárd a nyelvújítás idején született, a Konstantin magyar megfelelőjeként. Női párja a Szilárda. Az 1990-es években a Szilárd ritka név volt, a 2000-es években pedig a 66. és a 73. hely között állt a férfinevek gyakorisági sorrendjében.",
+        "A nevet az irodalomban Rubin Szilárd író és műfordító, a tudományban Aigner Szilárd meteorológus viselte. Kosztolányi Dezső az Édes Anna egyik szereplőjének, Druma Szilárdnak is ezt a keresztnevet adta."
+      ],
+      "idezetek": [
+        "A Szilárd nevet a nyelvújítás idején alkották meg a Konstantin magyar megfelelőjeként.",
+        "A Szilárd nevet Rubin Szilárd író és műfordító is viselte."
+      ]
+    },
+    "Marcell": {
+      "tortenet": [
+        "A Marcell a latin Marcellus családnévből ered. Ez a Marcus, magyarul Márkus becézett alakjából jött létre. A név női párja a Marcella. A franciában Marcel, az olaszban Marcello alakban használják.",
+        "Magyarországon a Marcell az 1990-es években gyakori név volt, a 2000-es évek rangsorában a 15. és a 33. hely között szerepelt. A francia alakot Marcel Proust író és Marcel Marceau pantomimművész, az olaszt Marcello Mastroianni színész viselte."
+      ],
+      "idezetek": [
+        "A Marcell név a Márkus latin becenevéből kialakult családnevet őrzi.",
+        "A Marcell név francia alakját Marcel Proust író is viselte."
+      ]
+    },
+    "Mária": {
+      "tortenet": [
+        "A Mária bibliai név, eredeti héber alakja a Mirjam. A név formája a görög, majd a latin bibliafordításokban változott meg. Eredeti jelentése vitatott. Az egyik feltevés a mirhához köti, amely az ókorban értékes illatszer volt, egy másik a keserűséghez.",
+        "A latin Maria sok európai névalak kiindulópontja lett. A magyar Mari, Marika és Mariska becenévből vált önállóvá, akárcsak a francia Manon. Az olasz Mariella és Marietta kicsinyítő képzővel alakult ki."
+      ],
+      "idezetek": [
+        "A Mária a bibliai Mirjam név görög és latin közvetítéssel kialakult alakja.",
+        "A Mária név egyik eredetmagyarázata az ókor értékes illatszerét, a mirhát idézi."
+      ]
+    },
+    "Erzsébet": {
+      "tortenet": [
+        "Az Erzsébet a héber Eliseba nyugati Elisabeth alakjából fejlődött ki. Magyarul először Elsábet, majd Elsébet alakban élt. Jelentését többféleképp adják vissza. Egyes értelmezések az Istenre tett esküt, mások Isten teljességét vagy tökéletességét fejezik ki.",
+        "A 14. századig az Erzsébet volt Magyarországon a leggyakoribb női név. A nevet viselte Árpád-házi Szent Erzsébet is. A november 19-i névnaphoz időjóslás kötődik. A néphit szerint az aznapi időjárásból a karácsonyi időre lehet következtetni."
+      ],
+      "idezetek": [
+        "Az Erzsébet név korábbi magyar alakjai az Elsábet és az Elsébet voltak.",
+        "Az Erzsébet nevet Árpád-házi Szent Erzsébet is viselte."
+      ]
+    },
+    "Katalin": {
+      "tortenet": [
+        "A Katalin a görög Aikateriné magyar alakja. Feltehetően a német Katharina vagy a latin Catharina közvetítésével került a magyarba. Jelentése bizonytalan. Az egyik magyarázat a tisztasághoz köti, a másik egy olyan görög névhez, amely biztosan célzó íjászra utal.",
+        "Magyarországon már az Árpád-kortól a kedvelt női nevek közé számított. A Kata magyar becézésből önállósult, a Kitti pedig a név angol becéző alakjából lett külön keresztnév. A Katica és a Katinka szintén magyar becenévként alakult ki."
+      ],
+      "idezetek": [
+        "A Katalin név egyik görög eredetmagyarázata a tisztaságot idézi.",
+        "A Katalin egyik magyar becézéséből önálló név lett a Kata."
+      ]
+    },
+    "Éva": {
+      "tortenet": [
+        "Az Éva a bibliai teremtéstörténetben az első emberpár nőtagjának neve. Héberül Chavvá a neve. A görög átírásban a kezdő h hang már nem szerepelt. A név az életet adó nőre utal, akit a bibliai magyarázat minden élő anyjának nevez.",
+        "A magyar névadásban a 17. századtól volt gyakoribb, majd a 19. századi visszaesés után a 20. század második felében újra elterjedt. 1967-ben az újszülött lányoknál ez vezette a névsort. A Vica magyar, az Evita spanyol becézésből önállósult."
+      ],
+      "idezetek": [
+        "Az Éva név héber előzménye azt jelenti, hogy életet adó.",
+        "A Vica és az Evita az Éva magyar és spanyol becézéséből született."
+      ]
+    },
+    "Ilona": {
+      "tortenet": [
+        "Az Ilona a Heléna régi magyar alakja. Szláv közvetítéssel került a magyarba, ahol a Jelena és a Jelona formán át alakult ki a mai változat. A 20. század elejétől a finn nyelvben is használják. Ehhez hozzájárulhatott, hogy hasonlít az örömöt jelentő finn ilo szóra.",
+        "A név népszerűségéhez Szent Heléna tisztelete mellett irodalmi alakok is hozzájárultak. Szép Ilona a középkori Trója-regényben szerepel, Tündérszép Ilona pedig Gergei Albert 16. századi széphistóriájában. Az Ilona a 16. század elején a második leggyakoribb női név volt."
+      ],
+      "idezetek": [
+        "Az Ilona nevet Tündérszép Ilona viseli a 16. századi Árgírus-történetben.",
+        "Az Ilona a magyarból került a finn névkincsbe, ahol az örömöt jelentő szóra emlékeztet."
+      ]
+    },
+    "Anna": {
+      "tortenet": [
+        "Az Anna a héber Channá, más átírásban Hanná névből került át. Jelentései közé tartozik a kegyelem, a kedvesség és a kecsesség. A magyarban számos becéző alakja él, ezek közé tartozik a Panna, a Panni és a Panka.",
+        "Az Anna az Árpád-kortól évszázadokon át a kedvelt nevek közé tartozott. Népszerűsége a 20. század végén ismét megnőtt, a 2000-es években ezt a női nevet adták a leggyakrabban. Július 26-i névnapjához az Anna-bál hagyománya kapcsolódik."
+      ],
+      "idezetek": [
+        "Az Anna héber eredetű név, jelentései közé tartozik a kedvesség és a kegyelem.",
+        "A júliusi Anna-naphoz az Anna-bál hagyománya kapcsolódik."
+      ]
+    },
+    "Zsuzsanna": {
+      "tortenet": [
+        "A Zsuzsanna egy ókori egyiptomi szóból ered, amely lótuszvirágot jelentett. A szó a héberben vált női névvé, ott sósánná alakban használták, liliom jelentéssel. Más nyelvekbe a héber formából került tovább.",
+        "Magyarul a Zsuzsa rövidült alak, a Zsazsa és a Zsuzska becenévből vált önállóvá. A Zsuzsánna régies és tájnyelvi változat. A Zsuzsanna a 17. századtól az 1980-as évekig a leggyakoribb női nevek közé tartozott, népszerűsége az 1990-es években csökkent."
+      ],
+      "idezetek": [
+        "A Zsuzsanna név egyiptomi előzménye a lótuszvirág nevét, héber alakja a liliomét őrzi.",
+        "A Zsuzsa a Zsuzsanna név magyar rövidülése."
+      ]
+    },
+    "Margit": {
+      "tortenet": [
+        "A Margit a görög eredetű latin Margareta magyar alakja. A Margerita, a Margerit és a Margrit formán keresztül alakult ki, jelentése gyöngy. A görög szó távolabbi eredetét a perzsában keresik, és egy babiloni kifejezéssel is összefüggésbe hozzák.",
+        "A Margaréta a görög és latin formához közelebb álló magyar változat, a Margó régi magyar becenév. A 20. század első felében adták a legszívesebben a Margit nevet. Az 1990-es évekre ritka választás lett."
+      ],
+      "idezetek": [
+        "A Margit név görög előzményének jelentése gyöngy.",
+        "A Margó régi magyar becézése a Margit névnek."
+      ]
+    },
+    "Judit": {
+      "tortenet": [
+        "A Judit héber eredetű név, jelentése júdeai vagy zsidó nő. A Biblia egyik hősnője viseli. A magyar Jutka és a német Jutta becéző alakból önállósult. A Ditta a Judit és az Edit közös becenevéből lett külön keresztnév.",
+        "A magyar történelemben Géza fejedelem egyik lányát is Juditnak hívták. A magyar naptárak két Judit-napja, július 30. és december 10. két hasonló nevű szenthez, Caesareai Szent Julittához és Meridai Szent Júliához kapcsolódik."
+      ],
+      "idezetek": [
+        "A Judit nevet Géza fejedelem egyik lánya, Árpád-házi Judit is viselte.",
+        "A Jutka a Judit magyar becenevéből lett önálló keresztnév."
+      ]
+    },
+    "Ágnes": {
+      "tortenet": [
+        "Az Ágnes egy görög szóból ered, amelynek jelentése tiszta, szemérmes vagy szűzies. Az egyik magyarázat a Hagnész becézett alakból, egy másik a görög melléknév nőnemű formájából vezeti le. A latinban Agnes alakban, kezdő h nélkül írták, a középkori magyarban már Ágnesnek ejtették.",
+        "A latin bárány szóval a hasonló hangzás és a bárány jelképes szerepe miatt hozták összefüggésbe. A január 21-i egyházi szokás szerint bárányokat szentelnek, amelyek gyapjából az új érsekek fehér vállszalagja készül."
+      ],
+      "idezetek": [
+        "Az Ágnes név görög előzményének egyik jelentése tiszta.",
+        "Az Ágnes név mai magyar kiejtését már a középkorban is használták."
+      ]
+    },
+    "Julianna": {
+      "tortenet": [
+        "A Julianna a Juliánusz férfinév női párja. A Juliána írásmód közelebb áll a latin eredetihez, az orosz változat az Uljána. A Julinka és a Juliska magyar becézésből önállósult, és a Liána is a Julianna beceneveként kezdte.",
+        "A Julianna ritka választás volt az 1990-es években, miközben 1998-ban az összes névviselő között a nyolcadik helyen állt. Arany János családjában ketten is viselték. Felesége, Ercsey Julianna és közös lányuk, Arany Julianna ugyanazt a keresztnevet kapta."
+      ],
+      "idezetek": [
+        "A Juliska és a Julinka a Julianna név magyar becézéséből lett önálló keresztnév.",
+        "Arany János felesége és lánya is a Julianna nevet viselte."
+      ]
+    },
+    "Andrea": {
+      "tortenet": [
+        "Az Andrea az Andreas férfinév női párja a magyarban és több más nyelvben. Az Andreas magyar megfelelői között van az András, az Andor és az Endre. Olaszul az Andrea férfinév. A magyar becéző alakok egyike az Andi, a franciában az Andrée a megfelelője.",
+        "Magyarországon a 20. században lett népszerű. 1967-ben a nyolcadik, az 1980-as években a harmadik leggyakrabban választott női név volt. A név viselői közé tartozik Drahota Andrea színművész és Gyarmati Andrea úszó, orvos."
+      ],
+      "idezetek": [
+        "Az Andrea magyar névként az András egyik női párja.",
+        "Az Andrea név ismert viselője Gyarmati Andrea úszó és orvos."
+      ]
+    },
+    "Ildikó": {
+      "tortenet": [
+        "Az Ildikó a germán Krimhilda névből származik, amelyet Attila feleségéhez köt a hagyomány. A német nyelvterületen a Hilda és az Ilda a név rövidült alakjai. Latin szövegekben az Ildico írásmód maradt fenn, a mai Ildikó forma pedig a magyarban honosodott meg.",
+        "Arany János Buda halála című eposzának megjelenése után terjedt el keresztnévként. Az 1967-ben született lányok körében a harmadik helyen állt. Ezt a nevet viseli Enyedi Ildikó filmrendező és Rejtő Ildikó kétszeres olimpiai bajnok tőrvívó."
+      ],
+      "idezetek": [
+        "Az Ildikó név Arany János eposza nyomán vált használatossá.",
+        "Az Ildikó név ismert viselője Rejtő Ildikó kétszeres olimpiai bajnok tőrvívó."
+      ]
+    },
+    "Erika": {
+      "tortenet": [
+        "Az Erika az Erik férfinév női párja. A hangzása megegyezik a hanga egyik megnevezésével, az erika növénynévvel, ezért a kettőt gyakran összekapcsolják. Japánban szintén használják női utónévként, ahol az európai névtől függetlenül alakult ki.",
+        "Magyarországon az 1990-es években még gyakori név volt. 2003-ban és 2004-ben a 83. és a 90. hely közötti tartományban szerepelt. A névviselők között ott van Bartos Erika író, Miklósa Erika operaénekes és Géczi Erika világbajnok kajakozó."
+      ],
+      "idezetek": [
+        "Az Erika az Erik női párja, és Japánban is él egy helyben kialakult Erika név.",
+        "Az Erika nevet Miklósa Erika operaénekes is viseli."
+      ]
+    },
+    "Krisztina": {
+      "tortenet": [
+        "A Krisztina a Krisztián női párja. Ugyanehhez a névpárhoz tartozik a Krisztiána is. A Kriszta a Krisztina magyar becézéséből lett önálló, a Tina pedig több név közös becéző alakja. A név a franciában Christine, az olaszban és a spanyolban Cristina formában használatos.",
+        "Magyarországon a 16. és a 17. században volt először népszerű. Az 1970-es években az újszülött lányoknak ezt a nevet adták a leggyakrabban. A Krisztina és a Kriszta névnapjai között július 24. is szerepel."
+      ],
+      "idezetek": [
+        "A Kriszta a Krisztina magyar becézéséből önállósult keresztnév.",
+        "A Krisztina franciául Christine, olaszul Cristina alakban él."
+      ]
+    },
+    "Irén": {
+      "tortenet": [
+        "Az Irén görög eredetű női név, jelentése béke vagy békés. Férfi párja az Iréneusz, amelyet olykor Irénre rövidítettek. A név francia alakja Irène, az orosz és a román változat Irina, a lengyel pedig Irena.",
+        "Szent László király lánya magyarul a Piroska nevet viselte, bizánci császárnéként Szent Irén néven ismert. Magyarországon az 1990-es években az Irén már ritkának számított. A név viselői közé tartozott Psota Irén színésznő is."
+      ],
+      "idezetek": [
+        "Az Irén név görög eredetije a békét idézi.",
+        "Szent László király lánya bizánci császárnéként az Irén nevet viselte."
+      ]
+    },
+    "Eszter": {
+      "tortenet": [
+        "Az Eszter perzsa eredetűként ismert, jelentése csillag. Ezt az eredetet Istár asszír-babilóniai istennő nevével is összekapcsolják. Egy másik értelmezés héber eredetet és mirtusz jelentést feltételez. A mirtusz a bibliai Eszter másik nevéhez, a Hadassához kötődik.",
+        "Magyarországon a 16. és a 18. század között nagyon gyakori volt az Eszter. Később ritkult, 1967-ben mindössze 143-an kapták. Az 1980-as években már a 12. helyen állt, és az 1990-es években is igen gyakori volt."
+      ],
+      "idezetek": [
+        "Az Eszter név perzsa értelmezése szerint azt jelenti, hogy csillag.",
+        "A bibliai Eszter másik neve Hadassa, amely a mirtuszra utal."
+      ]
+    },
+    "Magdolna": {
+      "tortenet": [
+        "A Magdolna a héber eredetű Magdaléna magyar változata, jelentése Magdala városából való. A név a Bibliában Mária Magdolna nevében szerepel. A rokon alakok közé tartozik a Magda, a Madléna és a Léna.",
+        "Az 1990-es években a Magdolna ritka választás volt. A Léna akkor még ritkábban fordult elő, a 2000-es évek második felében viszont bekerült a száz leggyakoribb női név közé. A Magdolna nevet viseli Rúzsa Magdolna énekes és ezt viselte Supka Magdolna művészettörténész is."
+      ],
+      "idezetek": [
+        "A Magdolna név egy város, Magdala nevét őrzi.",
+        "A Magdolna keresztnév a bibliai Mária Magdolna nevében is szerepel."
+      ]
+    },
+    "Mónika": {
+      "tortenet": [
+        "A Mónika eredete vitatott, régebben Monika alakban is írták. A legvalószínűbb magyarázat karthágói pun névnek tartja, istennő jelentéssel. A görög értelmezés magányosra, a latin magyarázat intőre vagy tanítóra utal. Egy további feltevés a megmentő jelentést kapcsolja hozzá.",
+        "Magyarországon az 1970-es években vált különösen népszerűvé, és az 1990-es években még mindig igen gyakran választották. A katolikus hagyományban Szent Mónika, Hippói Szent Ágoston édesanyja az anyák védőszentje."
+      ],
+      "idezetek": [
+        "A Mónika név egyik eredetmagyarázata szerint istennőt jelent.",
+        "A Mónika név egyik viselője Szent Mónika, akit az anyák védőszentjeként tisztelnek."
+      ]
+    },
+    "Edit": {
+      "tortenet": [
+        "Az Edit germán eredetű név. Első eleme a birtok, az örökség és a vagyon fogalmához kapcsolódik, a második harcot jelent. Az Edit becézéséből önállósult a Ditke. A Ditta is becenévből lett keresztnév, a Juditot és az Editet egyaránt becézték így.",
+        "Az északnémet és dán Ditte alakot az Edit és a Dorottya becézésére is használják. Magyarországon az Edit az 1990-es években ritka név volt. A névnapja szeptember 16-ra esik."
+      ],
+      "idezetek": [
+        "A Ditke az Edit név magyar becézéséből önállósult.",
+        "Az Edit név első germán eleme az örökség és a vagyon fogalmát idézi."
+      ]
+    },
+    "Gabriella": {
+      "tortenet": [
+        "A Gabriella a Gábor női párja. Északnémet, közelebbről fríz eredetű becéző alakja a Jella, amely önálló keresztnévvé vált. A két név március 24-én közös névnapon szerepel, a Gabriella további névnapjai február 4-re, szeptember 29-re és december 12-re esnek.",
+        "Magyarországon az 1990-es években a Gabriella gyakori volt, a Jella csak szórványosan fordult elő. A 2000-es évek rangsorában a Gabriella 2007-ig a 68. és a 90. hely között szerepelt."
+      ],
+      "idezetek": [
+        "A Gabriella a Gábor női párja, közös előzményük a héber eredetű Gabriel.",
+        "A Jella a Gabriella fríz becéző alakja, és önálló keresztnévként is él."
+      ]
+    },
+    "Szilvia": {
+      "tortenet": [
+        "A Szilvia a Szilviusz név női párja, latin előzménye alapján erdőből valót jelent. Lengyel változata a Sylwia, az angol nyelvben a Sylvia alak is használatos. A becéző Sziszi a magyarban is önállósult.",
+        "Magyarországon a Szilvia az 1990-es években igen gyakori volt. A 2000-es években 2007-ig szerepelt a száz leggyakrabban adott női név között. A keresztnevet viseli Elek Szilvia zeneszerző és Péter Szabó Szilvia énekes is."
+      ],
+      "idezetek": [
+        "A Szilvia név latin előzménye azt jelenti, hogy erdőből való.",
+        "A Szilvia becéző alakjából önálló keresztnévként született meg a Sziszi."
+      ]
+    },
+    "Anita": {
+      "tortenet": [
+        "Az Anita spanyol becéző alak. Az Ana és a Juanita névhez egyaránt kapcsolódik, az Ana pedig a héber eredetű Anna spanyol megfelelője. A magyar névkincsben az Anikó és az Anett is az Anita rokonai közé tartozik.",
+        "Magyarországon 1967-ben 374 újszülött kapta az Anita nevet. A következő évtizedben gyorsan terjedt, az 1980-as évekre már a második leggyakoribb női név volt. A magyar névviselők egyike Görbicz Anita kézilabdázó."
+      ],
+      "idezetek": [
+        "Az Anita a spanyol Ana és Juanita becéző alakjaként született.",
+        "Az Anita név ismert viselője Görbicz Anita kézilabdázó."
+      ]
+    },
+    "Viktória": {
+      "tortenet": [
+        "A Viktória a latin mitológiából ered. Victoria a győzelem istennője volt, a név jelentése ennek megfelelően győzelem. A férfi párja a Viktor. A keresztnevet Viktória brit királynő és az édesanyja, a szász–coburg–saalfeldi hercegnő is viselte.",
+        "Magyarországon az 1970-es évektől kezdett elterjedni, az 1990-es években már igen gyakori volt. A 2000-es években a tíz legnépszerűbb női név közé tartozott. A magyar névviselők között ott van Lábas Viktória, a Margaret Island énekese és alapító tagja."
+      ],
+      "idezetek": [
+        "A Viktória jelentése győzelem, a név a latin győzelemistennőt idézi.",
+        "Viktória brit királynő és az édesanyja is ezt a keresztnevet viselte."
+      ]
+    },
+    "Anikó": {
+      "tortenet": [
+        "Az Anikó az Anna erdélyi magyar becézéséből lett önálló név. Az Anna jelentéseit is örökölte, közéjük tartozik a kegyelem, a báj és a kedvesség. Arany János a Toldi szerelme című művében Toldi György lányát nevezte Anikónak.",
+        "1967-ben az Anikó a 12., az 1980-as években a 19. leggyakrabban választott női név volt. A 2000-es években ritkábban adták újszülötteknek, miközben az összes névviselő között a 27. helyen állt."
+      ],
+      "idezetek": [
+        "Az Anikó az Anna erdélyi magyar becézéséből született.",
+        "Arany János Toldi szerelme című művében Toldi György lánya az Anikó nevet viseli."
+      ]
+    },
+    "Márta": {
+      "tortenet": [
+        "A Márta arámi eredetű bibliai név, jelentése úrnő. Más nyelvekben a Martha és a Marthe változat is használatos. Magyarországon a 20. század közepén még gyakori volt, az 1990-es években már ritkán választották. Január 19-én és július 29-én is szerepel a névnapok között.",
+        "A név viselői között több magyar művész szerepel, például Kurtág Márta zongoraművész és Mészáros Márta filmrendező. A kéziratos könyvek történetéből Sövényházi Márta domonkos rendi apáca, kódexmásoló neve maradt fenn."
+      ],
+      "idezetek": [
+        "A Márta név arámi eredetijének jelentése úrnő.",
+        "A Márta nevet Mészáros Márta filmrendező is viseli."
+      ]
+    },
+    "Rózsa": {
+      "tortenet": [
+        "A Rózsa a latin Rosa névből származik, és ugyanazt a virágot nevezi meg. Magyarországon már az Árpád-korban használták keresztnévként. Rokon nevei között van a Róza, a Rozi és a Rozália is.",
+        "Az 1990-es években a Rózsa már ritka név volt, a 2000-es években pedig a száz leggyakrabban adott női név közé sem került be. Arany János Rózsa és Ibolya című művében a két címszereplő egyike viseli, ott férfinévként szerepel."
+      ],
+      "idezetek": [
+        "A Rózsa név a latin Rosa alakból ered, és a virág nevét őrzi.",
+        "A Rózsa nevet már az Árpád-korban is használták Magyarországon."
+      ]
+    },
+    "Klára": {
+      "tortenet": [
+        "A Klára előzménye a clarus latin melléknév nőnemű formája. A szó utalhat világosságra, ragyogásra és hírnévre is. Az olasz megfelelő magyar írásmódja a Kiara. A Klarissza név a klarissza rend nevéből ered, amelyet Assisi Szent Klára alapított a 13. században.",
+        "Magyarországon az 1990-es évekre a Klára ritka választás lett. A Kiara akkor még szórványos név volt, 2008-ban már a 72. helyen szerepelt a gyakorisági listán. A névviselők között ott van Fehér Klára író és Bábel Klára hárfaművész."
+      ],
+      "idezetek": [
+        "A Klára név latin előzménye világosat és ragyogót jelent.",
+        "A Kiara a Klára olasz megfelelőjének magyar írásmódja."
+      ]
+    },
+    "Tímea": {
+      "tortenet": [
+        "A Tímea Jókai Mór névalkotása. Először Az arany ember című regényben jelent meg, Timéa alakban. Jókai feltehetően a görög Euthümia nevet vette alapul, amelynek elemei a jó és a tisztelet fogalmához kapcsolódnak.",
+        "Az ókori Timaea és Timaiosz neve is felmerült lehetséges előképként, közvetlen bizonyíték híján ezek feltevések. A Tímea az 1970-es és az 1980-as években volt a legnépszerűbb, majd az 1990-es években is igen gyakori maradt."
+      ],
+      "idezetek": [
+        "A Tímea név először Jókai Mór Az arany ember című regényében jelent meg, Timéa alakban.",
+        "A Tímea egyik lehetséges görög előzménye a jó és a tisztelet fogalmát idézi."
+      ]
+    },
+    "Piroska": {
+      "tortenet": [
+        "A Piroska latin előzménye a Prisca, amely régit, ősit vagy tiszteletre méltót jelent. A magyarban előbb a Piriska alak jött létre, abból lett a Piroska. A változásra a régi Piros név vagy maga a piros szó is hatással lehetett.",
+        "Szent László király lánya magyarul a Piroska nevet viselte, és II. Jóannész bizánci császár felesége lett. Arany János a Toldi szerelmében a főhős szerelmének adta ezt a keresztnevet. A Piri a név önállósult magyar becézése."
+      ],
+      "idezetek": [
+        "A Piroska név latin előzményének egyik jelentése tiszteletre méltó.",
+        "Szent László király lánya is a Piroska nevet viselte."
+      ]
+    },
+    "Veronika": {
+      "tortenet": [
+        "A Veronika a görög, közelebbről macedón eredetű Bereniké latin változata, jelentése győzelmet hozó. Egy apokrif irathoz kapcsolódó legenda szerint egy Veronika nevű asszony kendőt nyújtott Jézusnak a keresztúton, és a kendőn megmaradt Jézus arcmása.",
+        "A középkorban magát a képet is Veronikának nevezték, mert a nevet tévesen az igaz és a kép jelentésű szavakból magyarázták. A rokon névalakok közé tartozik a Vera és a Veronka. A név viselője Marék Veronika író és grafikus."
+      ],
+      "idezetek": [
+        "A Veronika görög előzményének jelentése győzelmet hozó.",
+        "A Veronika név ismert viselője Marék Veronika író és grafikus."
+      ]
+    },
+    "Nikolett": {
+      "tortenet": [
+        "A Nikolett a Nikol francia kicsinyítő képzős változata. A névcsalád a görög Nikolaoszhoz vezet vissza, amelynek magyar férfi megfelelője a Miklós. A Nikolett becézéséből lett a Kolett és a Kozett, a továbbképzett alakja pedig a Nikoletta.",
+        "Magyarországon az 1990-es években a Nikolett igen gyakori volt, a Nikol jóval ritkábban fordult elő. A 2000-es években a Nikolett a női nevek rangsorában a 16. és a 34. hely között szerepelt."
+      ],
+      "idezetek": [
+        "A Nikolett a Nikol francia becéző alakjából lett önálló keresztnév.",
+        "A Nikolett és a Miklós közös görög előzménye a Nikolaosz."
+      ]
+    },
+    "Tünde": {
+      "tortenet": [
+        "A Tünde nevet Vörösmarty Mihály alkotta a tündér szóból. Először a Csongor és Tünde című drámai költeményben jelent meg, a címszereplő neveként. Ugyanebből a közszóból a Tündér keresztnév is létrejött.",
+        "A Tünde az 1990-es években gyakori volt, a Tündér csak egyedi névként fordult elő. A tünde szót a költészetben jelzőként is használták. József Attila Nyár című versében például a téli fény jelzője, tündöklő értelemben."
+      ],
+      "idezetek": [
+        "A Tünde nevet Vörösmarty Mihály alkotta meg a Csongor és Tünde számára.",
+        "A Tünde alapja a tündér szó, amelyből Vörösmarty női nevet formált."
+      ]
+    },
+    "Réka": {
+      "tortenet": [
+        "A Réka a hun mondákban Attila feleségének a neve. A korabeli bizánci történetírásban a Kreka és a Rekan alak maradt fenn. A név eredete vitatott. Az egyik elképzelés germán szóból vezeti le, víz vagy patak jelentéssel. A másik az ótörök Arikan nevet tekinti előzménynek, amely tiszta úrnőt jelenthet.",
+        "A hun és székely hagyomány Rékát Csaba királyfi anyjaként is számon tartja. Az 1990-es években igen gyakori volt, a 2000-es években a hat leggyakrabban választott női név közé került."
+      ],
+      "idezetek": [
+        "A Réka név egyik értelmezése a patakot, egy másik a tiszta úrnőt idézi.",
+        "A mondák Réka királynéként emlékeznek Csaba királyfi anyjára."
+      ]
+    },
+    "Enikő": {
+      "tortenet": [
+        "Az Enikő Vörösmarty Mihály névalkotása. A költő a régi Enéh névből indult ki, amelynek jelentése ünő. Ezt a nevet alakította át a kő kicsinyítő képzővel. Az Enéh, az Ené és az Enese az Enikő rokon nevei.",
+        "Az 1990-es években az Enikő igen gyakori volt, a 2000-es években a 32. és a 45. hely között szerepelt a női nevek rangsorában. Névnapja szeptember 15-re esik. A név viselője Bollobás Enikő irodalomtörténész is."
+      ],
+      "idezetek": [
+        "Az Enikő nevet Vörösmarty Mihály formálta a régi Enéh névből.",
+        "Az Enikő nevet Bollobás Enikő irodalomtörténész is viseli."
+      ]
+    },
+    "Beáta": {
+      "tortenet": [
+        "A Beáta latin eredetű név, jelentése boldog. A Bea és a Beatrix a rokon nevei közé tartozik. A naptárakban több Beáta-nap szerepel, köztük március 8., szeptember 6. és december 16.",
+        "Az 1990-es években viszonylag ritkán választották újszülötteknek, és a következő két évtizedben sem került a száz leggyakrabban adott női név közé. Az összes névviselő között a 2000-es és a 2010-es években is a 44. vagy a 45. helyen állt."
+      ],
+      "idezetek": [
+        "A Beáta név latin jelentése boldog.",
+        "A Beáta ugyanabba a névcsaládba tartozik, mint a Bea és a Beatrix."
+      ]
+    },
+    "Dóra": {
+      "tortenet": [
+        "A Dóra a Dorottya több nyelvben ismert becéző alakjából vált önálló névvé. Eredetét a görög Theodora alakkal is összekapcsolják, amelynek jelentése Isten ajándéka. A magyar becézései közé tartozik a Dóri, a Dórika és a Dorka.",
+        "Az 1990-es években a Dóra igen gyakori keresztnév volt. A 2000-es években a 11. és a 14. hely között szerepelt a női nevek gyakorisági listáján. Névnapja február 6-ra esik."
+      ],
+      "idezetek": [
+        "A Dóra a Dorottya becéző alakjaként lett önálló keresztnév.",
+        "A Dóra görög eredetmagyarázata szerint a név Isten ajándékára utal."
+      ]
+    },
+    "Nóra": {
+      "tortenet": [
+        "A Nóra az Eleonóra rövidült alakja. A név arab értelmezése a fényhez kapcsolódik, és úgy is visszaadható, hogy Isten a név viselőjének világossága. Olasz becéző továbbképzése a Norina, a magyarban pedig a Nóri és a Norka is használatos becézés.",
+        "A Nórát az 1990-es években igen gyakran választották, a Norina csak elvétve fordult elő. A következő évtizedben a Nóra az ötödik és a huszonegyedik hely között mozgott a női nevek gyakorisági listáján."
+      ],
+      "idezetek": [
+        "A Nóra név arab értelmezése a fényt idézi.",
+        "A Nóra az Eleonóra rövid alakja, olasz becéző továbbképzése a Norina."
+      ]
+    },
+    "Zsófia": {
+      "tortenet": [
+        "A Zsófia görög eredetű név, jelentése bölcsesség. A Szófia közelebb áll a görög alakhoz. Ezt az orosz nyelvben Szonjának becézik, a magyar Zsófia egyik beceneve pedig a Zsófi. A Zsóka a Zsófia és az Erzsébet közös becéző alakja.",
+        "A Zsófia a 16. és a 18. század között igen gyakori volt Magyarországon. A 20. századi visszaesés után az 1990-es években újból elterjedt. A 2000-es években a leggyakrabban adott tíz női név között szerepelt."
+      ],
+      "idezetek": [
+        "A Zsófia név görögből hozott jelentése bölcsesség.",
+        "A Szonja a Zsófia görög eredetijéhez közel álló Szófia orosz becéző alakja."
+      ]
+    },
+    "Boglárka": {
+      "tortenet": [
+        "A Boglárka újabb keletű női név, amely a boglárka virágnevét vette át. A Boglár és a Bogi a rokon alakjai. A névnap két augusztusi dátumon, elsején és huszonkettedikén is szerepel.",
+        "Az 1990-es években már gyakran választották újszülötteknek. A 2000-es években a második és a kilencedik hely között állt, és a 2010-es években is a tíz leggyakrabban adott női név közé tartozott. A név egyik viselője Kapás Boglárka Európa-bajnok úszó."
+      ],
+      "idezetek": [
+        "A Boglárka név a magyar boglárka virágnevét őrzi.",
+        "A Boglárka név ismert viselője Kapás Boglárka Európa-bajnok úszó."
+      ]
+    },
+    "Orsolya": {
+      "tortenet": [
+        "Az Orsolya a latin Ursula név magyar alakja. A latin ursa medvét jelent, az Ursula kicsinyítő formájának jelentése mackó. Az Urszula közelebb áll a latin írásmódhoz, az Orsi és az Orsika pedig magyar becézésből lett önálló név.",
+        "Az Orsolya már a 16. században népszerű volt, majd az 1980-as és az 1990-es években ismét gyakran választották. A magyar névviselők között ott van Karafiáth Orsolya költő és Lengyel Orsolya meseíró."
+      ],
+      "idezetek": [
+        "Az Orsolya latin előzményének jelentése mackó.",
+        "Az Orsi és az Orsika az Orsolya magyar becézéséből önállósult."
+      ]
+    },
+    "Hajnalka": {
+      "tortenet": [
+        "A Hajnalka 19. századi magyar névalkotás a hajnal szóból. Ugyanez a szó virágnévként is él. Az 1830-as években különösen divatos volt, és rövidült formáját, a Hajnal nevet is sokszor használták.",
+        "Babits Mihály az Anyám nevére című versében édesanyja keresztneveként örökítette meg a Hajnalkát, és a saját születése idejével kapcsolta össze. Ezt a nevet kapta születésekor Honthy Hanna primadonna is, akit eredetileg Hügel Hajnalkának hívtak."
+      ],
+      "idezetek": [
+        "A Hajnalka a hajnal szóból alkotott magyar keresztnév és virágnév.",
+        "Babits Mihály az édesanyja nevét, a Hajnalkát versben örökítette meg."
+      ]
+    },
+    "Adrienn": {
+      "tortenet": [
+        "Az Adrienn az Adriana francia alakjából, az Adrienne névből származik. Jelentése Adria városából való. A névben szereplő várost korábban Hadriának hívták. A női név férfi párja az Adrián, amelynek régebbi magyaros alakja az Adorján.",
+        "Magyarországon az 1990-es években igen gyakori volt az Adrienn. A 2000-es években a 36. és az 57. hely között állt a női nevek sorrendjében, a következő évtizedre hátrébb került."
+      ],
+      "idezetek": [
+        "Az Adrienn név a régi Hadria, a mai Adria városának nevét őrzi.",
+        "Az Adrienn a francia Adrienne alakból ered, férfi párja az Adrián."
+      ]
+    },
+    "Henrietta": {
+      "tortenet": [
+        "A Henrietta a Henrik női névcsaládjához tartozik. A francia Henriette a Henrik női, kicsinyítő képzős változata, ebből származik a Henriett. A Henrietta ennek a névnek latinos továbbképzése. A rokon alakok között található a Heni és az Etta is.",
+        "Az 1990-es években a Henrietta Magyarországon gyakori volt, a Henriett ritkábbnak számított. A két névhez ugyanazok a névnapok tartoznak, köztük március 16. és július 13. A nevet viselő magyar művészek egyike Dér Henrietta énekes."
+      ],
+      "idezetek": [
+        "A Henrietta név előzménye a Henrik francia női változata.",
+        "A Henrietta és a Henriett alakot a francia Henriette köti össze."
+      ]
+    },
+    "Vivien": {
+      "tortenet": [
+        "A Vivien a Viviána rokon neve. A Viviánát egy ősi latin nemzetségnévből, a Vivianus vagy Bibianus alakból eredeztetik. E magyarázat szerint a név az adott nemzetségből való nőt jelöli. A latin vivus, vagyis élő, eleven szóból való származtatása vitatott.",
+        "Az 1990-es években a Vivien igen gyakori volt, a Viviána és a Bibiána akkor szórványosan fordult elő. A 2000-es években a Vivien a harmadik és a tizenötödik hely között szerepelt a női nevek sorrendjében. A nevet viselte Vivien Leigh színésznő is."
+      ],
+      "idezetek": [
+        "A Vivien a Viviána rokona, amely egy latin nemzetség nevét őrzi.",
+        "A Vivien nevet Vivien Leigh színésznő is viselte."
+      ]
+    },
+    "Petra": {
+      "tortenet": [
+        "A Petra latin eredetű név, jelentése kőszikla. Az egyik magyarázat szerint a latin Petrus, vagyis a Péter nőnemű párja. Egy másik a Petronella becézéséből eredezteti, amely önálló névvé vált. A Péter és a Petra közös beceneve például a Peti.",
+        "A Petra az 1990-es években igen gyakori volt. A 2000-es években a hatodik és a kilencedik hely között szerepelt a női nevek rangsorában. Névnapjai június 29-re és október 2-ra esnek."
+      ],
+      "idezetek": [
+        "A Petra név jelentése kőszikla.",
+        "A Petra a Péter női párja, egy másik eredetmagyarázat a Petronella becézéséhez köti."
+      ]
+    },
+    "Noémi": {
+      "tortenet": [
+        "A Noémi héber eredetű bibliai név, jelentése gyönyörűségem. A Naómi ugyanennek a névnek egy másik alakja. Közös névnapjaik közé tartozik április 22. és szeptember 10.",
+        "Az 1990-es években a Noémi igen gyakori név volt, a Naómi csak szórványosan fordult elő. A 2000-es években a Noémi a 15. és a 22. hely között szerepelt a női nevek gyakorisági listáján. A név viselője volt Ferenczy Noémi gobelinművész is."
+      ],
+      "idezetek": [
+        "A Noémi név héber jelentése a név viselőjében lelt gyönyörűséget fejezi ki.",
+        "A Noémi nevet Ferenczy Noémi gobelinművész is viselte."
+      ]
+    },
+    "Renáta": {
+      "tortenet": [
+        "A Renáta latin eredetű név, a Renátusz női párja. Jelentése az újjászületéshez kapcsolódik, és úgy is értelmezhető, hogy újjászületett. A név francia alakváltozatából származik a magyar Röné.",
+        "Magyarországon az 1990-es években a Renáta igen gyakori volt, a Röné szórványosan fordult elő. A 2000-es években a Renáta a 65. és a 84. hely között szerepelt a női nevek sorrendjében. A két alak közös névnapja május 23."
+      ],
+      "idezetek": [
+        "A Renáta név latin jelentése az újjászületést idézi.",
+        "A Renáta francia alakjából született meg a magyar Röné."
+      ]
+    },
+    "Lilla": {
+      "tortenet": [
+        "A Lilla a Lívia és a Lídia régi magyar becéző alakjából lett önálló keresztnév. Csokonai Vitéz Mihály Lillának szólította múzsáját, Vajda Juliannát. A Lilla-dalok nyomán a név szélesebb körben is elterjedt.",
+        "Az 1990-es években a Lilla gyakori volt, a 2000-es években a 19. és a 25. hely között szerepelt a női nevek rangsorában. Helynévben is felbukkan, Lillafüred nevében. A név viselője többek között Vincze Lilla énekes és szövegíró."
+      ],
+      "idezetek": [
+        "Csokonai Vitéz Mihály Lillának nevezte múzsáját, Vajda Juliannát.",
+        "A Lilla a Lívia és a Lídia régi magyar becézéséből lett önálló név."
+      ]
+    },
+    "Hanna": {
+      "tortenet": [
+        "A Hanna két névalak egybeeséséből magyarázható. Egyfelől a Johanna rövidülése, másfelől az Anna eredeti héber formája. Héber jelentése kegyes vagy kegyelmet adó. Szláv becézése a Hanka, amely az 1990-es években Magyarországon csak szórványosan fordult elő.",
+        "A Hanna ugyanebben az évtizedben még igen ritka volt, később gyorsan népszerűvé vált. 2006-ban a hetedik, 2007-ben a negyedik, 2008-ban már a második leggyakrabban adott női név volt."
+      ],
+      "idezetek": [
+        "A Hanna név héber eredetije kegyest vagy kegyelmet adót jelent.",
+        "A Hanna egyszerre őrzi az Anna héber alakját és a Johanna rövidülését."
+      ]
+    }
+  }
+}

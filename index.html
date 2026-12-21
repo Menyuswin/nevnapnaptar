@@ -259,10 +259,17 @@
     background:none; border:none; padding:0; cursor:pointer;
     display:inline-flex; align-items:baseline; gap:3px;
   }
-  .name-chip .star{ font-size:.75em; opacity:.4; transition:opacity .15s ease; }
+  .name-chip .star{ font-size:1.3em; line-height:1; opacity:.6; transition:opacity .15s ease; }
+  /* a nagyobb helyeken koppintható magasság is jár */
+  .hero .name-chip, .selected-strip .name-chip, .mn-list .name-chip{ min-height:36px; align-items:center; gap:5px; }
   .name-chip:hover .star, .name-chip:focus-visible .star{ opacity:.8; }
   .name-chip.followed .star{ opacity:1; }
   .name-chip:focus-visible{ outline:2px solid currentColor; outline-offset:2px; border-radius:2px; }
+  .name-pair{ display:inline-flex; align-items:center; gap:2px; }
+  .name-chip.star-only{ min-width:32px; justify-content:center; }
+  .name-link{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+  #search-result .name-pair .name-link{ font-size:1.35rem; font-weight:700; color:var(--ink); }
+  .card-followed .name-link, .upcoming-list .name-link, .greet .name-link{ display:inline-block; padding:4px 0; }
 
 
   .followed-email-row{ margin-bottom:10px; }
@@ -397,7 +404,7 @@
   .sr-pick:hover, .sr-date:hover, .share-btn:hover, .fe-btn:hover{ border-color:var(--accent); }
   .sr-pick:focus-visible, .sr-date:focus-visible, .share-btn:focus-visible, .fe-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
   .sr-more{ align-self:center; font-size:.8rem; }
-  #search-result .name-chip{ font-weight:700; color:var(--ink); }
+  #search-result .name-chip{ font-weight:700; color:var(--ink); font-size:1.35rem; min-height:44px; align-items:center; gap:7px; }
   #search-result .share-btn{ margin-left:2px; }
   .selected-strip{ justify-content:space-between; gap:8px 12px; flex-wrap:wrap; }
   .selected-strip .share-btn{ font-size:.78rem; padding:4px 10px; min-height:28px; }
@@ -617,6 +624,7 @@
 
 <script src="nevek-bovitett.js"></script>
 <script src="kalendarium-core.js"></script>
+<script src="nevtortenet.js"></script>
 <script src="ertesites.js" defer></script>
 <script>
 (function(){
@@ -695,11 +703,22 @@
   });
   window.KalendariumFollowed = function(){ return followed.slice(); };
 
+  // névtörténetek (nevtortenet.js; a tools/nevoldalak.mjs készíti)
+  var STORIES = window.KalendariumTortenet || { feliratok: {}, nevek: {} };
+  function story(name){ return Object.prototype.hasOwnProperty.call(STORIES.nevek, name) ? STORIES.nevek[name] : null; }
+  // a név a történet oldalára visz, ha van ilyen
+  function nameLinkHtml(name, text){
+    var s = story(name);
+    return s ? '<a class="name-link" href="nev/' + s.slug + '.html">' + esc(text || name) + '</a>' : esc(text || name);
+  }
+
+  // csillag: követés; a név: a történet oldala (történet nélküli névnél az egész gomb a követés)
   function nameChipHtml(name){
-    var isF = followed.indexOf(name) !== -1;
-    return '<button type="button" class="name-chip' + (isF ? ' followed' : '') + '" data-name="' + esc(name) +
-      '" aria-pressed="' + isF + '" aria-label="' + esc(name) + ' követése' + '">' +
-      '<span class="star" aria-hidden="true">' + (isF ? '★' : '☆') + '</span>' + esc(name) + '</button>';
+    var isF = followed.indexOf(name) !== -1, s = story(name);
+    var button = '<button type="button" class="name-chip' + (isF ? ' followed' : '') + (s ? ' star-only' : '') + '" data-name="' + esc(name) +
+      '" aria-pressed="' + isF + '" aria-label="' + esc(name) + ' követése">' +
+      '<span class="star" aria-hidden="true">' + (isF ? '★' : '☆') + '</span>' + (s ? '' : esc(name)) + '</button>';
+    return s ? '<span class="name-pair">' + button + nameLinkHtml(name) + '</span>' : button;
   }
 
   function renderFollowedList(){
@@ -712,7 +731,7 @@
       .sort(function(a, b){ return (a.occ ? a.occ.diff : Infinity) - (b.occ ? b.occ.diff : Infinity); });
     listEl.innerHTML = rows.map(function(r){
       var nextText = !r.occ ? '' : r.occ.diff <= 1 ? whenText(r.occ.diff) : shortDate(r.occ);
-      return '<li><span class="fl-info"><span class="fl-name">' + esc(r.name) + '</span> <span class="fl-next">' + esc(nextText) + '</span>' +
+      return '<li><span class="fl-info"><span class="fl-name">' + nameLinkHtml(r.name) + '</span> <span class="fl-next">' + esc(nextText) + '</span>' +
         '<input type="text" class="fl-note" maxlength="40" data-name="' + esc(r.name) + '" value="' + esc(notes[r.name] || '') +
         '" placeholder="Kinek? pl. anyu" aria-label="Megjegyzés ' + esc(r.name) + ' névnapjához"></span>' +
         '<button type="button" class="fl-remove" data-name="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' törlése a követettek közül">×</button></li>';
@@ -800,12 +819,22 @@
     return 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@') +
       '?subject=' + encodeURIComponent(fill(T.email_targy, { nev: name })) + '&body=' + encodeURIComponent(text);
   }
+  function greetText(name){
+    var s = story(name), q = s && panel.q >= 0 ? s.idezetek[panel.q] : '';
+    return fromTemplate(panel.tpl, name) + (q ? ' ' + q : '');
+  }
+  function quoteHtml(name){
+    var s = story(name);
+    if (!s) return '';
+    return '<label>' + esc(STORIES.feliratok.idezet_valaszto) + '<select id="gr-quote"><option value="-1">' + esc(STORIES.feliratok.idezet_nincs) + '</option>' +
+      s.idezetek.map(function(q, i){ return '<option value="' + i + '"' + (i === panel.q ? ' selected' : '') + '>' + esc(q) + '</option>'; }).join('') + '</select></label>';
+  }
   function panelHtml(it){
     var options = T.sablonok.map(function(s, i){
       return '<option value="' + i + '"' + (i === panel.tpl ? ' selected' : '') + '>' + esc(s.cimke) + '</option>';
     }).join('');
     return '<div class="gr-panel" role="group" aria-label="' + esc(fill(T.panel_cim, { nev: it.name })) + '">' +
-      '<label>' + esc(T.sablon_valasztas) + '<select id="gr-tpl">' + options + '</select></label>' +
+      '<label>' + esc(T.sablon_valasztas) + '<select id="gr-tpl">' + options + '</select></label>' + quoteHtml(it.name) +
       '<label>' + esc(T.uzenet_cimke) + '<textarea id="gr-text" rows="4">' + esc(panel.text) + '</textarea></label>' +
       '<div class="gr-actions">' +
       (canNativeShare() ? '<button type="button" class="fe-btn" data-gr="share">' + esc(T.gomb_megosztas) + '</button>' : '') +
@@ -816,7 +845,7 @@
   function rowHtml(it){
     var open = panel && panel.key === it.key, isDone = !!done[it.key];
     return '<div class="gr-row" data-key="' + esc(it.key) + '" data-name="' + esc(it.name) + '">' +
-      '<span><span class="gr-name">' + esc(withNote(it.name)) + '</span>' +
+      '<span><span class="gr-name">' + nameLinkHtml(it.name) + (notes[it.name] ? esc(' (' + notes[it.name] + ')') : '') + '</span>' +
       (it.diff > 1 ? ' <span class="gr-meta">' + esc(shortDate(it.date) + ' · ' + whenText(it.diff)) + '</span>' : '') +
       (isDone ? ' <span class="gr-meta">✓ ' + esc(T.kesz_jelolve) + '</span>' : '') + '</span>' +
       '<span class="gr-actions">' +
@@ -857,7 +886,7 @@
       }, manual);
       return;
     }
-    if (action === 'open') panel = panel && panel.key === key ? null : { key: key, tpl: 0, text: fromTemplate(0, name) };
+    if (action === 'open') panel = panel && panel.key === key ? null : { key: key, tpl: 0, q: -1, text: fromTemplate(0, name) };
     else { if (done[key]) delete done[key]; else done[key] = 1; saveDone(); }
     renderGreet();
     var again = greetEl.querySelector('.gr-row[data-key="' + cssEsc(key) + '"] [data-gr="' + action + '"]');
@@ -866,7 +895,10 @@
   greetEl.addEventListener('input', function(e){
     if (!panel) return;
     var row = e.target.closest('.gr-row'), name = row.getAttribute('data-name');
-    if (e.target.id === 'gr-tpl') { panel.tpl = +e.target.value; panel.text = fromTemplate(panel.tpl, name); document.getElementById('gr-text').value = panel.text; }
+    if (e.target.id === 'gr-tpl' || e.target.id === 'gr-quote') {
+      if (e.target.id === 'gr-tpl') panel.tpl = +e.target.value; else panel.q = +e.target.value;
+      panel.text = greetText(name); document.getElementById('gr-text').value = panel.text;
+    }
     else if (e.target.id === 'gr-text') panel.text = e.target.value;
     document.getElementById('gr-mail').href = mailHref(name, panel.text);
   });
@@ -982,7 +1014,7 @@
       main.className = 'u-main';
       var nameSpan = document.createElement('span');
       nameSpan.className = names.length ? 'u-names' : 'u-names empty';
-      nameSpan.textContent = names.length ? names.join(', ') : (K.isLeapDay(y, mo, da) ? 'szökőnap' : '—');
+      nameSpan.innerHTML = names.length ? names.map(function(n){ return nameLinkHtml(n); }).join(', ') : (K.isLeapDay(y, mo, da) ? 'szökőnap' : '—');
       main.appendChild(nameSpan);
       if (holidays.length) {
         var hSpan = document.createElement('span');
@@ -1327,7 +1359,7 @@
   function openGreeting(iso){
     var items = greetItems().filter(function(it){ return isoDate(it.date) === iso; });
     var it = items.filter(function(x){ return !done[x.key]; })[0];
-    if (it && !(panel && panel.key === it.key)) panel = { key: it.key, tpl: 0, text: fromTemplate(0, it.name) };
+    if (it && !(panel && panel.key === it.key)) panel = { key: it.key, tpl: 0, q: -1, text: fromTemplate(0, it.name) };
     renderGreet();
     var row = it && greetEl.querySelector('.gr-row[data-key="' + cssEsc(it.key) + '"]');
     (row || greetEl).scrollIntoView({ block: 'start' });

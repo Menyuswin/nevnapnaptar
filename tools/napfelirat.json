@@ -1,0 +1,8 @@
+{
+  "cim": "{datum} – {nevek} névnapja",
+  "meta": "A napi oldal ({datum}) a névnaposokat ({nevek}) és híres magyar névviselőiket mutatja be.",
+  "tortenet_link": "Névtörténet",
+  "elozo": "Előző nap ({datum})",
+  "kovetkezo": "Következő nap ({datum})",
+  "lista_cim": "Névnapnaptár hónapok szerint"
+}

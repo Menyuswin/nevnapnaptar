@@ -1,6 +1,6 @@
 // Kalendárium service worker: a HTML és a JS hálózat-először (ne ragadjon be régi verzió),
 // a többi saját fájl gyorsítótárból, háttérben frissítve. Verzióváltáskor a VERSION nő.
-var VERSION = 'v16';
+var VERSION = 'v17';
 var CACHE = 'kalendarium-' + VERSION;
 var CORE = ['./', 'index.html', 'kalendarium-core.js', 'nevtortenet.js', 'nevjegyek.js', 'mentes.js', 'nevek-bovitett.js', 'ertesites.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
@@ -25,7 +25,7 @@ self.addEventListener('fetch', function(e){
       if (res.ok) {
         var copy = res.clone();
         // csak a főoldal kerülhet az index.html helyére, a névoldalak a saját címükön maradnak
-        var home = /\/(index\.html)?$/.test(url.pathname) && !/\/nev\/[^\/]*$/.test(url.pathname);
+        var home = /\/(index\.html)?$/.test(url.pathname) && !/\/(nev|nap)\/[^\/]*$/.test(url.pathname);
         caches.open(CACHE).then(function(c){ c.put(home ? 'index.html' : req, copy); });
       }
       return res;

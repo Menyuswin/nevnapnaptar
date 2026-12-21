@@ -63,11 +63,16 @@ ${body}
 `;
 
 function famousHtml(name) {
+  if (!(famous.nevek[name] || []).length) return '';
+  return `<h2>${esc(fill(famous.cim, { nev: name }))}</h2>
+${famousList(name)}`;
+}
+
+function famousList(name) {
   const list = famous.nevek[name] || [];
   if (!list.length) return '';
   const years = (p) => (p.szuletett ? ` (${p.szuletett}–${p.meghalt || ''})` : '');
-  return `<h2>${esc(fill(famous.cim, { nev: name }))}</h2>
-<ol>
+  return `<ol>
 ${list.map((p) => `<li><a href="${wiki(p.wiki)}">${esc(p.nev)}</a> – ${esc(p.leiras)}${years(p)}</li>`).join('\n')}
 </ol>
 `;
@@ -93,8 +98,38 @@ const list = (g) => '<ul>' + names.filter((n) => data.nevek[n].nem === g)
 writeFileSync('nev/index.html', page(L.nevlista_cim + ' – Kalendárium', L.nevlista_cim, 'nev/',
   `<h1>${esc(L.nevlista_cim)}</h1>\n<h2>${esc(L.noi_nevek)}</h2>\n${list('noi')}\n<h2>${esc(L.ferfi_nevek)}</h2>\n${list('ferfi')}`));
 
+// napi oldalak (nap/hh-nn.html): közös év 365 napja
+const N = JSON.parse(readFileSync('tools/napfelirat.json', 'utf8'));
+const pad = (x) => String(x).padStart(2, '0');
+const all = [];
+for (let m = 1; m <= 12; m++) for (let d = 1; d <= new Date(2027, m, 0).getDate(); d++) all.push({ m, d, id: pad(m) + '-' + pad(d), date: K.MONTH_NAMES[m - 1] + ' ' + d + '.', names: [] });
+const home = {}; // név -> az első olyan nap, amikor fő névnap
+for (const n of K.UNIQUE_NAMES) for (const o of K.occurrences(n, { year: 2027, month: 1, day: 1 })) {
+  if (!o.main || o.year !== 2027) continue;
+  const day = all.find((x) => x.m === o.month && x.d === o.day);
+  if (!day.names.includes(n)) day.names.push(n);
+  if (!home[n] || day.id < home[n]) home[n] = day.id;
+}
+rmSync('nap', { recursive: true, force: true });
+mkdirSync('nap');
+all.forEach((day, i) => {
+  const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
+  const v = { datum: day.date, nevek: day.names.join(', ') };
+  const raw = day.names.length ? fill(N.cim, v) : day.date;
+  const head = raw[0].toUpperCase() + raw.slice(1);
+  const body = `<h1>${esc(head)}</h1>
+${day.names.map((n) => `<h2>${esc(n)}</h2>
+<a class="follow" href="../index.html#nev=${encodeURIComponent(n)}">☆ ${esc(L.kovetes)}</a>${data.nevek[n] ? ` · <a class="follow" href="../nev/${slug(n)}.html">${esc(N.tortenet_link)}</a>` : ''}
+${famousList(n)}`).join('\n')}
+<p><a class="back" href="${prev.id}.html">← ${esc(fill(N.elozo, { datum: prev.date }))}</a><br><a class="back" href="${next.id}.html">${esc(fill(N.kovetkezo, { datum: next.date }))} →</a></p>
+<a class="back" href="index.html">${esc(N.lista_cim)}</a>`;
+  writeFileSync(`nap/${day.id}.html`, page(head + ' – Kalendárium', day.names.length ? fill(N.meta, v) : head, `nap/${day.id}.html`, body));
+});
+writeFileSync('nap/index.html', page(N.lista_cim + ' – Kalendárium', N.lista_cim, 'nap/', `<h1>${esc(N.lista_cim)}</h1>
+${K.MONTH_NAMES.map((mn, m) => `<h2>${esc(mn)}</h2>\n<ul>${all.filter((x) => x.m === m + 1).map((x) => `<li><a href="${x.id}.html">${x.d}. ${esc(x.names.join(', '))}</a></li>`).join('')}</ul>`).join('\n')}`));
+
 // oldaltérkép (a Search Console-ban kell beküldeni: github.io alatt az alkönyvtári robots.txt nem számít)
-const urls = ['', 'nev/', ...names.map((n) => `nev/${slug(n)}.html`)];
+const urls = ['', 'nev/', ...names.map((n) => `nev/${slug(n)}.html`), 'nap/', ...all.map((x) => `nap/${x.id}.html`)];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}
@@ -102,8 +137,9 @@ ${urls.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}
 `);
 
 const app = { feliratok: { idezet_valaszto: L.idezet_valaszto, idezet_nincs: L.idezet_nincs }, nevek: {} };
-for (const n of names) app.nevek[n] = { slug: slug(n), idezetek: data.nevek[n].idezetek };
+for (const [n, id] of Object.entries(home)) app.nevek[n] = { url: `nap/${id}.html`, idezetek: [] };
+for (const n of names) app.nevek[n] = { url: `nev/${slug(n)}.html`, idezetek: data.nevek[n].idezetek };
 writeFileSync('nevtortenet.js', `// Generált fájl (tools/nevoldalak.mjs). Forrás: magyar Wikipédia, átfogalmazva, CC BY-SA 4.0.
 window.KalendariumTortenet = ${JSON.stringify(app)};
 `);
-console.log(names.length + ' névoldal elkészült');
+console.log(names.length + ' névoldal és ' + all.length + ' napi oldal elkészült');

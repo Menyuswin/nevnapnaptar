@@ -635,6 +635,7 @@
     A piros pont munkaszüneti napot, a lila katolikus ünnepet jelöl. A naptár évente kiszámolja a húsvéthoz kötött ünnepek dátumát.
     A kék karikás napok nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
     A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver.
+    <p><a href="nap/index.html">Névnapnaptár hónapok szerint</a></p>
     <p><a href="nev/index.html">Névtörténetek</a></p>
     <div class="legend" aria-label="Jelmagyarázat">
       <span class="htag"><span class="dot nat"></span>Munkaszüneti nap</span>
@@ -734,10 +735,10 @@
   // a név a történet oldalára visz, ha van ilyen
   function nameLinkHtml(name, text){
     var s = story(name);
-    return s ? '<a class="name-link" href="nev/' + s.slug + '.html">' + esc(text || name) + '</a>' : esc(text || name);
+    return s ? '<a class="name-link" href="' + s.url + '">' + esc(text || name) + '</a>' : esc(text || name);
   }
 
-  // csillag: követés; a név: a történet oldala (történet nélküli névnél az egész gomb a követés)
+  // csillag: követés; a név: a történet vagy a névnap napi oldala (oldal nélküli névnél az egész gomb a követés)
   function nameChipHtml(name){
     var isF = followed.indexOf(name) !== -1, s = story(name);
     var button = '<button type="button" class="name-chip' + (isF ? ' followed' : '') + (s ? ' star-only' : '') + '" data-name="' + esc(name) +
@@ -850,7 +851,7 @@
   }
   function quoteHtml(name){
     var s = story(name);
-    if (!s) return '';
+    if (!s || !s.idezetek.length) return '';
     return '<label>' + esc(STORIES.feliratok.idezet_valaszto) + '<select id="gr-quote"><option value="-1">' + esc(STORIES.feliratok.idezet_nincs) + '</option>' +
       s.idezetek.map(function(q, i){ return '<option value="' + i + '"' + (i === panel.q ? ' selected' : '') + '>' + esc(q) + '</option>'; }).join('') + '</select></label>';
   }

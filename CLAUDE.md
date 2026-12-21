@@ -80,3 +80,5 @@ Az `#install-card` telepített (standalone) módban rejtve. A köszöntő aláí
 ## Névtörténetek (2026-12-21)
 
 100 névoldal (`nev/*.html`), a névlista (`nev/index.html`) és `nevtortenet.js` **generált**: `node tools/nevoldalak.mjs` a `tools/nevtortenet.json` (szöveg, a Codex írta) és `tools/nevforras.json` (név → Wikipédia-szócikk) alapján; kézzel ne szerkeszd. A szövegek CC BY-SA 4.0 alattiak, az oldalak a forrásszócikkre mutatnak. A köszöntőbe illesztett mondatok megszólítás nélküliek (tegező és magázó sablonhoz is illeniük kell). A névre koppintás a történetre visz, a követés a csillag.
+
+A „híres névviselők” lista a `tools/hiresek.json`-ból jön (nevenként legfeljebb 5 személy; a lista a Codexé, ellenőrizve: létező magyar Wikipédia-szócikk, nem egyértelműsítő lap, az évszámok a Wikidatából). Új személyt csak ugyanígy ellenőrizve vegyél fel; ha a Wikidata nem egyértelmű, évszám ne legyen.

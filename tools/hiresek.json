@@ -1,0 +1,3537 @@
+{
+ "cim": "{nev} – híres névviselők",
+ "nevek": {
+  "László": [
+   {
+    "nev": "Szent László",
+    "wiki": "I. László magyar király",
+    "leiras": "magyar király",
+    "szuletett": 1040,
+    "meghalt": 1095
+   },
+   {
+    "nev": "Papp László",
+    "wiki": "Papp László (ökölvívó)",
+    "leiras": "háromszoros olimpiai bajnok ökölvívó",
+    "szuletett": 1926,
+    "meghalt": 2003
+   },
+   {
+    "nev": "Krasznahorkai László",
+    "wiki": "Krasznahorkai László",
+    "leiras": "Nobel-díjas író",
+    "szuletett": 1954,
+    "meghalt": null
+   },
+   {
+    "nev": "Nagy László",
+    "wiki": "Nagy László (költő)",
+    "leiras": "költő, műfordító",
+    "szuletett": 1925,
+    "meghalt": 1978
+   },
+   {
+    "nev": "Cseh László",
+    "wiki": "Cseh László (úszó, 1985)",
+    "leiras": "négyszeres olimpiai ezüstérmes úszó",
+    "szuletett": 1985,
+    "meghalt": null
+   }
+  ],
+  "István": [
+   {
+    "nev": "Szent István",
+    "wiki": "I. István magyar király",
+    "leiras": "államalapító magyar király",
+    "szuletett": 975,
+    "meghalt": 1038
+   },
+   {
+    "nev": "Széchenyi István",
+    "wiki": "Széchenyi István",
+    "leiras": "reformkori politikus, író",
+    "szuletett": 1791,
+    "meghalt": 1860
+   },
+   {
+    "nev": "Csukás István",
+    "wiki": "Csukás István (író)",
+    "leiras": "író, költő",
+    "szuletett": 1936,
+    "meghalt": 2020
+   },
+   {
+    "nev": "Fekete István",
+    "wiki": "Fekete István (író, 1900–1970)",
+    "leiras": "író",
+    "szuletett": 1900,
+    "meghalt": 1970
+   },
+   {
+    "nev": "Bujtor István",
+    "wiki": "Bujtor István",
+    "leiras": "színművész, filmrendező",
+    "szuletett": 1942,
+    "meghalt": 2009
+   }
+  ],
+  "József": [
+   {
+    "nev": "Eötvös József",
+    "wiki": "Eötvös József (író)",
+    "leiras": "író, miniszter",
+    "szuletett": 1813,
+    "meghalt": 1871
+   },
+   {
+    "nev": "Katona József",
+    "wiki": "Katona József (író)",
+    "leiras": "drámaíró",
+    "szuletett": 1791,
+    "meghalt": 1830
+   },
+   {
+    "nev": "Antall József",
+    "wiki": "Antall József (miniszterelnök)",
+    "leiras": "miniszterelnök, történész",
+    "szuletett": 1932,
+    "meghalt": 1993
+   },
+   {
+    "nev": "Mindszenty József",
+    "wiki": "Mindszenty József",
+    "leiras": "bíboros, esztergomi érsek",
+    "szuletett": 1892,
+    "meghalt": 1975
+   },
+   {
+    "nev": "Gregor József",
+    "wiki": "Gregor József (operaénekes)",
+    "leiras": "operaénekes",
+    "szuletett": 1940,
+    "meghalt": 2006
+   }
+  ],
+  "János": [
+   {
+    "nev": "Arany János",
+    "wiki": "Arany János (költő)",
+    "leiras": "költő, műfordító",
+    "szuletett": 1817,
+    "meghalt": 1882
+   },
+   {
+    "nev": "Neumann János",
+    "wiki": "Neumann János",
+    "leiras": "matematikus",
+    "szuletett": 1903,
+    "meghalt": 1957
+   },
+   {
+    "nev": "Hunyadi János",
+    "wiki": "Hunyadi János",
+    "leiras": "hadvezér, kormányzó",
+    "szuletett": 1407,
+    "meghalt": 1456
+   },
+   {
+    "nev": "Batsányi János",
+    "wiki": "Batsányi János",
+    "leiras": "költő",
+    "szuletett": 1763,
+    "meghalt": 1845
+   },
+   {
+    "nev": "Bolyai János",
+    "wiki": "Bolyai János",
+    "leiras": "matematikus",
+    "szuletett": 1802,
+    "meghalt": 1860
+   }
+  ],
+  "Zoltán": [
+   {
+    "nev": "Kodály Zoltán",
+    "wiki": "Kodály Zoltán",
+    "leiras": "zeneszerző, népzenekutató",
+    "szuletett": 1882,
+    "meghalt": 1967
+   },
+   {
+    "nev": "Latinovits Zoltán",
+    "wiki": "Latinovits Zoltán",
+    "leiras": "színművész",
+    "szuletett": 1931,
+    "meghalt": 1976
+   },
+   {
+    "nev": "Gera Zoltán",
+    "wiki": "Gera Zoltán (labdarúgó)",
+    "leiras": "válogatott labdarúgó, edző",
+    "szuletett": 1979,
+    "meghalt": null
+   },
+   {
+    "nev": "Fábri Zoltán",
+    "wiki": "Fábri Zoltán (rendező)",
+    "leiras": "filmrendező",
+    "szuletett": 1917,
+    "meghalt": 1994
+   },
+   {
+    "nev": "Kocsis Zoltán",
+    "wiki": "Kocsis Zoltán",
+    "leiras": "zongoraművész, karmester",
+    "szuletett": 1952,
+    "meghalt": 2016
+   }
+  ],
+  "Sándor": [
+   {
+    "nev": "Petőfi Sándor",
+    "wiki": "Petőfi Sándor",
+    "leiras": "költő, forradalmár",
+    "szuletett": 1823,
+    "meghalt": 1849
+   },
+   {
+    "nev": "Márai Sándor",
+    "wiki": "Márai Sándor",
+    "leiras": "író, költő",
+    "szuletett": 1900,
+    "meghalt": 1989
+   },
+   {
+    "nev": "Weöres Sándor",
+    "wiki": "Weöres Sándor",
+    "leiras": "költő, műfordító",
+    "szuletett": 1913,
+    "meghalt": 1989
+   },
+   {
+    "nev": "Kőrösi Csoma Sándor",
+    "wiki": "Kőrösi Csoma Sándor",
+    "leiras": "nyelvész, a tibetológia úttörője",
+    "szuletett": 1784,
+    "meghalt": 1842
+   },
+   {
+    "nev": "Wekerle Sándor",
+    "wiki": "Wekerle Sándor (miniszterelnök)",
+    "leiras": "miniszterelnök, pénzügyi szakember",
+    "szuletett": 1848,
+    "meghalt": 1921
+   }
+  ],
+  "Gábor": [
+   {
+    "nev": "Baross Gábor",
+    "wiki": "Baross Gábor (politikus)",
+    "leiras": "közlekedéspolitikus, miniszter",
+    "szuletett": 1848,
+    "meghalt": 1892
+   },
+   {
+    "nev": "Bethlen Gábor",
+    "wiki": "Bethlen Gábor",
+    "leiras": "erdélyi fejedelem",
+    "szuletett": 1580,
+    "meghalt": 1629
+   },
+   {
+    "nev": "Király Gábor",
+    "wiki": "Király Gábor (labdarúgó)",
+    "leiras": "válogatott labdarúgókapus",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Presser Gábor",
+    "wiki": "Presser Gábor",
+    "leiras": "zeneszerző, énekes, zongorista",
+    "szuletett": 1948,
+    "meghalt": null
+   },
+   {
+    "nev": "Szabó Gábor",
+    "wiki": "Szabó Gábor (zenész)",
+    "leiras": "dzsesszgitáros",
+    "szuletett": 1936,
+    "meghalt": 1982
+   }
+  ],
+  "Ferenc": [
+   {
+    "nev": "Puskás Ferenc",
+    "wiki": "Puskás Ferenc (labdarúgó)",
+    "leiras": "olimpiai bajnok labdarúgó, edző",
+    "szuletett": 1927,
+    "meghalt": 2006
+   },
+   {
+    "nev": "Liszt Ferenc",
+    "wiki": "Liszt Ferenc",
+    "leiras": "zeneszerző, zongoraművész",
+    "szuletett": 1811,
+    "meghalt": 1886
+   },
+   {
+    "nev": "Deák Ferenc",
+    "wiki": "Deák Ferenc (igazságügy-miniszter)",
+    "leiras": "jogász, reformkori politikus",
+    "szuletett": 1803,
+    "meghalt": 1876
+   },
+   {
+    "nev": "Molnár Ferenc",
+    "wiki": "Molnár Ferenc (író)",
+    "leiras": "író, drámaíró",
+    "szuletett": 1878,
+    "meghalt": 1952
+   },
+   {
+    "nev": "Erkel Ferenc",
+    "wiki": "Erkel Ferenc",
+    "leiras": "zeneszerző, karmester",
+    "szuletett": 1810,
+    "meghalt": 1893
+   }
+  ],
+  "Attila": [
+   {
+    "nev": "József Attila",
+    "wiki": "József Attila",
+    "leiras": "költő",
+    "szuletett": 1905,
+    "meghalt": 1937
+   },
+   {
+    "nev": "Attila",
+    "wiki": "Attila hun király",
+    "leiras": "hun uralkodó"
+   },
+   {
+    "nev": "Dargay Attila",
+    "wiki": "Dargay Attila",
+    "leiras": "rajzfilmrendező",
+    "szuletett": 1927,
+    "meghalt": 2009
+   },
+   {
+    "nev": "Kaszás Attila",
+    "wiki": "Kaszás Attila",
+    "leiras": "színművész",
+    "szuletett": 1960,
+    "meghalt": 2007
+   },
+   {
+    "nev": "Till Attila",
+    "wiki": "Till Attila (műsorvezető)",
+    "leiras": "műsorvezető, filmrendező",
+    "szuletett": 1971,
+    "meghalt": null
+   }
+  ],
+  "Péter": [
+   {
+    "nev": "Esterházy Péter",
+    "wiki": "Esterházy Péter",
+    "leiras": "író",
+    "szuletett": 1950,
+    "meghalt": 2016
+   },
+   {
+    "nev": "Eötvös Péter",
+    "wiki": "Eötvös Péter",
+    "leiras": "zeneszerző, karmester",
+    "szuletett": 1944,
+    "meghalt": 2024
+   },
+   {
+    "nev": "Lékó Péter",
+    "wiki": "Lékó Péter",
+    "leiras": "sakknagymester",
+    "szuletett": 1979,
+    "meghalt": null
+   },
+   {
+    "nev": "Geszti Péter",
+    "wiki": "Geszti Péter",
+    "leiras": "dalszövegíró, énekes, műsorvezető",
+    "szuletett": 1964,
+    "meghalt": null
+   },
+   {
+    "nev": "Rudolf Péter",
+    "wiki": "Rudolf Péter",
+    "leiras": "színész, rendező",
+    "szuletett": 1959,
+    "meghalt": null
+   }
+  ],
+  "Tamás": [
+   {
+    "nev": "Cseh Tamás",
+    "wiki": "Cseh Tamás",
+    "leiras": "énekes, dalszerző",
+    "szuletett": 1943,
+    "meghalt": 2009
+   },
+   {
+    "nev": "Major Tamás",
+    "wiki": "Major Tamás",
+    "leiras": "színész, színházi rendező",
+    "szuletett": 1910,
+    "meghalt": 1986
+   },
+   {
+    "nev": "Vásáry Tamás",
+    "wiki": "Vásáry Tamás",
+    "leiras": "zongoraművész, karmester",
+    "szuletett": 1933,
+    "meghalt": 2026
+   },
+   {
+    "nev": "Frei Tamás",
+    "wiki": "Frei Tamás",
+    "leiras": "újságíró, műsorvezető, író",
+    "szuletett": 1966,
+    "meghalt": null
+   },
+   {
+    "nev": "Darnyi Tamás",
+    "wiki": "Darnyi Tamás",
+    "leiras": "négyszeres olimpiai bajnok úszó",
+    "szuletett": 1967,
+    "meghalt": null
+   }
+  ],
+  "Zsolt": [
+   {
+    "nev": "Erőss Zsolt",
+    "wiki": "Erőss Zsolt",
+    "leiras": "hegymászó",
+    "szuletett": 1968,
+    "meghalt": 2013
+   },
+   {
+    "nev": "Erdei Zsolt",
+    "wiki": "Erdei Zsolt",
+    "leiras": "világbajnok ökölvívó",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Anger Zsolt",
+    "wiki": "Anger Zsolt",
+    "leiras": "színművész, rendező",
+    "szuletett": 1969,
+    "meghalt": null
+   },
+   {
+    "nev": "Nagy Zsolt",
+    "wiki": "Nagy Zsolt (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Harsányi Zsolt",
+    "wiki": "Harsányi Zsolt",
+    "leiras": "író, műfordító",
+    "szuletett": 1887,
+    "meghalt": 1943
+   }
+  ],
+  "Tibor": [
+   {
+    "nev": "Déry Tibor",
+    "wiki": "Déry Tibor",
+    "leiras": "író, költő",
+    "szuletett": 1894,
+    "meghalt": 1977
+   },
+   {
+    "nev": "Benedek Tibor",
+    "wiki": "Benedek Tibor (vízilabdázó)",
+    "leiras": "háromszoros olimpiai bajnok vízilabdázó",
+    "szuletett": 1972,
+    "meghalt": 2020
+   },
+   {
+    "nev": "Nyilasi Tibor",
+    "wiki": "Nyilasi Tibor",
+    "leiras": "válogatott labdarúgó, edző",
+    "szuletett": 1955,
+    "meghalt": null
+   },
+   {
+    "nev": "Csík Tibor",
+    "wiki": "Csík Tibor",
+    "leiras": "olimpiai bajnok ökölvívó",
+    "szuletett": 1927,
+    "meghalt": 1976
+   },
+   {
+    "nev": "Méray Tibor",
+    "wiki": "Méray Tibor",
+    "leiras": "író, újságíró",
+    "szuletett": 1924,
+    "meghalt": 2020
+   }
+  ],
+  "András": [
+   {
+    "nev": "Kern András",
+    "wiki": "Kern András",
+    "leiras": "színművész, rendező",
+    "szuletett": 1948,
+    "meghalt": null
+   },
+   {
+    "nev": "Hajós András",
+    "wiki": "Hajós András",
+    "leiras": "énekes, dalszerző, műsorvezető",
+    "szuletett": 1969,
+    "meghalt": null
+   },
+   {
+    "nev": "Schiff András",
+    "wiki": "Schiff András",
+    "leiras": "zongoraművész, karmester",
+    "szuletett": 1953,
+    "meghalt": null
+   },
+   {
+    "nev": "Sütő András",
+    "wiki": "Sütő András (író)",
+    "leiras": "író, drámaíró",
+    "szuletett": 1927,
+    "meghalt": 2006
+   },
+   {
+    "nev": "Lovasi András",
+    "wiki": "Lovasi András",
+    "leiras": "énekes, dalszerző",
+    "szuletett": 1967,
+    "meghalt": null
+   }
+  ],
+  "Csaba": [
+   {
+    "nev": "Böjte Csaba",
+    "wiki": "Böjte Csaba",
+    "leiras": "ferences szerzetes",
+    "szuletett": 1959,
+    "meghalt": null
+   },
+   {
+    "nev": "Káel Csaba",
+    "wiki": "Káel Csaba",
+    "leiras": "film- és operarendező",
+    "szuletett": 1961,
+    "meghalt": null
+   },
+   {
+    "nev": "Pindroch Csaba",
+    "wiki": "Pindroch Csaba",
+    "leiras": "színművész",
+    "szuletett": 1972,
+    "meghalt": null
+   },
+   {
+    "nev": "Kiss Csaba",
+    "wiki": "Kiss Csaba (rendező)",
+    "leiras": "drámaíró, színházi rendező",
+    "szuletett": 1960,
+    "meghalt": null
+   },
+   {
+    "nev": "Vastag Csaba",
+    "wiki": "Vastag Csaba",
+    "leiras": "énekes",
+    "szuletett": 1982,
+    "meghalt": null
+   }
+  ],
+  "Imre": [
+   {
+    "nev": "Madách Imre",
+    "wiki": "Madách Imre (író)",
+    "leiras": "író, drámaíró",
+    "szuletett": 1823,
+    "meghalt": 1864
+   },
+   {
+    "nev": "Kertész Imre",
+    "wiki": "Kertész Imre (író)",
+    "leiras": "Nobel-díjas író",
+    "szuletett": 1929,
+    "meghalt": 2016
+   },
+   {
+    "nev": "Nagy Imre",
+    "wiki": "Nagy Imre (miniszterelnök)",
+    "leiras": "miniszterelnök",
+    "szuletett": 1896,
+    "meghalt": 1958
+   },
+   {
+    "nev": "Sinkovits Imre",
+    "wiki": "Sinkovits Imre",
+    "leiras": "színművész",
+    "szuletett": 1928,
+    "meghalt": 2001
+   },
+   {
+    "nev": "Szent Imre",
+    "wiki": "Szent Imre",
+    "leiras": "magyar herceg",
+    "szuletett": 1000,
+    "meghalt": 1031
+   }
+  ],
+  "Lajos": [
+   {
+    "nev": "Kossuth Lajos",
+    "wiki": "Kossuth Lajos",
+    "leiras": "reformkori politikus, kormányzó",
+    "szuletett": 1802,
+    "meghalt": 1894
+   },
+   {
+    "nev": "I. (Nagy) Lajos",
+    "wiki": "I. Lajos magyar király",
+    "leiras": "magyar és lengyel király",
+    "szuletett": 1326,
+    "meghalt": 1382
+   },
+   {
+    "nev": "Batthyány Lajos",
+    "wiki": "Batthyány Lajos (miniszterelnök)",
+    "leiras": "miniszterelnök",
+    "szuletett": 1807,
+    "meghalt": 1849
+   },
+   {
+    "nev": "Kassák Lajos",
+    "wiki": "Kassák Lajos",
+    "leiras": "író, költő, képzőművész",
+    "szuletett": 1887,
+    "meghalt": 1967
+   },
+   {
+    "nev": "Básti Lajos",
+    "wiki": "Básti Lajos",
+    "leiras": "színművész",
+    "szuletett": 1911,
+    "meghalt": 1977
+   }
+  ],
+  "György": [
+   {
+    "nev": "Bessenyei György",
+    "wiki": "Bessenyei György",
+    "leiras": "író, költő",
+    "szuletett": 1747,
+    "meghalt": 1811
+   },
+   {
+    "nev": "Ligeti György",
+    "wiki": "Ligeti György",
+    "leiras": "zeneszerző",
+    "szuletett": 1923,
+    "meghalt": 2006
+   },
+   {
+    "nev": "Cziffra György",
+    "wiki": "Cziffra György (zongoraművész)",
+    "leiras": "zongoraművész",
+    "szuletett": 1921,
+    "meghalt": 1994
+   },
+   {
+    "nev": "Faludy György",
+    "wiki": "Faludy György",
+    "leiras": "költő, író, műfordító",
+    "szuletett": 1910,
+    "meghalt": 2006
+   }
+  ],
+  "Balázs": [
+   {
+    "nev": "Sebestyén Balázs",
+    "wiki": "Sebestyén Balázs",
+    "leiras": "televíziós és rádiós műsorvezető",
+    "szuletett": 1977,
+    "meghalt": null
+   },
+   {
+    "nev": "Dzsudzsák Balázs",
+    "wiki": "Dzsudzsák Balázs",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Havasi Balázs",
+    "wiki": "Havasi Balázs",
+    "leiras": "zongoraművész, zeneszerző",
+    "szuletett": 1975,
+    "meghalt": null
+   },
+   {
+    "nev": "Baji Balázs",
+    "wiki": "Baji Balázs",
+    "leiras": "világbajnoki bronzérmes gátfutó",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Balázs",
+    "wiki": "Tóth Balázs (labdarúgó, 1997)",
+    "leiras": "válogatott labdarúgókapus",
+    "szuletett": 1997,
+    "meghalt": null
+   }
+  ],
+  "Gyula": [
+   {
+    "nev": "Illyés Gyula",
+    "wiki": "Illyés Gyula",
+    "leiras": "költő, író, műfordító",
+    "szuletett": 1902,
+    "meghalt": 1983
+   },
+   {
+    "nev": "Krúdy Gyula",
+    "wiki": "Krúdy Gyula",
+    "leiras": "író",
+    "szuletett": 1878,
+    "meghalt": 1933
+   },
+   {
+    "nev": "Juhász Gyula",
+    "wiki": "Juhász Gyula (költő)",
+    "leiras": "költő",
+    "szuletett": 1883,
+    "meghalt": 1937
+   },
+   {
+    "nev": "Grosics Gyula",
+    "wiki": "Grosics Gyula",
+    "leiras": "olimpiai bajnok labdarúgókapus",
+    "szuletett": 1926,
+    "meghalt": 2014
+   },
+   {
+    "nev": "Andrássy Gyula",
+    "wiki": "Andrássy Gyula (politikus, 1823–1890)",
+    "leiras": "miniszterelnök, külügyminiszter",
+    "szuletett": 1823,
+    "meghalt": 1890
+   }
+  ],
+  "Mihály": [
+   {
+    "nev": "Munkácsy Mihály",
+    "wiki": "Munkácsy Mihály",
+    "leiras": "festőművész",
+    "szuletett": 1844,
+    "meghalt": 1900
+   },
+   {
+    "nev": "Babits Mihály",
+    "wiki": "Babits Mihály",
+    "leiras": "költő, író, műfordító",
+    "szuletett": 1883,
+    "meghalt": 1941
+   },
+   {
+    "nev": "Csokonai Vitéz Mihály",
+    "wiki": "Csokonai Vitéz Mihály",
+    "leiras": "költő",
+    "szuletett": 1773,
+    "meghalt": 1805
+   },
+   {
+    "nev": "Vörösmarty Mihály",
+    "wiki": "Vörösmarty Mihály",
+    "leiras": "költő, drámaíró",
+    "szuletett": 1800,
+    "meghalt": 1855
+   },
+   {
+    "nev": "Pollack Mihály",
+    "wiki": "Pollack Mihály",
+    "leiras": "építész",
+    "szuletett": 1773,
+    "meghalt": 1855
+   }
+  ],
+  "Károly": [
+   {
+    "nev": "Gundel Károly",
+    "wiki": "Gundel Károly",
+    "leiras": "vendéglős, szakácskönyvíró",
+    "szuletett": 1883,
+    "meghalt": 1956
+   },
+   {
+    "nev": "Than Károly",
+    "wiki": "Than Károly",
+    "leiras": "vegyész",
+    "szuletett": 1834,
+    "meghalt": 1908
+   },
+   {
+    "nev": "Kós Károly",
+    "wiki": "Kós Károly (építész)",
+    "leiras": "építész, író, grafikus",
+    "szuletett": 1883,
+    "meghalt": 1977
+   },
+   {
+    "nev": "Kisfaludy Károly",
+    "wiki": "Kisfaludy Károly (költő)",
+    "leiras": "drámaíró, költő",
+    "szuletett": 1788,
+    "meghalt": 1830
+   },
+   {
+    "nev": "Kernstok Károly",
+    "wiki": "Kernstok Károly (festő, 1873–1940)",
+    "leiras": "festőművész",
+    "szuletett": 1873,
+    "meghalt": 1940
+   }
+  ],
+  "Róbert": [
+   {
+    "nev": "Berény Róbert",
+    "wiki": "Berény Róbert",
+    "leiras": "festő, grafikus",
+    "szuletett": 1887,
+    "meghalt": 1953
+   },
+   {
+    "nev": "Rátonyi Róbert",
+    "wiki": "Rátonyi Róbert (színművész)",
+    "leiras": "színművész, operetténekes",
+    "szuletett": 1923,
+    "meghalt": 1992
+   },
+   {
+    "nev": "Alföldi Róbert",
+    "wiki": "Alföldi Róbert",
+    "leiras": "színész, színházi rendező",
+    "szuletett": 1967,
+    "meghalt": null
+   },
+   {
+    "nev": "Koltai Róbert",
+    "wiki": "Koltai Róbert",
+    "leiras": "színművész, filmrendező",
+    "szuletett": 1943,
+    "meghalt": null
+   },
+   {
+    "nev": "Gergely Róbert",
+    "wiki": "Gergely Róbert",
+    "leiras": "színművész, énekes",
+    "szuletett": 1958,
+    "meghalt": null
+   }
+  ],
+  "Béla": [
+   {
+    "nev": "Bartók Béla",
+    "wiki": "Bartók Béla (zeneszerző)",
+    "leiras": "zeneszerző, népzenekutató",
+    "szuletett": 1881,
+    "meghalt": 1945
+   },
+   {
+    "nev": "Lugosi Béla",
+    "wiki": "Lugosi Béla",
+    "leiras": "színművész",
+    "szuletett": 1882,
+    "meghalt": 1956
+   },
+   {
+    "nev": "IV. Béla",
+    "wiki": "IV. Béla magyar király",
+    "leiras": "magyar király",
+    "szuletett": 1206,
+    "meghalt": 1270
+   },
+   {
+    "nev": "Hamvas Béla",
+    "wiki": "Hamvas Béla",
+    "leiras": "író, esszéista",
+    "szuletett": 1897,
+    "meghalt": 1968
+   },
+   {
+    "nev": "Balázs Béla",
+    "wiki": "Balázs Béla (író)",
+    "leiras": "író, költő, filmesztéta",
+    "szuletett": 1884,
+    "meghalt": 1949
+   }
+  ],
+  "Dávid": [
+   {
+    "nev": "Tóth Dávid",
+    "wiki": "Tóth Dávid (kajakozó)",
+    "leiras": "olimpiai ezüstérmes és világbajnok kajakozó",
+    "szuletett": 1985,
+    "meghalt": null
+   },
+   {
+    "nev": "Verrasztó Dávid",
+    "wiki": "Verrasztó Dávid",
+    "leiras": "világbajnoki ezüstérmes úszó",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Holman Dávid",
+    "wiki": "Holman Dávid",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Gróf Dávid",
+    "wiki": "Gróf Dávid",
+    "leiras": "labdarúgókapus",
+    "szuletett": 1989,
+    "meghalt": null
+   }
+  ],
+  "Dániel": [
+   {
+    "nev": "Berzsenyi Dániel",
+    "wiki": "Berzsenyi Dániel",
+    "leiras": "költő",
+    "szuletett": 1776,
+    "meghalt": 1836
+   },
+   {
+    "nev": "Gryllus Dániel",
+    "wiki": "Gryllus Dániel",
+    "leiras": "zeneszerző, előadóművész",
+    "szuletett": 1950,
+    "meghalt": null
+   },
+   {
+    "nev": "Gyurta Dániel",
+    "wiki": "Gyurta Dániel",
+    "leiras": "olimpiai bajnok úszó",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Varró Dániel",
+    "wiki": "Varró Dániel",
+    "leiras": "költő, műfordító",
+    "szuletett": 1977,
+    "meghalt": null
+   },
+   {
+    "nev": "Mogács Dániel",
+    "wiki": "Mogács Dániel",
+    "leiras": "humorista, színész",
+    "szuletett": 1977,
+    "meghalt": null
+   }
+  ],
+  "Ádám": [
+   {
+    "nev": "Hanga Ádám",
+    "wiki": "Hanga Ádám",
+    "leiras": "válogatott kosárlabdázó",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Nagy Ádám",
+    "wiki": "Nagy Ádám (labdarúgó)",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1995,
+    "meghalt": null
+   },
+   {
+    "nev": "Szabó Ádám",
+    "wiki": "Szabó Ádám (zenész)",
+    "leiras": "énekes, harmonikás",
+    "szuletett": 1992,
+    "meghalt": null
+   },
+   {
+    "nev": "Nádasdy Ádám",
+    "wiki": "Nádasdy Ádám",
+    "leiras": "nyelvész, költő, műfordító",
+    "szuletett": 1947,
+    "meghalt": 2026
+   },
+   {
+    "nev": "Bódi Ádám",
+    "wiki": "Bódi Ádám",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1990,
+    "meghalt": null
+   }
+  ],
+  "Krisztián": [
+   {
+    "nev": "Berki Krisztián",
+    "wiki": "Berki Krisztián (tornász)",
+    "leiras": "olimpiai bajnok tornász",
+    "szuletett": 1985,
+    "meghalt": null
+   },
+   {
+    "nev": "Pars Krisztián",
+    "wiki": "Pars Krisztián",
+    "leiras": "olimpiai bajnok kalapácsvető",
+    "szuletett": 1982,
+    "meghalt": null
+   },
+   {
+    "nev": "Németh Krisztián",
+    "wiki": "Németh Krisztián (labdarúgó, 1989)",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Veréb Krisztián",
+    "wiki": "Veréb Krisztián",
+    "leiras": "olimpiai bronzérmes kajakozó",
+    "szuletett": 1977,
+    "meghalt": 2020
+   },
+   {
+    "nev": "Grecsó Krisztián",
+    "wiki": "Grecsó Krisztián",
+    "leiras": "író, költő",
+    "szuletett": 1976,
+    "meghalt": null
+   }
+  ],
+  "Miklós": [
+   {
+    "nev": "Zrínyi Miklós",
+    "wiki": "Zrínyi Miklós (költő)",
+    "leiras": "költő, hadvezér",
+    "szuletett": 1620,
+    "meghalt": 1664
+   },
+   {
+    "nev": "Radnóti Miklós",
+    "wiki": "Radnóti Miklós",
+    "leiras": "költő, műfordító",
+    "szuletett": 1909,
+    "meghalt": 1944
+   },
+   {
+    "nev": "Jancsó Miklós",
+    "wiki": "Jancsó Miklós (filmrendező)",
+    "leiras": "filmrendező",
+    "szuletett": 1921,
+    "meghalt": 2014
+   },
+   {
+    "nev": "Ybl Miklós",
+    "wiki": "Ybl Miklós (építész, 1814–1891)",
+    "leiras": "építész",
+    "szuletett": 1814,
+    "meghalt": 1891
+   },
+   {
+    "nev": "Rózsa Miklós",
+    "wiki": "Rózsa Miklós (zeneszerző)",
+    "leiras": "Oscar-díjas zeneszerző",
+    "szuletett": 1907,
+    "meghalt": 1995
+   }
+  ],
+  "Norbert": [
+   {
+    "nev": "Michelisz Norbert",
+    "wiki": "Michelisz Norbert",
+    "leiras": "autóversenyző",
+    "szuletett": 1984,
+    "meghalt": null
+   },
+   {
+    "nev": "Schobert Norbi",
+    "wiki": "Schóbert Norbert",
+    "leiras": "fitneszedző",
+    "szuletett": 1971,
+    "meghalt": null
+   },
+   {
+    "nev": "Növényi Norbert",
+    "wiki": "Növényi Norbert (birkózó, 1957)",
+    "leiras": "olimpiai bajnok birkózó",
+    "szuletett": 1957,
+    "meghalt": null
+   },
+   {
+    "nev": "Köbli Norbert",
+    "wiki": "Köbli Norbert",
+    "leiras": "forgatókönyvíró",
+    "szuletett": 1977,
+    "meghalt": null
+   },
+   {
+    "nev": "Elek Norbert",
+    "wiki": "Elek Norbert",
+    "leiras": "magyar bajnok labdarúgó",
+    "szuletett": 1977,
+    "meghalt": null
+   }
+  ],
+  "Bence": [
+   {
+    "nev": "Máté Bence",
+    "wiki": "Máté Bence",
+    "leiras": "természetfotós",
+    "szuletett": 1985,
+    "meghalt": null
+   },
+   {
+    "nev": "Istenes Bence",
+    "wiki": "Istenes Bence",
+    "leiras": "műsorvezető",
+    "szuletett": 1987,
+    "meghalt": null
+   },
+   {
+    "nev": "Péter Bence",
+    "wiki": "Péter Bence",
+    "leiras": "zongoraművész, zeneszerző",
+    "szuletett": 1991,
+    "meghalt": null
+   },
+   {
+    "nev": "Bánhidi Bence",
+    "wiki": "Bánhidi Bence",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1995,
+    "meghalt": null
+   },
+   {
+    "nev": "Szabó Bence",
+    "wiki": "Szabó Bence (vívó)",
+    "leiras": "kétszeres olimpiai bajnok kardvívó",
+    "szuletett": 1962,
+    "meghalt": null
+   }
+  ],
+  "Máté": [
+   {
+    "nev": "Máté apostol",
+    "wiki": "Máté apostol",
+    "leiras": "apostol, evangélista"
+   },
+   {
+    "nev": "Lékai Máté",
+    "wiki": "Lékai Máté",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Mészáros Máté",
+    "wiki": "Mészáros Máté",
+    "leiras": "színművész",
+    "szuletett": 1975,
+    "meghalt": null
+   },
+   {
+    "nev": "Török Máté",
+    "wiki": "Török Máté",
+    "leiras": "énekes, zenész",
+    "szuletett": 1978,
+    "meghalt": null
+   },
+   {
+    "nev": "Haumann Máté",
+    "wiki": "Haumann Máté",
+    "leiras": "színművész",
+    "szuletett": 1980,
+    "meghalt": null
+   }
+  ],
+  "Pál": [
+   {
+    "nev": "Erdős Pál",
+    "wiki": "Erdős Pál",
+    "leiras": "matematikus",
+    "szuletett": 1913,
+    "meghalt": 1996
+   },
+   {
+    "nev": "Szinyei Merse Pál",
+    "wiki": "Szinyei Merse Pál",
+    "leiras": "festőművész",
+    "szuletett": 1845,
+    "meghalt": 1920
+   },
+   {
+    "nev": "Jávor Pál",
+    "wiki": "Jávor Pál (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1902,
+    "meghalt": 1959
+   },
+   {
+    "nev": "Pál apostol",
+    "wiki": "Pál apostol",
+    "leiras": "ókeresztény apostol",
+    "szuletett": 5,
+    "meghalt": 66
+   },
+   {
+    "nev": "Szabó Pál",
+    "wiki": "Szabó Pál (író)",
+    "leiras": "író",
+    "szuletett": 1893,
+    "meghalt": 1970
+   }
+  ],
+  "Szabolcs": [
+   {
+    "nev": "Hajdu Szabolcs",
+    "wiki": "Hajdu Szabolcs",
+    "leiras": "filmrendező, színész",
+    "szuletett": 1972,
+    "meghalt": null
+   },
+   {
+    "nev": "Thuróczy Szabolcs",
+    "wiki": "Thuróczy Szabolcs",
+    "leiras": "színművész",
+    "szuletett": 1971,
+    "meghalt": null
+   },
+   {
+    "nev": "Huszti Szabolcs",
+    "wiki": "Huszti Szabolcs",
+    "leiras": "válogatott labdarúgó, edző",
+    "szuletett": 1983,
+    "meghalt": null
+   },
+   {
+    "nev": "Szörényi Szabolcs",
+    "wiki": "Szörényi Szabolcs",
+    "leiras": "zenész, zeneszerző",
+    "szuletett": 1943,
+    "meghalt": 2024
+   },
+   {
+    "nev": "Fényes Szabolcs",
+    "wiki": "Fényes Szabolcs",
+    "leiras": "zeneszerző",
+    "szuletett": 1912,
+    "meghalt": 1986
+   }
+  ],
+  "Roland": [
+   {
+    "nev": "Sallai Roland",
+    "wiki": "Sallai Roland",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1997,
+    "meghalt": null
+   },
+   {
+    "nev": "Juhász Roland",
+    "wiki": "Juhász Roland (labdarúgó)",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1983,
+    "meghalt": null
+   },
+   {
+    "nev": "Kökény Roland",
+    "wiki": "Kökény Roland",
+    "leiras": "olimpiai bajnok kajakozó",
+    "szuletett": 1975,
+    "meghalt": null
+   },
+   {
+    "nev": "Varga Roland",
+    "wiki": "Varga Roland (labdarúgó)",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1990,
+    "meghalt": null
+   },
+   {
+    "nev": "Ugrai Roland",
+    "wiki": "Ugrai Roland",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1992,
+    "meghalt": null
+   }
+  ],
+  "Gergő": [
+   {
+    "nev": "Iváncsik Gergő",
+    "wiki": "Iváncsik Gergő",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1981,
+    "meghalt": null
+   },
+   {
+    "nev": "Oláh Gergő",
+    "wiki": "Oláh Gergő (énekes)",
+    "leiras": "énekes, dalszerző",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Lovrencsics Gergő",
+    "wiki": "Lovrencsics Gergő",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Kis Gergő",
+    "wiki": "Kis Gergő",
+    "leiras": "világbajnoki bronzérmes úszó",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Rácz Gergő",
+    "wiki": "Rácz Gergő",
+    "leiras": "énekes, dalszerző",
+    "szuletett": 1976,
+    "meghalt": null
+   }
+  ],
+  "Antal": [
+   {
+    "nev": "Szerb Antal",
+    "wiki": "Szerb Antal",
+    "leiras": "író, irodalomtörténész",
+    "szuletett": 1901,
+    "meghalt": 1945
+   },
+   {
+    "nev": "Páger Antal",
+    "wiki": "Páger Antal (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1899,
+    "meghalt": 1986
+   },
+   {
+    "nev": "Doráti Antal",
+    "wiki": "Doráti Antal",
+    "leiras": "karmester, zeneszerző",
+    "szuletett": 1906,
+    "meghalt": 1988
+   },
+   {
+    "nev": "Dunai Antal",
+    "wiki": "Dunai Antal",
+    "leiras": "olimpiai bajnok labdarúgó, edző",
+    "szuletett": 1943,
+    "meghalt": null
+   },
+   {
+    "nev": "Grassalkovich Antal",
+    "wiki": "Grassalkovich Antal (koronaőr)",
+    "leiras": "főnemes, államférfi",
+    "szuletett": 1694,
+    "meghalt": 1771
+   }
+  ],
+  "Bálint": [
+   {
+    "nev": "Balassi Bálint",
+    "wiki": "Balassi Bálint",
+    "leiras": "költő",
+    "szuletett": 1554,
+    "meghalt": 1594
+   },
+   {
+    "nev": "Török Bálint",
+    "wiki": "Török Bálint (hadvezér)",
+    "leiras": "főnemes, hadvezér",
+    "szuletett": 1502,
+    "meghalt": 1551
+   },
+   {
+    "nev": "Bakfark Bálint",
+    "wiki": "Bakfark Bálint",
+    "leiras": "lantművész, zeneszerző"
+   },
+   {
+    "nev": "Kopasz Bálint",
+    "wiki": "Kopasz Bálint",
+    "leiras": "olimpiai bajnok kajakozó",
+    "szuletett": 1997,
+    "meghalt": null
+   },
+   {
+    "nev": "Bajner Bálint",
+    "wiki": "Bajner Bálint",
+    "leiras": "labdarúgó",
+    "szuletett": 1990,
+    "meghalt": null
+   }
+  ],
+  "Richárd": [
+   {
+    "nev": "Rapport Richárd",
+    "wiki": "Rapport Richárd",
+    "leiras": "sakknagymester",
+    "szuletett": 1996,
+    "meghalt": null
+   },
+   {
+    "nev": "Bohus Richárd",
+    "wiki": "Bohus Richárd",
+    "leiras": "Európa-bajnoki ezüstérmes úszó",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Osváth Richárd",
+    "wiki": "Osváth Richárd",
+    "leiras": "paralimpiai ezüstérmes kerekesszékes vívó",
+    "szuletett": 1985,
+    "meghalt": null
+   },
+   {
+    "nev": "Kovács Richárd",
+    "wiki": "Kovács Richárd",
+    "leiras": "Európa-bajnoki bronzérmes ökölvívó",
+    "szuletett": 1997,
+    "meghalt": null
+   },
+   {
+    "nev": "Bodó Richárd",
+    "wiki": "Bodó Richárd (kézilabdázó)",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1993,
+    "meghalt": null
+   }
+  ],
+  "Márk": [
+   {
+    "nev": "Márk evangélista",
+    "wiki": "Márk evangélista",
+    "leiras": "ókeresztény evangélista"
+   },
+   {
+    "nev": "Ember Márk",
+    "wiki": "Ember Márk",
+    "leiras": "színész, műsorvezető",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Zentai Márk",
+    "wiki": "Zentai Márk",
+    "leiras": "énekes, dalszerző",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Gasparich Márk Kilit",
+    "wiki": "Gasparich Márk Kilit",
+    "leiras": "ferences szerzetes, tábori lelkész",
+    "szuletett": 1810,
+    "meghalt": 1853
+   }
+  ],
+  "Levente": [
+   {
+    "nev": "Szörényi Levente",
+    "wiki": "Szörényi Levente",
+    "leiras": "zeneszerző, énekes, gitáros",
+    "szuletett": 1945,
+    "meghalt": null
+   },
+   {
+    "nev": "Levente herceg",
+    "wiki": "Levente magyar herceg",
+    "leiras": "Árpád-házi herceg",
+    "szuletett": 1010,
+    "meghalt": 1047
+   },
+   {
+    "nev": "Molnár Levente",
+    "wiki": "Molnár Levente (operaénekes)",
+    "leiras": "operaénekes",
+    "szuletett": 1983,
+    "meghalt": null
+   },
+   {
+    "nev": "Molnár Levente",
+    "wiki": "Molnár Levente (színművész, 1976)",
+    "leiras": "színművész",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Harsányi Levente",
+    "wiki": "Harsányi Levente",
+    "leiras": "rádiós és televíziós műsorvezető",
+    "szuletett": 1970,
+    "meghalt": null
+   }
+  ],
+  "Gergely": [
+   {
+    "nev": "Pongrátz Gergely",
+    "wiki": "Pongrátz Gergely",
+    "leiras": "a Corvin közi felkelők parancsnoka",
+    "szuletett": 1932,
+    "meghalt": 2005
+   },
+   {
+    "nev": "Nagy Szent Gergely",
+    "wiki": "I. Gergely pápa",
+    "leiras": "pápa, egyháztanító",
+    "szuletett": 540,
+    "meghalt": 604
+   },
+   {
+    "nev": "Kiss Gergely",
+    "wiki": "Kiss Gergely (vízilabdázó)",
+    "leiras": "háromszoros olimpiai bajnok vízilabdázó",
+    "szuletett": 1977,
+    "meghalt": null
+   },
+   {
+    "nev": "Litkai Gergely",
+    "wiki": "Litkai Gergely",
+    "leiras": "humorista, forgatókönyvíró",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Rudolf Gergely",
+    "wiki": "Rudolf Gergely",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1985,
+    "meghalt": null
+   }
+  ],
+  "Ákos": [
+   {
+    "nev": "Kovács Ákos",
+    "wiki": "Kovács Ákos (zenész)",
+    "leiras": "énekes, dalszerző",
+    "szuletett": 1968,
+    "meghalt": null
+   },
+   {
+    "nev": "Kertész Ákos",
+    "wiki": "Kertész Ákos",
+    "leiras": "író, forgatókönyvíró",
+    "szuletett": 1932,
+    "meghalt": 2022
+   },
+   {
+    "nev": "Buzsáky Ákos",
+    "wiki": "Buzsáky Ákos",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1982,
+    "meghalt": null
+   },
+   {
+    "nev": "Fodor Ákos",
+    "wiki": "Fodor Ákos (költő)",
+    "leiras": "költő, műfordító",
+    "szuletett": 1945,
+    "meghalt": 2015
+   },
+   {
+    "nev": "Császár Ákos",
+    "wiki": "Császár Ákos",
+    "leiras": "matematikus",
+    "szuletett": 1924,
+    "meghalt": 2017
+   }
+  ],
+  "Viktor": [
+   {
+    "nev": "Nagy Viktor",
+    "wiki": "Nagy Viktor (vízilabdázó)",
+    "leiras": "olimpiai bronzérmes vízilabdakapus",
+    "szuletett": 1984,
+    "meghalt": null
+   },
+   {
+    "nev": "Kassai Viktor",
+    "wiki": "Kassai Viktor",
+    "leiras": "labdarúgó-játékvezető",
+    "szuletett": 1975,
+    "meghalt": null
+   },
+   {
+    "nev": "Rákosi Viktor",
+    "wiki": "Rákosi Viktor",
+    "leiras": "író, újságíró",
+    "szuletett": 1860,
+    "meghalt": 1923
+   },
+   {
+    "nev": "Viktor Frankl",
+    "wiki": "Viktor Frankl",
+    "leiras": "osztrák pszichiáter, neurológus",
+    "szuletett": 1905,
+    "meghalt": 1997
+   },
+   {
+    "nev": "Király Viktor",
+    "wiki": "Király Viktor",
+    "leiras": "énekes",
+    "szuletett": 1984,
+    "meghalt": null
+   }
+  ],
+  "Árpád": [
+   {
+    "nev": "Árpád fejedelem",
+    "wiki": "Árpád magyar fejedelem",
+    "leiras": "honfoglaló magyar nagyfejedelem",
+    "szuletett": 845,
+    "meghalt": 907
+   },
+   {
+    "nev": "Göncz Árpád",
+    "wiki": "Göncz Árpád",
+    "leiras": "köztársasági elnök, író, műfordító",
+    "szuletett": 1922,
+    "meghalt": 2015
+   },
+   {
+    "nev": "Tóth Árpád",
+    "wiki": "Tóth Árpád (költő)",
+    "leiras": "költő, műfordító",
+    "szuletett": 1886,
+    "meghalt": 1928
+   },
+   {
+    "nev": "Weisz Árpád",
+    "wiki": "Weisz Árpád (labdarúgó)",
+    "leiras": "labdarúgó, edző",
+    "szuletett": 1896,
+    "meghalt": 1944
+   },
+   {
+    "nev": "Szabó Árpád",
+    "wiki": "Szabó Árpád (klasszika-filológus)",
+    "leiras": "klasszika-filológus, tudománytörténész",
+    "szuletett": 1913,
+    "meghalt": 2001
+   }
+  ],
+  "Márton": [
+   {
+    "nev": "Tours-i Szent Márton",
+    "wiki": "Tours-i Szent Márton",
+    "leiras": "püspök"
+   },
+   {
+    "nev": "Márton Áron",
+    "wiki": "Márton Áron",
+    "leiras": "erdélyi római katolikus püspök",
+    "szuletett": 1896,
+    "meghalt": 1980
+   },
+   {
+    "nev": "Fucsovics Márton",
+    "wiki": "Fucsovics Márton",
+    "leiras": "teniszező",
+    "szuletett": 1992,
+    "meghalt": null
+   },
+   {
+    "nev": "Fülöp Márton",
+    "wiki": "Fülöp Márton",
+    "leiras": "válogatott labdarúgókapus",
+    "szuletett": 1983,
+    "meghalt": 2015
+   },
+   {
+    "nev": "Dárdai Márton",
+    "wiki": "Dárdai Márton",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 2002,
+    "meghalt": null
+   }
+  ],
+  "Kristóf": [
+   {
+    "nev": "Milák Kristóf",
+    "wiki": "Milák Kristóf",
+    "leiras": "olimpiai bajnok úszó",
+    "szuletett": 2000,
+    "meghalt": null
+   },
+   {
+    "nev": "Steiner Kristóf",
+    "wiki": "Steiner Kristóf",
+    "leiras": "író, újságíró, műsorvezető",
+    "szuletett": 1982,
+    "meghalt": null
+   },
+   {
+    "nev": "Rasovszky Kristóf",
+    "wiki": "Rasovszky Kristóf",
+    "leiras": "olimpiai bajnok úszó",
+    "szuletett": 1997,
+    "meghalt": null
+   },
+   {
+    "nev": "Báthory Kristóf",
+    "wiki": "Báthory Kristóf",
+    "leiras": "erdélyi fejedelem",
+    "szuletett": 1530,
+    "meghalt": 1581
+   },
+   {
+    "nev": "Németh Kristóf",
+    "wiki": "Németh Kristóf (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1975,
+    "meghalt": null
+   }
+  ],
+  "Géza": [
+   {
+    "nev": "Géza fejedelem",
+    "wiki": "Géza magyar fejedelem",
+    "leiras": "magyar nagyfejedelem",
+    "szuletett": 940,
+    "meghalt": 997
+   },
+   {
+    "nev": "Gárdonyi Géza",
+    "wiki": "Gárdonyi Géza",
+    "leiras": "író",
+    "szuletett": 1863,
+    "meghalt": 1922
+   },
+   {
+    "nev": "Hofi Géza",
+    "wiki": "Hofi Géza",
+    "leiras": "humorista, színművész",
+    "szuletett": 1936,
+    "meghalt": 2002
+   },
+   {
+    "nev": "Ottlik Géza",
+    "wiki": "Ottlik Géza",
+    "leiras": "író, műfordító",
+    "szuletett": 1912,
+    "meghalt": 1990
+   },
+   {
+    "nev": "Róheim Géza",
+    "wiki": "Róheim Géza",
+    "leiras": "néprajzkutató, pszichoanalitikus",
+    "szuletett": 1891,
+    "meghalt": 1953
+   }
+  ],
+  "Szilárd": [
+   {
+    "nev": "Jansik Szilárd",
+    "wiki": "Jansik Szilárd",
+    "leiras": "világbajnok vízilabdázó",
+    "szuletett": 1994,
+    "meghalt": null
+   },
+   {
+    "nev": "Darvas Szilárd",
+    "wiki": "Darvas Szilárd",
+    "leiras": "költő, humorista",
+    "szuletett": 1909,
+    "meghalt": 1961
+   },
+   {
+    "nev": "Keresztes Szilárd",
+    "wiki": "Keresztes Szilárd",
+    "leiras": "görögkatolikus püspök",
+    "szuletett": 1932,
+    "meghalt": 2025
+   },
+   {
+    "nev": "Devecseri Szilárd",
+    "wiki": "Devecseri Szilárd",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1990,
+    "meghalt": null
+   }
+  ],
+  "Marcell": [
+   {
+    "nev": "Jankovics Marcell",
+    "wiki": "Jankovics Marcell (filmrendező)",
+    "leiras": "rajzfilmrendező, grafikus",
+    "szuletett": 1941,
+    "meghalt": 2021
+   },
+   {
+    "nev": "Benedek Marcell",
+    "wiki": "Benedek Marcell",
+    "leiras": "író, irodalomtörténész, műfordító",
+    "szuletett": 1885,
+    "meghalt": 1969
+   },
+   {
+    "nev": "Marcell Jacobs",
+    "wiki": "Marcell Jacobs",
+    "leiras": "olimpiai bajnok olasz sprinter",
+    "szuletett": 1994,
+    "meghalt": null
+   },
+   {
+    "nev": "Nagy Marcell",
+    "wiki": "Nagy Marcell (operatőr)",
+    "leiras": "filmszínész, operatőr",
+    "szuletett": 1991,
+    "meghalt": null
+   }
+  ],
+  "Mária": [
+   {
+    "nev": "Jászai Mari",
+    "wiki": "Jászai Mari",
+    "leiras": "színművész",
+    "szuletett": 1850,
+    "meghalt": 1926
+   },
+   {
+    "nev": "Sulyok Mária",
+    "wiki": "Sulyok Mária",
+    "leiras": "színművész",
+    "szuletett": 1908,
+    "meghalt": 1987
+   },
+   {
+    "nev": "Kovács Mária",
+    "wiki": "Kovács Mária (ökölvívó)",
+    "leiras": "világbajnok ökölvívó",
+    "szuletett": 1981,
+    "meghalt": null
+   },
+   {
+    "nev": "Mezey Mária",
+    "wiki": "Mezey Mária",
+    "leiras": "színművész",
+    "szuletett": 1909,
+    "meghalt": 1983
+   },
+   {
+    "nev": "Németh Mária",
+    "wiki": "Németh Mária (operaénekes)",
+    "leiras": "operaénekes"
+   }
+  ],
+  "Erzsébet": [
+   {
+    "nev": "Árpád-házi Szent Erzsébet",
+    "wiki": "Árpád-házi Szent Erzsébet",
+    "leiras": "türingiai tartománygrófné, szent",
+    "szuletett": 1207,
+    "meghalt": 1231
+   },
+   {
+    "nev": "Kútvölgyi Erzsébet",
+    "wiki": "Kútvölgyi Erzsébet",
+    "leiras": "színművész",
+    "szuletett": 1950,
+    "meghalt": null
+   },
+   {
+    "nev": "Házy Erzsébet",
+    "wiki": "Házy Erzsébet",
+    "leiras": "operaénekes",
+    "szuletett": 1929,
+    "meghalt": 1982
+   },
+   {
+    "nev": "Galgóczi Erzsébet",
+    "wiki": "Galgóczi Erzsébet",
+    "leiras": "író",
+    "szuletett": 1930,
+    "meghalt": 1989
+   },
+   {
+    "nev": "Kocsis Erzsébet",
+    "wiki": "Kocsis Erzsébet",
+    "leiras": "olimpiai bronzérmes kézilabdázó",
+    "szuletett": 1965,
+    "meghalt": null
+   }
+  ],
+  "Katalin": [
+   {
+    "nev": "Karikó Katalin",
+    "wiki": "Karikó Katalin",
+    "leiras": "Nobel-díjas biokémikus",
+    "szuletett": 1955,
+    "meghalt": null
+   },
+   {
+    "nev": "Karády Katalin",
+    "wiki": "Karády Katalin",
+    "leiras": "filmszínésznő, énekesnő",
+    "szuletett": 1910,
+    "meghalt": 1990
+   },
+   {
+    "nev": "Kovács Kati",
+    "wiki": "Kovács Kati (előadóművész)",
+    "leiras": "énekesnő",
+    "szuletett": 1944,
+    "meghalt": null
+   },
+   {
+    "nev": "Berek Kati",
+    "wiki": "Berek Kati",
+    "leiras": "színművész",
+    "szuletett": 1930,
+    "meghalt": 2017
+   },
+   {
+    "nev": "Kovács Katalin",
+    "wiki": "Kovács Katalin (kajakozó)",
+    "leiras": "háromszoros olimpiai bajnok kajakozó",
+    "szuletett": 1976,
+    "meghalt": null
+   }
+  ],
+  "Éva": [
+   {
+    "nev": "Ruttkai Éva",
+    "wiki": "Ruttkai Éva",
+    "leiras": "színművész",
+    "szuletett": 1927,
+    "meghalt": 1986
+   },
+   {
+    "nev": "Janikovszky Éva",
+    "wiki": "Janikovszky Éva",
+    "leiras": "író",
+    "szuletett": 1926,
+    "meghalt": 2003
+   },
+   {
+    "nev": "Marton Éva",
+    "wiki": "Marton Éva",
+    "leiras": "operaénekes",
+    "szuletett": 1943,
+    "meghalt": null
+   },
+   {
+    "nev": "Szörényi Éva",
+    "wiki": "Szörényi Éva",
+    "leiras": "színművész",
+    "szuletett": 1917,
+    "meghalt": 2009
+   },
+   {
+    "nev": "Bata Éva",
+    "wiki": "Bata Éva",
+    "leiras": "színművész",
+    "szuletett": 1987,
+    "meghalt": null
+   }
+  ],
+  "Ilona": [
+   {
+    "nev": "Zrínyi Ilona",
+    "wiki": "Zrínyi Ilona",
+    "leiras": "Munkács várának védője, főnemes",
+    "szuletett": 1643,
+    "meghalt": 1703
+   },
+   {
+    "nev": "Medveczky Ilona",
+    "wiki": "Medveczky Ilona",
+    "leiras": "táncművész",
+    "szuletett": 1941,
+    "meghalt": null
+   },
+   {
+    "nev": "Béres Ilona",
+    "wiki": "Béres Ilona",
+    "leiras": "színművész",
+    "szuletett": 1942,
+    "meghalt": null
+   },
+   {
+    "nev": "Kállay Ilona",
+    "wiki": "Kállay Ilona",
+    "leiras": "színművész",
+    "szuletett": 1930,
+    "meghalt": 2005
+   },
+   {
+    "nev": "Bencze Ilona",
+    "wiki": "Bencze Ilona",
+    "leiras": "színművész, rendező",
+    "szuletett": 1947,
+    "meghalt": null
+   }
+  ],
+  "Anna": [
+   {
+    "nev": "Széles Anna",
+    "wiki": "Széles Anna",
+    "leiras": "színművész",
+    "szuletett": 1942,
+    "meghalt": null
+   },
+   {
+    "nev": "Jókai Anna",
+    "wiki": "Jókai Anna",
+    "leiras": "író, költő",
+    "szuletett": 1932,
+    "meghalt": 2017
+   },
+   {
+    "nev": "Kubik Anna",
+    "wiki": "Kubik Anna",
+    "leiras": "színművész",
+    "szuletett": 1957,
+    "meghalt": null
+   },
+   {
+    "nev": "Pásztor Anna",
+    "wiki": "Pásztor Anna",
+    "leiras": "énekesnő, dalszerző",
+    "szuletett": 1972,
+    "meghalt": null
+   },
+   {
+    "nev": "Fehér Anna",
+    "wiki": "Fehér Anna (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1958,
+    "meghalt": null
+   }
+  ],
+  "Zsuzsanna": [
+   {
+    "nev": "Kossuth Zsuzsanna",
+    "wiki": "Kossuth Zsuzsanna",
+    "leiras": "országos főápolónő",
+    "szuletett": 1817,
+    "meghalt": 1854
+   },
+   {
+    "nev": "Jakabos Zsuzsanna",
+    "wiki": "Jakabos Zsuzsanna",
+    "leiras": "Európa-bajnok úszó",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Koncz Zsuzsa",
+    "wiki": "Koncz Zsuzsa (előadóművész)",
+    "leiras": "énekesnő",
+    "szuletett": 1946,
+    "meghalt": null
+   },
+   {
+    "nev": "Cserháti Zsuzsa",
+    "wiki": "Cserháti Zsuzsa",
+    "leiras": "énekesnő",
+    "szuletett": 1948,
+    "meghalt": 2003
+   },
+   {
+    "nev": "Vörös Zsuzsanna",
+    "wiki": "Vörös Zsuzsanna",
+    "leiras": "olimpiai bajnok öttusázó",
+    "szuletett": 1977,
+    "meghalt": null
+   }
+  ],
+  "Margit": [
+   {
+    "nev": "Árpád-házi Szent Margit",
+    "wiki": "Árpád-házi Szent Margit",
+    "leiras": "domonkos rendi apáca, szent",
+    "szuletett": 1242,
+    "meghalt": 1270
+   },
+   {
+    "nev": "Kaffka Margit",
+    "wiki": "Kaffka Margit",
+    "leiras": "író, költő",
+    "szuletett": 1880,
+    "meghalt": 1918
+   },
+   {
+    "nev": "Kiss Manyi",
+    "wiki": "Kiss Manyi",
+    "leiras": "színművész",
+    "szuletett": 1911,
+    "meghalt": 1971
+   },
+   {
+    "nev": "Bara Margit",
+    "wiki": "Bara Margit",
+    "leiras": "színművész",
+    "szuletett": 1928,
+    "meghalt": 2016
+   },
+   {
+    "nev": "Dajka Margit",
+    "wiki": "Dajka Margit",
+    "leiras": "színművész",
+    "szuletett": 1907,
+    "meghalt": 1986
+   }
+  ],
+  "Judit": [
+   {
+    "nev": "Polgár Judit",
+    "wiki": "Polgár Judit",
+    "leiras": "sakknagymester",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Hernádi Judit",
+    "wiki": "Hernádi Judit",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1956,
+    "meghalt": null
+   },
+   {
+    "nev": "Halász Judit",
+    "wiki": "Halász Judit (színművész)",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1942,
+    "meghalt": null
+   },
+   {
+    "nev": "Rezes Judit",
+    "wiki": "Rezes Judit",
+    "leiras": "színművész",
+    "szuletett": 1977,
+    "meghalt": null
+   },
+   {
+    "nev": "Pogány Judit",
+    "wiki": "Pogány Judit",
+    "leiras": "színművész",
+    "szuletett": 1944,
+    "meghalt": null
+   }
+  ],
+  "Ágnes": [
+   {
+    "nev": "Nemes Nagy Ágnes",
+    "wiki": "Nemes Nagy Ágnes",
+    "leiras": "költő, műfordító",
+    "szuletett": 1922,
+    "meghalt": 1991
+   },
+   {
+    "nev": "Keleti Ágnes",
+    "wiki": "Keleti Ágnes",
+    "leiras": "ötszörös olimpiai bajnok tornász",
+    "szuletett": 1921,
+    "meghalt": 2025
+   },
+   {
+    "nev": "Heller Ágnes",
+    "wiki": "Heller Ágnes",
+    "leiras": "filozófus",
+    "szuletett": 1929,
+    "meghalt": 2019
+   },
+   {
+    "nev": "Szávay Ágnes",
+    "wiki": "Szávay Ágnes",
+    "leiras": "teniszező",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Bánfalvy Ágnes",
+    "wiki": "Bánfalvy Ágnes",
+    "leiras": "színművész",
+    "szuletett": 1954,
+    "meghalt": null
+   }
+  ],
+  "Julianna": [
+   {
+    "nev": "Kiss Julianna",
+    "wiki": "Kiss Julianna",
+    "leiras": "válogatott labdarúgókapus",
+    "szuletett": 1967,
+    "meghalt": null
+   },
+   {
+    "nev": "Vajda Julianna",
+    "wiki": "Vajda Julianna",
+    "leiras": "Csokonai Vitéz Mihály múzsája",
+    "szuletett": 1779,
+    "meghalt": 1855
+   },
+   {
+    "nev": "Festetics Julianna",
+    "wiki": "Festetics Julianna",
+    "leiras": "főnemes, múzeumalapító",
+    "szuletett": 1753,
+    "meghalt": 1824
+   },
+   {
+    "nev": "Rákóczi Julianna",
+    "wiki": "Rákóczi Julianna",
+    "leiras": "főnemes, II. Rákóczi Ferenc nővére",
+    "szuletett": 1672,
+    "meghalt": 1717
+   },
+   {
+    "nev": "Julianna Margulies",
+    "wiki": "Julianna Margulies",
+    "leiras": "amerikai színművész",
+    "szuletett": 1966,
+    "meghalt": null
+   }
+  ],
+  "Andrea": [
+   {
+    "nev": "Mahó Andrea",
+    "wiki": "Mahó Andrea",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1979,
+    "meghalt": null
+   },
+   {
+    "nev": "Fullajtár Andrea",
+    "wiki": "Fullajtár Andrea",
+    "leiras": "színművész",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Osvárt Andrea",
+    "wiki": "Osvárt Andrea",
+    "leiras": "színművész, filmproducer",
+    "szuletett": 1979,
+    "meghalt": null
+   },
+   {
+    "nev": "Szulák Andrea",
+    "wiki": "Szulák Andrea",
+    "leiras": "énekesnő, színművész, műsorvezető",
+    "szuletett": 1964,
+    "meghalt": null
+   },
+   {
+    "nev": "Malek Andrea",
+    "wiki": "Malek Andrea",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1968,
+    "meghalt": null
+   }
+  ],
+  "Ildikó": [
+   {
+    "nev": "Pécsi Ildikó",
+    "wiki": "Pécsi Ildikó",
+    "leiras": "színművész",
+    "szuletett": 1940,
+    "meghalt": 2020
+   },
+   {
+    "nev": "Bánsági Ildikó",
+    "wiki": "Bánsági Ildikó",
+    "leiras": "színművész",
+    "szuletett": 1947,
+    "meghalt": null
+   },
+   {
+    "nev": "Enyedi Ildikó",
+    "wiki": "Enyedi Ildikó",
+    "leiras": "filmrendező, forgatókönyvíró",
+    "szuletett": 1955,
+    "meghalt": null
+   },
+   {
+    "nev": "Komlósi Ildikó",
+    "wiki": "Komlósi Ildikó",
+    "leiras": "operaénekes",
+    "szuletett": 1959,
+    "meghalt": null
+   },
+   {
+    "nev": "Keresztes Ildikó",
+    "wiki": "Keresztes Ildikó",
+    "leiras": "énekesnő, színésznő",
+    "szuletett": 1964,
+    "meghalt": null
+   }
+  ],
+  "Erika": [
+   {
+    "nev": "Miklósa Erika",
+    "wiki": "Miklósa Erika",
+    "leiras": "operaénekes"
+   },
+   {
+    "nev": "Marozsán Erika",
+    "wiki": "Marozsán Erika",
+    "leiras": "színművész",
+    "szuletett": 1972,
+    "meghalt": null
+   },
+   {
+    "nev": "Szabó Erika",
+    "wiki": "Szabó Erika (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1984,
+    "meghalt": null
+   },
+   {
+    "nev": "Náray Erika",
+    "wiki": "Náray Erika",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1967,
+    "meghalt": null
+   },
+   {
+    "nev": "Csomor Erika",
+    "wiki": "Csomor Erika",
+    "leiras": "világbajnok duatlonista",
+    "szuletett": 1973,
+    "meghalt": null
+   }
+  ],
+  "Krisztina": [
+   {
+    "nev": "Egerszegi Krisztina",
+    "wiki": "Egerszegi Krisztina",
+    "leiras": "ötszörös olimpiai bajnok úszó",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Krisztina",
+    "wiki": "Tóth Krisztina (költő)",
+    "leiras": "költő, író, műfordító",
+    "szuletett": 1967,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Krisztina",
+    "wiki": "Tóth Krisztina (asztaliteniszező)",
+    "leiras": "Európa-bajnok asztaliteniszező",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Rátonyi Krisztina",
+    "wiki": "Rátonyi Krisztina",
+    "leiras": "műsorvezető",
+    "szuletett": 1990,
+    "meghalt": null
+   },
+   {
+    "nev": "Deák Krisztina",
+    "wiki": "Deák Krisztina",
+    "leiras": "filmrendező",
+    "szuletett": 1953,
+    "meghalt": null
+   }
+  ],
+  "Irén": [
+   {
+    "nev": "Psota Irén",
+    "wiki": "Psota Irén",
+    "leiras": "színművész",
+    "szuletett": 1929,
+    "meghalt": 2016
+   },
+   {
+    "nev": "Szöllősy Irén",
+    "wiki": "Szöllősy Irén",
+    "leiras": "bábművész",
+    "szuletett": 1920,
+    "meghalt": 2011
+   },
+   {
+    "nev": "Bordán Irén",
+    "wiki": "Bordán Irén",
+    "leiras": "színművész",
+    "szuletett": 1952,
+    "meghalt": null
+   },
+   {
+    "nev": "Kiss Irén",
+    "wiki": "Kiss Irén (író)",
+    "leiras": "író, költő",
+    "szuletett": 1947,
+    "meghalt": 2023
+   }
+  ],
+  "Eszter": [
+   {
+    "nev": "Ónodi Eszter",
+    "wiki": "Ónodi Eszter",
+    "leiras": "színművész",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Csákányi Eszter",
+    "wiki": "Csákányi Eszter",
+    "leiras": "színművész",
+    "szuletett": 1953,
+    "meghalt": null
+   },
+   {
+    "nev": "Nagy-Kálózy Eszter",
+    "wiki": "Nagy-Kálózy Eszter",
+    "leiras": "színművész",
+    "szuletett": 1966,
+    "meghalt": null
+   },
+   {
+    "nev": "Horgas Eszter",
+    "wiki": "Horgas Eszter",
+    "leiras": "fuvolaművész",
+    "szuletett": 1965,
+    "meghalt": null
+   },
+   {
+    "nev": "Tamási Eszter",
+    "wiki": "Tamási Eszter",
+    "leiras": "műsorvezető, televíziós bemondó",
+    "szuletett": 1938,
+    "meghalt": 1991
+   }
+  ],
+  "Magdolna": [
+   {
+    "nev": "Rúzsa Magdi",
+    "wiki": "Rúzsa Magdi",
+    "leiras": "énekesnő, dalszerző",
+    "szuletett": 1985,
+    "meghalt": null
+   },
+   {
+    "nev": "Menszátor Magdolna",
+    "wiki": "Menszátor Magdolna",
+    "leiras": "színművész",
+    "szuletett": 1951,
+    "meghalt": null
+   },
+   {
+    "nev": "Supka Magdolna",
+    "wiki": "Supka Magdolna",
+    "leiras": "művészettörténész",
+    "szuletett": 1914,
+    "meghalt": 2005
+   },
+   {
+    "nev": "Vékás Magdolna",
+    "wiki": "Vékás Magdolna",
+    "leiras": "fotóművész",
+    "szuletett": 1956,
+    "meghalt": null
+   },
+   {
+    "nev": "Radnót Magda",
+    "wiki": "Radnót Magda",
+    "leiras": "szemészorvos, egyetemi tanár",
+    "szuletett": 1911,
+    "meghalt": 1989
+   }
+  ],
+  "Mónika": [
+   {
+    "nev": "Szeles Mónika",
+    "wiki": "Szeles Mónika",
+    "leiras": "Grand Slam-győztes teniszező",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Erdélyi Mónika",
+    "wiki": "Erdélyi Mónika",
+    "leiras": "televíziós műsorvezető",
+    "szuletett": 1967,
+    "meghalt": null
+   },
+   {
+    "nev": "Ullmann Mónika",
+    "wiki": "Ullmann Mónika",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Pokrivtsák Mónika",
+    "wiki": "Pokrivtsák Mónika",
+    "leiras": "televíziós műsorvezető",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Kovacsicz Mónika",
+    "wiki": "Kovacsicz Mónika",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1983,
+    "meghalt": null
+   }
+  ],
+  "Edit": [
+   {
+    "nev": "Kovács Edit",
+    "wiki": "Kovács Edit (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1962,
+    "meghalt": null
+   },
+   {
+    "nev": "Ábrahám Edit",
+    "wiki": "Ábrahám Edit",
+    "leiras": "színművész",
+    "szuletett": 1956,
+    "meghalt": null
+   },
+   {
+    "nev": "Domján Edit",
+    "wiki": "Domján Edit",
+    "leiras": "színművész",
+    "szuletett": 1932,
+    "meghalt": 1972
+   },
+   {
+    "nev": "Sohonyai Edit",
+    "wiki": "Sohonyai Edit",
+    "leiras": "író",
+    "szuletett": 1970,
+    "meghalt": null
+   },
+   {
+    "nev": "Balázsovits Edit",
+    "wiki": "Balázsovits Edit",
+    "leiras": "színművész",
+    "szuletett": 1975,
+    "meghalt": null
+   }
+  ],
+  "Gabriella": [
+   {
+    "nev": "Szabó Gabriella",
+    "wiki": "Szabó Gabriella (kajakozó)",
+    "leiras": "háromszoros olimpiai bajnok kajakozó",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Gubás Gabi",
+    "wiki": "Gubás Gabi",
+    "leiras": "színművész",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Jakupcsek Gabriella",
+    "wiki": "Jakupcsek Gabriella",
+    "leiras": "televíziós műsorvezető",
+    "szuletett": 1963,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Gabi",
+    "wiki": "Tóth Gabi",
+    "leiras": "énekesnő",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Borbás Gabi",
+    "wiki": "Borbás Gabi",
+    "leiras": "színművész",
+    "szuletett": 1949,
+    "meghalt": null
+   }
+  ],
+  "Szilvia": [
+   {
+    "nev": "Péter Szabó Szilvia",
+    "wiki": "Péter Szabó Szilvia",
+    "leiras": "énekesnő",
+    "szuletett": 1982,
+    "meghalt": null
+   },
+   {
+    "nev": "Sunyovszky Szilvia",
+    "wiki": "Sunyovszky Szilvia",
+    "leiras": "színművész",
+    "szuletett": 1948,
+    "meghalt": null
+   },
+   {
+    "nev": "Nyári Szilvia",
+    "wiki": "Nyári Szilvia",
+    "leiras": "színművész",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Bódi Sylvi",
+    "wiki": "Bódi Sylvi",
+    "leiras": "modell",
+    "szuletett": 1981,
+    "meghalt": null
+   },
+   {
+    "nev": "Ruff Szilvia",
+    "wiki": "Ruff Szilvia",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1976,
+    "meghalt": null
+   }
+  ],
+  "Anita": [
+   {
+    "nev": "Görbicz Anita",
+    "wiki": "Görbicz Anita",
+    "leiras": "világbajnoki ezüstérmes kézilabdázó",
+    "szuletett": 1983,
+    "meghalt": null
+   },
+   {
+    "nev": "Ábel Anita",
+    "wiki": "Ábel Anita",
+    "leiras": "színművész, műsorvezető",
+    "szuletett": 1975,
+    "meghalt": null
+   },
+   {
+    "nev": "Kulcsár Anita",
+    "wiki": "Kulcsár Anita",
+    "leiras": "világbajnoki ezüstérmes kézilabdázó",
+    "szuletett": 1976,
+    "meghalt": 2005
+   },
+   {
+    "nev": "Deutsch Anita",
+    "wiki": "Deutsch Anita",
+    "leiras": "színművész",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Pádár Anita",
+    "wiki": "Pádár Anita",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1979,
+    "meghalt": null
+   }
+  ],
+  "Viktória": [
+   {
+    "nev": "Eszményi Viktória",
+    "wiki": "Eszményi Viktória",
+    "leiras": "énekesnő",
+    "szuletett": 1951,
+    "meghalt": null
+   },
+   {
+    "nev": "Szorcsik Viktória",
+    "wiki": "Szorcsik Viktória",
+    "leiras": "színművész, műsorvezető",
+    "szuletett": 1978,
+    "meghalt": null
+   },
+   {
+    "nev": "Miló Viktória",
+    "wiki": "Miló Viktória",
+    "leiras": "világbajnok ökölvívó",
+    "szuletett": 1978,
+    "meghalt": null
+   },
+   {
+    "nev": "Pintácsi Viki",
+    "wiki": "Pintácsi Viki",
+    "leiras": "énekesnő",
+    "szuletett": 1970,
+    "meghalt": null
+   },
+   {
+    "nev": "Szabó Viktória",
+    "wiki": "Szabó Viktória (labdarúgó)",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1997,
+    "meghalt": null
+   }
+  ],
+  "Anikó": [
+   {
+    "nev": "Für Anikó",
+    "wiki": "Für Anikó",
+    "leiras": "színművész",
+    "szuletett": 1964,
+    "meghalt": null
+   },
+   {
+    "nev": "Ungár Anikó",
+    "wiki": "Ungár Anikó",
+    "leiras": "bűvész",
+    "szuletett": 1949,
+    "meghalt": null
+   },
+   {
+    "nev": "Kovacsics Anikó",
+    "wiki": "Kovacsics Anikó",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1991,
+    "meghalt": null
+   },
+   {
+    "nev": "Nádai Anikó",
+    "wiki": "Nádai Anikó",
+    "leiras": "műsorvezető",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Nagy Anikó",
+    "wiki": "Nagy Anikó (kézilabdázó)",
+    "leiras": "olimpiai ezüstérmes kézilabdázó",
+    "szuletett": 1970,
+    "meghalt": null
+   }
+  ],
+  "Márta": [
+   {
+    "nev": "Mészáros Márta",
+    "wiki": "Mészáros Márta",
+    "leiras": "filmrendező",
+    "szuletett": 1931,
+    "meghalt": 2026
+   },
+   {
+    "nev": "Sebestyén Márta",
+    "wiki": "Sebestyén Márta",
+    "leiras": "népdalénekes",
+    "szuletett": 1957,
+    "meghalt": null
+   },
+   {
+    "nev": "Eggerth Márta",
+    "wiki": "Eggerth Márta",
+    "leiras": "operaénekes, filmszínésznő",
+    "szuletett": 1912,
+    "meghalt": 2013
+   },
+   {
+    "nev": "Záray Márta",
+    "wiki": "Záray Márta",
+    "leiras": "táncdalénekes",
+    "szuletett": 1926,
+    "meghalt": 2001
+   },
+   {
+    "nev": "Fónay Márta",
+    "wiki": "Fónay Márta",
+    "leiras": "színművész",
+    "szuletett": 1914,
+    "meghalt": 1994
+   }
+  ],
+  "Rózsa": [
+   {
+    "nev": "Ignácz Rózsa",
+    "wiki": "Ignácz Rózsa",
+    "leiras": "író, színművész",
+    "szuletett": 1909,
+    "meghalt": 1979
+   },
+   {
+    "nev": "Farkas Rózsa",
+    "wiki": "Farkas Rózsa",
+    "leiras": "cimbalomművész",
+    "szuletett": 1971,
+    "meghalt": null
+   }
+  ],
+  "Klára": [
+   {
+    "nev": "Balázs Klári",
+    "wiki": "Balázs Klári",
+    "leiras": "énekesnő",
+    "szuletett": 1952,
+    "meghalt": null
+   },
+   {
+    "nev": "Katona Klári",
+    "wiki": "Katona Klári",
+    "leiras": "énekesnő",
+    "szuletett": 1953,
+    "meghalt": null
+   },
+   {
+    "nev": "Fehér Klára",
+    "wiki": "Fehér Klára",
+    "leiras": "író, újságíró",
+    "szuletett": 1919,
+    "meghalt": 1996
+   },
+   {
+    "nev": "Kokas Klára",
+    "wiki": "Kokas Klára",
+    "leiras": "zenepedagógus",
+    "szuletett": 1929,
+    "meghalt": 2010
+   },
+   {
+    "nev": "Tolnay Klári",
+    "wiki": "Tolnay Klári",
+    "leiras": "színművész",
+    "szuletett": 1914,
+    "meghalt": 1998
+   }
+  ],
+  "Tímea": [
+   {
+    "nev": "Nagy Tímea",
+    "wiki": "Nagy Tímea (vívó)",
+    "leiras": "kétszeres olimpiai bajnok párbajtőrvívó",
+    "szuletett": 1970,
+    "meghalt": null
+   },
+   {
+    "nev": "Babos Tímea",
+    "wiki": "Babos Tímea",
+    "leiras": "Grand Slam-győztes teniszező",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Gelencsér Tímea",
+    "wiki": "Gelencsér Tímea",
+    "leiras": "műsorvezető, szépségkirálynő",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Tímea",
+    "wiki": "Tóth Tímea",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1980,
+    "meghalt": null
+   },
+   {
+    "nev": "Bacsinszky Tímea",
+    "wiki": "Bacsinszky Tímea",
+    "leiras": "olimpiai ezüstérmes svájci teniszező",
+    "szuletett": 1989,
+    "meghalt": null
+   }
+  ],
+  "Piroska": [
+   {
+    "nev": "Molnár Piroska",
+    "wiki": "Molnár Piroska",
+    "leiras": "színművész",
+    "szuletett": 1945,
+    "meghalt": null
+   },
+   {
+    "nev": "Szántó Piroska",
+    "wiki": "Szántó Piroska",
+    "leiras": "festő, grafikus, író",
+    "szuletett": 1913,
+    "meghalt": 1998
+   },
+   {
+    "nev": "Szent Piroska",
+    "wiki": "Szent Piroska",
+    "leiras": "bizánci császárné",
+    "szuletett": 1088,
+    "meghalt": 1134
+   },
+   {
+    "nev": "Szamoránsky Piroska",
+    "wiki": "Szamoránsky Piroska",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Vaszary Piri",
+    "wiki": "Vaszary Piri",
+    "leiras": "színművész",
+    "szuletett": 1901,
+    "meghalt": 1965
+   }
+  ],
+  "Veronika": [
+   {
+    "nev": "Marék Veronika",
+    "wiki": "Marék Veronika",
+    "leiras": "meseíró, illusztrátor",
+    "szuletett": 1937,
+    "meghalt": null
+   },
+   {
+    "nev": "Harcsa Veronika",
+    "wiki": "Harcsa Veronika",
+    "leiras": "dzsesszénekesnő",
+    "szuletett": 1982,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Vera",
+    "wiki": "Tóth Vera",
+    "leiras": "énekesnő",
+    "szuletett": 1985,
+    "meghalt": null
+   },
+   {
+    "nev": "Janicsák Veca",
+    "wiki": "Janicsák Veca",
+    "leiras": "énekesnő, dalszerző",
+    "szuletett": 1989,
+    "meghalt": null
+   }
+  ],
+  "Nikolett": [
+   {
+    "nev": "Szepesi Nikolett",
+    "wiki": "Szepesi Nikolett",
+    "leiras": "Európa-bajnoki bronzérmes úszó",
+    "szuletett": 1987,
+    "meghalt": null
+   },
+   {
+    "nev": "Füredi Nikolett",
+    "wiki": "Füredi Nikolett",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1978,
+    "meghalt": null
+   },
+   {
+    "nev": "Dárday Nikolett",
+    "wiki": "Dárday Nikolett",
+    "leiras": "üvegművész",
+    "szuletett": 1941,
+    "meghalt": null
+   },
+   {
+    "nev": "Szabó Nikolett",
+    "wiki": "Szabó Nikolett",
+    "leiras": "színművész",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Nikolett",
+    "wiki": "Tóth Nikolett (kézilabdázó)",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 2001,
+    "meghalt": null
+   }
+  ],
+  "Tünde": [
+   {
+    "nev": "Kiszel Tünde",
+    "wiki": "Kiszel Tünde",
+    "leiras": "televíziós műsorvezető",
+    "szuletett": 1959,
+    "meghalt": null
+   },
+   {
+    "nev": "Murányi Tünde",
+    "wiki": "Murányi Tünde",
+    "leiras": "színművész",
+    "szuletett": 1966,
+    "meghalt": null
+   },
+   {
+    "nev": "Majsai-Nyilas Tünde",
+    "wiki": "Majsai-Nyilas Tünde",
+    "leiras": "színművész",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Frankó Tünde",
+    "wiki": "Frankó Tünde",
+    "leiras": "operaénekes",
+    "szuletett": 1966,
+    "meghalt": null
+   }
+  ],
+  "Réka": [
+   {
+    "nev": "Rubint Réka",
+    "wiki": "Rubint Réka",
+    "leiras": "fitneszedző",
+    "szuletett": 1978,
+    "meghalt": null
+   },
+   {
+    "nev": "Farkasházi Réka",
+    "wiki": "Farkasházi Réka",
+    "leiras": "színművész, zenész",
+    "szuletett": 1977,
+    "meghalt": null
+   },
+   {
+    "nev": "Koós Réka",
+    "wiki": "Koós Réka",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Pelsőczy Réka",
+    "wiki": "Pelsőczy Réka",
+    "leiras": "színművész, rendező",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Albert Réka",
+    "wiki": "Albert Réka",
+    "leiras": "fizikus, hálózatkutató",
+    "szuletett": 1972,
+    "meghalt": null
+   }
+  ],
+  "Enikő": [
+   {
+    "nev": "Eszenyi Enikő",
+    "wiki": "Eszenyi Enikő",
+    "leiras": "színművész, rendező",
+    "szuletett": 1961,
+    "meghalt": null
+   },
+   {
+    "nev": "Détár Enikő",
+    "wiki": "Détár Enikő",
+    "leiras": "színművész, énekesnő, műsorvezető",
+    "szuletett": 1964,
+    "meghalt": null
+   },
+   {
+    "nev": "Börcsök Enikő",
+    "wiki": "Börcsök Enikő",
+    "leiras": "színművész",
+    "szuletett": 1968,
+    "meghalt": 2021
+   },
+   {
+    "nev": "Mihalik Enikő",
+    "wiki": "Mihalik Enikő",
+    "leiras": "modell",
+    "szuletett": 1987,
+    "meghalt": null
+   },
+   {
+    "nev": "Muri Enikő",
+    "wiki": "Muri Enikő",
+    "leiras": "énekesnő, musicalszínész",
+    "szuletett": 1990,
+    "meghalt": null
+   }
+  ],
+  "Beáta": [
+   {
+    "nev": "Palya Bea",
+    "wiki": "Palya Bea",
+    "leiras": "énekesnő, dalszerző",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Karda Beáta",
+    "wiki": "Karda Beáta",
+    "leiras": "énekesnő",
+    "szuletett": 1950,
+    "meghalt": null
+   },
+   {
+    "nev": "Hoffmann Beáta",
+    "wiki": "Hoffmann Beáta",
+    "leiras": "olimpiai bronzérmes kézilabdakapus",
+    "szuletett": 1967,
+    "meghalt": null
+   },
+   {
+    "nev": "Siti Beáta",
+    "wiki": "Siti Beáta",
+    "leiras": "olimpiai ezüstérmes kézilabdázó",
+    "szuletett": 1973,
+    "meghalt": null
+   },
+   {
+    "nev": "Rakonczai Beáta",
+    "wiki": "Rakonczai Beáta",
+    "leiras": "olimpikon maratonfutó",
+    "szuletett": 1977,
+    "meghalt": null
+   }
+  ],
+  "Dóra": [
+   {
+    "nev": "Gryllus Dorka",
+    "wiki": "Gryllus Dorka",
+    "leiras": "színművész",
+    "szuletett": 1972,
+    "meghalt": null
+   },
+   {
+    "nev": "Szinetár Dóra",
+    "wiki": "Szinetár Dóra",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Danics Dóra",
+    "wiki": "Danics Dóra",
+    "leiras": "énekesnő",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Pásztory Dóra",
+    "wiki": "Pásztory Dóra",
+    "leiras": "kétszeres paralimpiai bajnok úszó",
+    "szuletett": 1984,
+    "meghalt": null
+   },
+   {
+    "nev": "Bodonyi Dóra",
+    "wiki": "Hadvina Dóra",
+    "leiras": "olimpiai bajnok kajakozó",
+    "szuletett": 1993,
+    "meghalt": null
+   }
+  ],
+  "Nóra": [
+   {
+    "nev": "Ördög Nóra",
+    "wiki": "Ördög Nóra",
+    "leiras": "televíziós műsorvezető",
+    "szuletett": 1981,
+    "meghalt": null
+   },
+   {
+    "nev": "Szekeres Nóra",
+    "wiki": "Szekeres Nóra",
+    "leiras": "műsorvezető, színész",
+    "szuletett": 1980,
+    "meghalt": null
+   },
+   {
+    "nev": "Trokán Nóra",
+    "wiki": "Trokán Nóra",
+    "leiras": "színművész",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Kovács Nóra",
+    "wiki": "Kovács Nóra",
+    "leiras": "színművész",
+    "szuletett": 1955,
+    "meghalt": null
+   }
+  ],
+  "Zsófia": [
+   {
+    "nev": "Polgár Zsófia",
+    "wiki": "Polgár Zsófia",
+    "leiras": "sakkozó, nemzetközi mester",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Szabó Zsófi",
+    "wiki": "Szabó Zsófia (színművész)",
+    "leiras": "színművész, műsorvezető",
+    "szuletett": 1988,
+    "meghalt": null
+   },
+   {
+    "nev": "Fegyverneky Zsófia",
+    "wiki": "Fegyverneky Zsófia",
+    "leiras": "válogatott kosárlabdázó",
+    "szuletett": 1984,
+    "meghalt": null
+   },
+   {
+    "nev": "Torma Zsófia",
+    "wiki": "Torma Zsófia",
+    "leiras": "régész",
+    "szuletett": 1832,
+    "meghalt": 1899
+   },
+   {
+    "nev": "Balla Zsófia",
+    "wiki": "Balla Zsófia",
+    "leiras": "költő, író",
+    "szuletett": 1949,
+    "meghalt": null
+   }
+  ],
+  "Boglárka": [
+   {
+    "nev": "Kapás Boglárka",
+    "wiki": "Telegdy-Kapás Boglárka",
+    "leiras": "világbajnok úszó",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Boggie",
+    "wiki": "Csemer Boglárka",
+    "leiras": "énekesnő, dalszerző",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Csősz Boglárka",
+    "wiki": "Csősz Boglárka",
+    "leiras": "színművész, modell",
+    "szuletett": 1984,
+    "meghalt": null
+   },
+   {
+    "nev": "Dévai Boglárka",
+    "wiki": "Dévai Boglárka",
+    "leiras": "Európa-bajnok tornász",
+    "szuletett": 1999,
+    "meghalt": null
+   },
+   {
+    "nev": "Dallos Bogi",
+    "wiki": "Dallos Bogi",
+    "leiras": "énekesnő, műsorvezető",
+    "szuletett": 1997,
+    "meghalt": null
+   }
+  ],
+  "Orsolya": [
+   {
+    "nev": "Karafiáth Orsolya",
+    "wiki": "Karafiáth Orsolya",
+    "leiras": "költő, író",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Orsolya",
+    "wiki": "Tóth Orsolya (színművész)",
+    "leiras": "színművész",
+    "szuletett": 1981,
+    "meghalt": null
+   },
+   {
+    "nev": "Vérten Orsolya",
+    "wiki": "Vérten Orsolya",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1982,
+    "meghalt": null
+   },
+   {
+    "nev": "Kanizsai Orsolya",
+    "wiki": "Kanizsai Orsolya",
+    "leiras": "főnemes",
+    "szuletett": 1521,
+    "meghalt": 1571
+   },
+   {
+    "nev": "Drozdik Orsolya",
+    "wiki": "Drozdik Orsolya",
+    "leiras": "képzőművész",
+    "szuletett": 1946,
+    "meghalt": null
+   }
+  ],
+  "Hajnalka": [
+   {
+    "nev": "Honthy Hanna",
+    "wiki": "Honthy Hanna",
+    "leiras": "színművész, operettprimadonna",
+    "szuletett": 1893,
+    "meghalt": 1978
+   },
+   {
+    "nev": "Rátonyi Hajni",
+    "wiki": "Rátonyi Hajni",
+    "leiras": "színművész",
+    "szuletett": 1955,
+    "meghalt": null
+   },
+   {
+    "nev": "Tóth Hajnalka",
+    "wiki": "Tóth Hajnalka",
+    "leiras": "világbajnok párbajtőrvívó",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Sipos Hajnalka",
+    "wiki": "Sipos Hajnalka",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1972,
+    "meghalt": null
+   }
+  ],
+  "Adrienn": [
+   {
+    "nev": "Zséda",
+    "wiki": "Zséda",
+    "leiras": "énekesnő",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Orbán Adrienn",
+    "wiki": "Orbán Adrienn",
+    "leiras": "válogatott kézilabdázó",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Bánhegyi Adrienn",
+    "wiki": "Bánhegyi Adrienn",
+    "leiras": "világbajnok ugróköteles előadóművész",
+    "szuletett": 1984,
+    "meghalt": null
+   }
+  ],
+  "Henrietta": [
+   {
+    "nev": "Ónodi Henrietta",
+    "wiki": "Ónodi Henrietta",
+    "leiras": "olimpiai bajnok tornász",
+    "szuletett": 1974,
+    "meghalt": null
+   },
+   {
+    "nev": "Dér Heni",
+    "wiki": "Dér Heni",
+    "leiras": "énekesnő",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Henriett Seth F.",
+    "wiki": "Fajcsák Henrietta",
+    "leiras": "író, költő, festőművész",
+    "szuletett": 1980,
+    "meghalt": null
+   },
+   {
+    "nev": "Csiszár Henrietta",
+    "wiki": "Csiszár Henrietta",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1994,
+    "meghalt": null
+   }
+  ],
+  "Vivien": [
+   {
+    "nev": "Rujder Vivien",
+    "wiki": "Rujder Vivien",
+    "leiras": "színművész",
+    "szuletett": 1993,
+    "meghalt": null
+   },
+   {
+    "nev": "Keszthelyi Vivien",
+    "wiki": "Keszthelyi Vivien",
+    "leiras": "autóversenyző",
+    "szuletett": 2000,
+    "meghalt": null
+   },
+   {
+    "nev": "Mádai Vivien",
+    "wiki": "Mádai Vivien",
+    "leiras": "televíziós műsorvezető",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Czene Vivien",
+    "wiki": "Czene Vivien",
+    "leiras": "modell",
+    "szuletett": 1991,
+    "meghalt": null
+   },
+   {
+    "nev": "Jackl Vivien",
+    "wiki": "Jackl Vivien",
+    "leiras": "olimpikon úszó",
+    "szuletett": 2008,
+    "meghalt": null
+   }
+  ],
+  "Petra": [
+   {
+    "nev": "Mandula Petra",
+    "wiki": "Mandula Petra",
+    "leiras": "teniszező",
+    "szuletett": 1978,
+    "meghalt": null
+   },
+   {
+    "nev": "Haumann Petra",
+    "wiki": "Haumann Petra",
+    "leiras": "színművész",
+    "szuletett": 1975,
+    "meghalt": null
+   },
+   {
+    "nev": "Bánhidi Petra",
+    "wiki": "Bánhidi Petra",
+    "leiras": "táncművész",
+    "szuletett": 1979,
+    "meghalt": null
+   },
+   {
+    "nev": "Jakab Petra",
+    "wiki": "Jakab Petra",
+    "leiras": "válogatott labdarúgó",
+    "szuletett": 1985,
+    "meghalt": null
+   }
+  ],
+  "Noémi": [
+   {
+    "nev": "Ferenczy Noémi",
+    "wiki": "Ferenczy Noémi",
+    "leiras": "gobelinművész",
+    "szuletett": 1890,
+    "meghalt": 1957
+   },
+   {
+    "nev": "Szécsi Noémi",
+    "wiki": "Szécsi Noémi",
+    "leiras": "író",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Gaál Noémi",
+    "wiki": "Gaál Noémi",
+    "leiras": "televíziós időjárás-jelentő",
+    "szuletett": 1970,
+    "meghalt": null
+   },
+   {
+    "nev": "Saly Noémi",
+    "wiki": "Saly Noémi",
+    "leiras": "irodalom- és várostörténész",
+    "szuletett": 1956,
+    "meghalt": null
+   },
+   {
+    "nev": "Apor Noémi",
+    "wiki": "Apor Noémi",
+    "leiras": "színművész",
+    "szuletett": 1918,
+    "meghalt": 2005
+   }
+  ],
+  "Renáta": [
+   {
+    "nev": "Tolvai Reni",
+    "wiki": "Tolvai Renáta",
+    "leiras": "énekesnő",
+    "szuletett": 1991,
+    "meghalt": null
+   },
+   {
+    "nev": "Krassy Renáta",
+    "wiki": "Krassy Renáta",
+    "leiras": "színművész",
+    "szuletett": 1975,
+    "meghalt": null
+   },
+   {
+    "nev": "Tar Renáta",
+    "wiki": "Tar Renáta",
+    "leiras": "színművész",
+    "szuletett": 1986,
+    "meghalt": null
+   }
+  ],
+  "Lilla": [
+   {
+    "nev": "Vincze Lilla",
+    "wiki": "Vincze Lilla",
+    "leiras": "énekesnő, dalszövegíró",
+    "szuletett": 1961,
+    "meghalt": null
+   },
+   {
+    "nev": "Polyák Lilla",
+    "wiki": "Polyák Lilla",
+    "leiras": "színművész, énekesnő",
+    "szuletett": 1976,
+    "meghalt": null
+   },
+   {
+    "nev": "Pártay Lilla",
+    "wiki": "Pártay Lilla",
+    "leiras": "balettművész, koreográfus",
+    "szuletett": 1941,
+    "meghalt": null
+   },
+   {
+    "nev": "Labancz Lilla",
+    "wiki": "Labancz Lilla",
+    "leiras": "filmszínésznő",
+    "szuletett": 1986,
+    "meghalt": null
+   },
+   {
+    "nev": "Szathmáry Lilla",
+    "wiki": "Szathmáry Lilla",
+    "leiras": "orgonaművész, karnagy",
+    "szuletett": 1944,
+    "meghalt": null
+   }
+  ],
+  "Hanna": [
+   {
+    "nev": "Szenes Hanna",
+    "wiki": "Szenes Hanna",
+    "leiras": "költő, ellenálló",
+    "szuletett": 1921,
+    "meghalt": 1944
+   },
+   {
+    "nev": "Kisteleki Hanna",
+    "wiki": "Kisteleki Hanna",
+    "leiras": "világbajnoki bronzérmes vízilabdázó",
+    "szuletett": 1991,
+    "meghalt": null
+   }
+  ]
+ }
+}

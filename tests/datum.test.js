@@ -168,6 +168,6 @@ test('service worker: a megjegyzés csak a követett névnapok sorába kerül', 
   const src = require('node:fs').readFileSync(require.resolve('../sw.js'), 'utf8');
   const caches = { match: async () => ({ json: async () => ({ 'Mária': 'anyu' }) }) };
   const addNotes = new Function('self', 'caches', src + '; return addNotes;')({ addEventListener(){} }, caches);
-  assert.equal(await addNotes('Ma van Mária, Adrienn névnapja.\nMai névnapok: Mária'),
-    'Ma van Mária (anyu), Adrienn névnapja.\nMai névnapok: Mária');
+  assert.equal(await addNotes('Ma van Mária, Adrienn névnapja.\nMai fő névnapok: Mária'),
+    'Ma van Mária (anyu), Adrienn névnapja.\nMai fő névnapok: Mária');
 });

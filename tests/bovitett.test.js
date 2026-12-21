@@ -100,7 +100,7 @@ test('ünnepexport: emléknap leírása külön', () => {
   const ics = K.buildHolidayIcs(2026, new Date(Date.UTC(2026, 11, 10))).replace(/\r\n /g, '');
   const ev = (summary) => ics.split('BEGIN:VEVENT').find((b) => b.includes('SUMMARY:' + summary));
   assert.ok(ev('A nemzeti összetartozás napja').includes('DESCRIPTION:Nemzeti emléknap'));
-  assert.ok(ev('Nemzeti gyásznap (1956)').includes('DESCRIPTION:Nemzeti emléknap'));
-  assert.ok(ev('Nemzeti ünnep').includes('DESCRIPTION:Nemzeti ünnep\r\n'));
+  assert.ok(ev('Nemzeti gyásznap (1956)').includes('DESCRIPTION:Nemzeti gyásznap'));
+  assert.ok(ev('Nemzeti ünnep').includes('DESCRIPTION:Munkaszüneti nap\r\n'));
   assert.ok(!ev('Pünkösdhétfő').includes('emléknap'));
 });

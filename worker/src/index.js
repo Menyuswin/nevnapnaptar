@@ -123,7 +123,7 @@ async function handle(request, env) {
         throw new HttpError(429, "Próbaértesítés 10 percenként egyszer kérhető");
       record.lastTest = now;
       await kv.put(key, JSON.stringify(record), { metadata: metadataOf(record) });
-      if (!await deliver(record, env, key, { title: "Kalendárium", body: "Az értesítések működnek.", tag: "proba" }))
+      if (!await deliver(record, env, key, { title: "Kalendárium", body: "Megérkezett a próbaértesítés.", tag: "proba" }))
         throw new HttpError(410, "Megszűnt feliratkozás");
     }
     return json({ ok: true });

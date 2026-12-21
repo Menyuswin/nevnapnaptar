@@ -60,7 +60,7 @@ export function buildMessage(mask, names, slot, local) {
     }
     if (maskHas(mask, "napiNevek")) {
       const today = K.getNames(day.y, day.m, day.d);
-      lines.push(today.length ? "Mai névnapok: " + today.join(", ") + "."
+      lines.push(today.length ? "Mai fő névnapok: " + today.join(", ") + "."
         : "Ma szökőnap van, nincs névnap.");
     }
     if (maskHas(mask, "katolikus")) {

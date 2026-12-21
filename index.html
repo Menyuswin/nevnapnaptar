@@ -390,7 +390,10 @@
   }
   .yv-row:first-of-type{ border-top:none; }
   .yv-date{ color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; padding-top:1px; }
-  .yv-holidays{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
+  .yv-holidays{ display:flex; flex-direction:column; align-items:flex-end; gap:2px; min-width:0; }
+  /* hosszú ünnepnevek keskeny kijelzőn több sorba törnek */
+  .hero .holidays .htag, .yv-holidays .htag, .selected-strip .htag{ white-space:normal; }
+  .yv-holidays .htag{ text-align:right; }
   .yv-empty{ padding:18px; color:var(--muted); font-size:.9rem; }
   .weekrow[hidden], .cal-grid[hidden], .selected-strip[hidden], .year-view[hidden], .today-alert[hidden], .followed-export[hidden], .push-form[hidden], .push-actions[hidden]{ display:none !important; }
 
@@ -494,9 +497,9 @@
       <h1>Kalendárium</h1>
     </div>
     <div class="search-wrap">
-      <label for="search">Kinek a névnapját keresed?</label>
+      <label for="search">Keresés névre vagy dátumra</label>
       <div class="search-row">
-        <input id="search" type="text" placeholder="pl. Mária, Gergő…" list="name-list" autocomplete="off">
+        <input id="search" type="text" placeholder="Pl. Mária vagy márc. 8." list="name-list" autocomplete="off">
         <button id="search-clear" type="button" aria-label="Keresés törlése">×</button>
       </div>
       <datalist id="name-list"></datalist>
@@ -506,7 +509,7 @@
 
   <div class="today-alert" id="today-alert" hidden>
     <span id="today-alert-text"></span>
-    <a class="mail-btn" id="today-alert-mail" href="#">📧 E-mail küldése</a>
+    <a class="mail-btn" id="today-alert-mail" href="#">📧 E-mail előkészítése</a>
   </div>
 
   <div class="layout">
@@ -525,7 +528,7 @@
         <div class="motif" aria-hidden="true"></div>
       </div>
 
-      <button type="button" class="jump" id="jump-settings">Követett nevek és értesítések ↓</button>
+      <button type="button" class="jump" id="jump-settings">Követett névnapok és értesítések ↓</button>
 
       <div class="card card-upcoming">
         <h2>Következő napok</h2>
@@ -535,29 +538,29 @@
       <div class="card card-followed" id="followed-card">
         <h2>Követett névnapok</h2>
         <div class="followed-email-row">
-          <label for="reminder-email">E-mail címzett (nem kötelező)</label>
+          <label for="reminder-email">Címzett e-mail-címe (nem kötelező)</label>
           <input type="email" id="reminder-email" placeholder="te@pelda.hu" autocomplete="email">
         </div>
         <ul class="followed-list" id="followed-list"></ul>
-        <p class="followed-empty" id="followed-empty">Kattints egy csillagra egy névnél a mai nap kártyán, a kiválasztott napnál vagy a keresőben, hogy kövesd.</p>
+        <p class="followed-empty" id="followed-empty">A követéshez jelölj meg egy nevet a mellette lévő csillaggal.</p>
         <div class="followed-export" id="followed-export" hidden>
-          <p class="fe-note">Valódi emlékeztető: töltsd le, és add hozzá a telefonod naptárához. Évente ismétlődik.</p>
-          <label><input type="checkbox" id="alarm-morning" checked> Aznap reggel 9-kor</label>
-          <label><input type="checkbox" id="alarm-evening"> Előző este 6-kor</label>
-          <button type="button" class="fe-btn" id="followed-export-btn">Naptárba (.ics)</button>
+          <p class="fe-note">Töltsd le a fájlt, és add hozzá a naptáradhoz. A szökőévben eltolódó névnapokat a fájl 10 évre tartalmazza. A többi névnap évente ismétlődik.</p>
+          <label><input type="checkbox" id="alarm-morning" checked> Aznap 9:00-kor</label>
+          <label><input type="checkbox" id="alarm-evening"> Előző este 18:00-kor</label>
+          <button type="button" class="fe-btn" id="followed-export-btn">Naptárfájl letöltése (.ics)</button>
         </div>
       </div>
 
       <div class="card push-card" id="push-card">
         <h2>Értesítések</h2>
-        <p>Értesítést kaphatsz a telefonodra vagy a gépedre akkor is, ha az oldal nincs megnyitva. Egy időpontban egyetlen, összevont üzenet érkezik.</p>
+        <p>Az oldal bezárása után is kaphatsz értesítést. Az egy időpontra eső jelzések egy üzenetbe kerülnek.</p>
         <div class="push-form" id="push-form">
           <label><input type="checkbox" data-pref="kovetettAznap" checked> Követett névnapok aznap reggel</label>
           <label><input type="checkbox" data-pref="kovetettElozo"> Követett névnapok előző este</label>
-          <label><input type="checkbox" data-pref="napiNevek"> Mai névnapok minden reggel</label>
+          <label><input type="checkbox" data-pref="napiNevek"> Fő névnapok minden reggel</label>
           <label><input type="checkbox" data-pref="munkaszunet"> Munkaszüneti napok előző este</label>
           <label><input type="checkbox" data-pref="katolikus"> Katolikus ünnepek aznap reggel</label>
-          <label><input type="checkbox" data-pref="emlek"> Emléknapok és gyásznapok aznap reggel</label>
+          <label><input type="checkbox" data-pref="emlek"> Emlék- és gyásznapok reggel</label>
           <div class="push-times">
             <label>Reggel <select id="push-reggel"><option value="6">6:00</option><option value="7" selected>7:00</option><option value="8">8:00</option><option value="9">9:00</option><option value="10">10:00</option><option value="11">11:00</option></select></label>
             <label>Este <select id="push-este"><option value="17">17:00</option><option value="18" selected>18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option></select></label>
@@ -569,7 +572,7 @@
           <button type="button" class="share-btn" id="push-test" hidden>Próbaértesítés</button>
           <button type="button" class="share-btn" id="push-off" hidden>Kikapcsolás</button>
         </div>
-        <p class="push-note">Az üzenet a választott órában érkezik (például 7:00 és 8:00 között). Bekapcsoláskor a szerverünkre (Cloudflare) kerül a böngésződ push-címe, a választott értesítések és időpontok, valamint a követett nevek. Kikapcsoláskor ezek törlődnek.</p>
+        <p class="push-note">A küldést a választott órára ütemezzük magyar idő szerint. A 7:00 beállítás például a 7:00 és 8:00 közötti küldési sávot jelenti.<br><br>A Cloudflare szerverén a feliratkozás azonosítóját, az értesítési címet és kulcsokat, a választott értesítéstípusokat és órákat, valamint az első 50 követett nevet tároljuk. A szerver az utolsó próbaküldési kísérlet idejét is tárolja. Sikeres kikapcsoláskor a szerver törli a feliratkozást.</p>
       </div>
     </div>
 
@@ -577,11 +580,11 @@
       <div class="cal-head">
         <div class="cal-title" id="cal-title">—</div>
         <div class="cal-nav">
-          <button class="cal-btn" id="prev-btn" aria-label="Előző">‹</button>
+          <button class="cal-btn" id="prev-btn" aria-label="Előző hónap">‹</button>
           <button class="cal-btn today-btn" id="today-btn">Ma</button>
-          <button class="cal-btn" id="next-btn" aria-label="Következő">›</button>
-          <button class="cal-btn view-btn" id="year-toggle-btn" aria-pressed="false">Éves áttekintés</button>
-          <button class="cal-btn" id="export-btn" aria-label="Az év ünnepei naptárfájlként (.ics)" title="Ünnepek naptárfájlként (.ics)">📤</button>
+          <button class="cal-btn" id="next-btn" aria-label="Következő hónap">›</button>
+          <button class="cal-btn view-btn" id="year-toggle-btn" aria-pressed="false">Év ünnepei</button>
+          <button class="cal-btn" id="export-btn" aria-label="Az év ünnepeinek letöltése (.ics)" title="Az év ünnepeinek letöltése (.ics)">📤</button>
           <button class="cal-btn" id="print-btn" aria-label="Nyomtatás" title="Nyomtatás">🖨️</button>
         </div>
       </div>
@@ -590,16 +593,16 @@
       </div>
       <div class="cal-grid" id="cal-grid"></div>
       <div class="year-view" id="year-view" hidden></div>
-      <div class="selected-strip" id="selected-strip">Kattints egy napra a naptárban a névnap megtekintéséhez.</div>
+      <div class="selected-strip" id="selected-strip">Válassz napot a névnapok és ünnepek megtekintéséhez.</div>
     </div>
   </div>
 
   <footer>
     A névnapok a széles körben használt magyar névnaptárt követik — egyes naptárak másod­neveket eltérően rendelhetnek egy-egy naphoz.
     Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
-    A piros jelölésű napok Magyarország hivatalos munkaszüneti napjai, a lilák a katolikus egyházi év főbb ünnepei — a húsvéthez kötött, mozgó ünnepek (pl. nagypéntek, pünkösd, úrnapja) minden évre automatikusan újraszámolva.
+    A piros pont munkaszüneti napot, a lila katolikus ünnepet jelöl. A naptár évente kiszámolja a húsvéthoz kötött ünnepek dátumát.
     A kék karikás napok nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
-    A követett nevek és a beállítások a böngésződben maradnak; csak ha bekapcsolod az értesítéseket, akkor kerül a szerverre a push-cím, a választott értesítések, az időpontok és a követett nevek, kikapcsoláskor ezek törlődnek.
+    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében és az e-mail piszkozatában is megjelenhet. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver.
     <div class="legend" aria-label="Jelmagyarázat">
       <span class="htag"><span class="dot nat"></span>Munkaszüneti nap</span>
       <span class="htag"><span class="dot cat"></span>Katolikus ünnep</span>
@@ -693,7 +696,7 @@
   function nameChipHtml(name){
     var isF = followed.indexOf(name) !== -1;
     return '<button type="button" class="name-chip' + (isF ? ' followed' : '') + '" data-name="' + esc(name) +
-      '" aria-pressed="' + isF + '" aria-label="' + esc(name) + (isF ? ' követése megszüntetése' : ' követése') + '">' +
+      '" aria-pressed="' + isF + '" aria-label="' + esc(name) + ' követése' + '">' +
       '<span class="star" aria-hidden="true">' + (isF ? '★' : '☆') + '</span>' + esc(name) + '</button>';
   }
 
@@ -709,7 +712,7 @@
       var nextText = !r.occ ? '' : r.occ.diff <= 1 ? whenText(r.occ.diff) : shortDate(r.occ);
       return '<li><span class="fl-info"><span class="fl-name">' + esc(r.name) + '</span> <span class="fl-next">' + esc(nextText) + '</span>' +
         '<input type="text" class="fl-note" maxlength="40" data-name="' + esc(r.name) + '" value="' + esc(notes[r.name] || '') +
-        '" placeholder="Kinek? pl. anyu" aria-label="Kinek a névnapja: ' + esc(r.name) + '"></span>' +
+        '" placeholder="Kinek? pl. anyu" aria-label="Megjegyzés ' + esc(r.name) + ' névnapjához"></span>' +
         '<button type="button" class="fl-remove" data-name="' + esc(r.name) + '" aria-label="' + esc(r.name) + ' törlése a követettek közül">×</button></li>';
     }).join('');
   }
@@ -718,7 +721,7 @@
     var email = (document.getElementById('reminder-email').value || '').trim();
     var subject = names.length === 1 ? 'Névnap ma: ' + names[0] : 'Mai névnapok: ' + names.join(', ');
     var body = 'Ma, ' + MONTH_NAMES[todayM - 1] + ' ' + todayD + '-' + dayCase(todayD) + ' van ' + names.map(withNote).join(' és ') + ' névnapja.' +
-      '\n\n— Küldve a Kalendáriumból (https://menyuswin.github.io/nevnapnaptar/)';
+      '\n\nKalendárium (https://menyuswin.github.io/nevnapnaptar/)';
     return 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
@@ -727,7 +730,7 @@
     var alertEl = document.getElementById('today-alert');
     if (!matches.length) { alertEl.hidden = true; return; }
     alertEl.hidden = false;
-    document.getElementById('today-alert-text').textContent = '🔔 Ma van ' + matches.map(withNote).join(' és ') + ' névnapja — ezt követed!';
+    document.getElementById('today-alert-text').textContent = '🔔 Ma van ' + matches.map(withNote).join(' és ') + ' névnapja.';
     document.getElementById('today-alert-mail').href = buildMailto(matches);
   }
 
@@ -787,7 +790,7 @@
       showDay({ year: +p[0], month: +p[1], day: +p[2] }, { hit: true, keepHash: true });
       return;
     }
-    if (e.target.closest('.share-btn')) shareCurrent(e.target.closest('.share-btn'));
+    if (e.target.closest('.share-btn[data-share]')) shareCurrent(e.target.closest('.share-btn[data-share]'));
   });
   function cssEsc(s){ return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/"/g, '\\"'); }
 
@@ -954,7 +957,7 @@
     var empty = K.isLeapDay(c.year, c.month, c.day) ? 'szökőnap, nincs névnap' : 'nincs névnap';
     strip.innerHTML = '<span class="strip-main">' + label + ' <strong>' + (names.length ? names.map(nameChipHtml).join(', ') : empty) + '</strong>'
       + (holidays.length ? ' &nbsp;' + holidayTagsHtml(holidays) : '') + '</span>'
-      + '<button type="button" class="share-btn" data-share="nap=' + isoDate(c) + '">Link másolása</button>';
+      + '<button type="button" class="share-btn" data-share="nap=' + isoDate(c) + '">' + shareLabel() + '</button>';
     var extra = K.getExtraNames(c.year, c.month, c.day);
     if (extra.length) {
       var key = isoDate(c), open = openExtra === key;
@@ -1014,7 +1017,9 @@
     document.getElementById('year-view').hidden = !isYear;
     var toggleBtn = document.getElementById('year-toggle-btn');
     toggleBtn.setAttribute('aria-pressed', String(isYear));
-    toggleBtn.textContent = isYear ? 'Hónapnézet' : 'Éves áttekintés';
+    toggleBtn.textContent = isYear ? 'Hónapnézet' : 'Év ünnepei';
+    document.getElementById('prev-btn').setAttribute('aria-label', isYear ? 'Előző év' : 'Előző hónap');
+    document.getElementById('next-btn').setAttribute('aria-label', isYear ? 'Következő év' : 'Következő hónap');
     if (isYear) {
       renderYearView();
       document.getElementById('cal-title').textContent = String(view.year);
@@ -1091,7 +1096,7 @@
       var shown = s.names.slice(0, 12);
       resultEl.innerHTML = '<span class="sr-label">Melyik nevet keresed?</span><span class="sr-picks">' +
         shown.map(function(n){ return '<button type="button" class="sr-pick" data-name="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') +
-        (s.names.length > shown.length ? '<span class="sr-more">és még ' + (s.names.length - shown.length) + '</span>' : '') + '</span>';
+        (s.names.length > shown.length ? '<span class="sr-more">Még ' + (s.names.length - shown.length) + ' találat. Szűkítsd a keresést.</span>' : '') + '</span>';
       return;
     }
     resultEl.classList.add('hit');
@@ -1114,8 +1119,8 @@
           (minor ? ' title="További névnap"' : '') + '>' +
           esc(shortDate(o)) + (isNext ? ' · ' + esc(whenText(o.diff)) : '') + '</button>';
       }).join('') + '</span>' +
-      '<button type="button" class="share-btn" data-share="nev=' + esc(encodeURIComponent(s.name)) + '">Link másolása</button>' +
-      (hasMinor ? '<span class="sr-note">A szaggatott keretes dátumok további névnapok.</span>' : '');
+      '<button type="button" class="share-btn" data-share="nev=' + esc(encodeURIComponent(s.name)) + '">' + shareLabel() + '</button>' +
+      (hasMinor ? '<span class="sr-note">A szaggatott keret további névnapot jelöl. Ennél a névnél a követés a fő névnapokra vonatkozik.</span>' : '');
     resultEl.innerHTML = html;
     if (first && !s.quiet) {
       searchHit = { year: first.year, month: first.month, day: first.day };
@@ -1139,7 +1144,7 @@
     }
     var names = K.findNames(raw);
     if (!names.length) {
-      lastSearch = { type: 'none', text: 'Nincs ilyen név vagy dátum a naptárban.' };
+      lastSearch = { type: 'none', text: 'Nincs találat. Próbálj másik nevet vagy dátumot.' };
       searchHit = null; renderSearch(lastSearch); renderCalendar();
       return;
     }
@@ -1168,10 +1173,12 @@
     var url = location.pathname + location.search + (h ? '#' + h : '');
     try { history.replaceState(null, '', url); } catch (e) {}
   }
+  function canNativeShare(){ return !!navigator.share && matchMedia('(pointer:coarse)').matches; }
+  function shareLabel(){ return canNativeShare() ? 'Megosztás' : 'Hivatkozás másolása'; }
   function shareCurrent(btn){
     var url = location.origin + location.pathname + '#' + btn.getAttribute('data-share');
     var done = function(){ var t = btn.textContent; btn.textContent = 'Másolva'; setTimeout(function(){ btn.textContent = t; }, 1500); };
-    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    if (canNativeShare()) {
       navigator.share({ url: url }).catch(function(){});
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(done, function(){ prompt('Hivatkozás:', url); });

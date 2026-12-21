@@ -62,7 +62,7 @@
 
   function unsupportedText(){
     if (isIos && !standalone)
-      return 'iPhone-on és iPaden csak a főképernyőre tett alkalmazásból működik: Safari → Megosztás → Főképernyőhöz adás, majd onnan nyisd meg.';
+      return 'A Safariban a megosztás menüből add az oldalt a főképernyőhöz. Indítsd onnan a Kalendáriumot.';
     return 'Ez a böngésző nem támogatja a push-értesítéseket.';
   }
 
@@ -98,7 +98,7 @@
   }
 
   function turnOn(){
-    if (!anyPref(prefs())) { say('Válassz legalább egy értesítést.'); return; }
+    if (!anyPref(prefs())) { say('Jelölj be legalább egy értesítéstípust.'); return; }
     if (Notification.permission === 'denied') { say(deniedText); return; }
     say('Bekapcsolás…');
     onBtn.disabled = true;
@@ -115,12 +115,12 @@
     }).then(function(){
       state.on = true; save(); render();
       say(followedNames().length || !(prefs().kovetettAznap || prefs().kovetettElozo)
-        ? 'Bekapcsolva.' : 'Bekapcsolva. Még nem követsz nevet: csillaggal jelölheted meg őket.');
+        ? 'Bekapcsolva.' : 'Bekapcsolva. A követéshez jelölj meg egy nevet a mellette lévő csillaggal.');
     }).catch(function(e){
-      say(e.denied ? deniedText : e.status ? 'A szerver elutasította a kérést: ' + e.message : 'Nem sikerült bekapcsolni. Próbáld újra később.');
+      say(e.denied ? deniedText : e.status ? 'Nem sikerült bekapcsolni az értesítéseket. Próbáld újra később.' : 'Nem sikerült bekapcsolni. Próbáld újra később.');
     }).then(function(){ onBtn.disabled = false; });
   }
-  var deniedText = 'Az értesítések le vannak tiltva ennél az oldalnál. A böngésző beállításaiban engedélyezheted őket.';
+  var deniedText = 'Az értesítésekhez engedély kell. Ha korábban letiltottad őket, a böngésző beállításaiban engedélyezheted.';
 
   function turnOff(){
     offBtn.disabled = true;
@@ -129,9 +129,9 @@
       return getSubscription().then(function(sub){ return sub && sub.unsubscribe(); }).catch(function(){});
     }).then(function(){
       state.on = false; save(); render();
-      say('Kikapcsolva. Az adataid törlődtek a szerverről.');
+      say('Kikapcsolva. A szerver törölte az értesítési feliratkozást.');
     }).catch(function(){
-      say('Nem sikerült elérni a szervert, ezért a törlés nem történt meg. Próbáld újra később.');
+      say('Nem sikerült megerősíteni a kikapcsolást. Próbáld újra később.');
     }).then(function(){ offBtn.disabled = false; });
   }
 
@@ -141,9 +141,9 @@
     if (!state.on) return;
     clearTimeout(timer);
     timer = setTimeout(function(){
-      if (!anyPref(prefs())) { say('Válassz legalább egy értesítést, vagy kapcsold ki az értesítéseket.'); return; }
+      if (!anyPref(prefs())) { say('Jelölj be legalább egy értesítéstípust, vagy kapcsold ki az értesítéseket.'); return; }
       getSubscription().then(function(sub){
-        if (!sub) { state.on = false; save(); render(); say('A böngésző megszüntette a feliratkozást. Kapcsold be újra.'); return; }
+        if (!sub) { state.on = false; save(); render(); say('Az értesítések kikapcsoltak. Kapcsold be őket újra.'); return; }
         return sendSettings(sub).then(function(){ say('Beállítások mentve.'); });
       }).catch(function(){ say('A mentés nem sikerült. Próbáld újra később.'); });
     }, 800);
@@ -154,7 +154,7 @@
     api('/test', { id: state.id }).then(function(){ say('Próbaértesítés elküldve.'); })
       .catch(function(e){
         say(e.status === 429 ? 'Próbaértesítést 10 percenként egyszer kérhetsz.'
-          : e.status === 404 || e.status === 410 ? 'A feliratkozás megszűnt. Kapcsold ki, majd be újra.'
+          : e.status === 404 || e.status === 410 ? 'A szerveren nincs aktív feliratkozás. Kapcsold ki, majd újra be az értesítéseket.'
           : 'A próbaértesítés nem sikerült. Próbáld újra később.');
       }).then(function(){ testBtn.disabled = false; });
   }
@@ -177,7 +177,7 @@
   // ha a böngésző közben megszüntette a feliratkozást, a felület ne mutasson bekapcsolt állapotot
   if (state.on) {
     getSubscription().then(function(sub){
-      if (!sub) { state.on = false; save(); render(); say('Az értesítések kikapcsoltak. Kapcsold be újra.'); return; }
+      if (!sub) { state.on = false; save(); render(); say('Az értesítések kikapcsoltak. Kapcsold be őket újra.'); return; }
       // csendes egyeztetés: új push-cím vagy a szerveren törölt feliratkozás így pótlódik
       // (változatlan adatnál a szerver nem ír)
       if (anyPref(prefs())) return sendSettings(sub);

@@ -328,8 +328,8 @@
       for (var d = 1; d <= daysInMonth(year, m); d++) {
         getHolidays(year, m, d).forEach(function(h){
           var both = h.types.indexOf('nat') !== -1 && h.types.indexOf('cat') !== -1;
-          var typeLabel = both ? 'Nemzeti és katolikus ünnep' : h.types[0] === 'nat' ? 'Nemzeti ünnep'
-            : h.types[0] === 'mem' ? 'Nemzeti emléknap' : 'Katolikus ünnep';
+          var typeLabel = both ? 'Munkaszüneti nap és katolikus ünnep' : h.types[0] === 'nat' ? 'Munkaszüneti nap'
+            : h.types[0] === 'mem' ? (h.label.indexOf('Nemzeti gyásznap') === 0 ? 'Nemzeti gyásznap' : 'Nemzeti emléknap') : 'Katolikus ünnep';
           ev.push('BEGIN:VEVENT',
             'UID:unnep-' + icsDate(year, m, d) + '-' + slug(h.label) + UID_HOST,
             'DTSTAMP:' + stamp,

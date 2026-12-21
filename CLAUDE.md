@@ -82,3 +82,7 @@ Az `#install-card` telepített (standalone) módban rejtve. A köszöntő aláí
 100 névoldal (`nev/*.html`), a névlista (`nev/index.html`) és `nevtortenet.js` **generált**: `node tools/nevoldalak.mjs` a `tools/nevtortenet.json` (szöveg, a Codex írta) és `tools/nevforras.json` (név → Wikipédia-szócikk) alapján; kézzel ne szerkeszd. A szövegek CC BY-SA 4.0 alattiak, az oldalak a forrásszócikkre mutatnak. A köszöntőbe illesztett mondatok megszólítás nélküliek (tegező és magázó sablonhoz is illeniük kell). A névre koppintás a történetre visz, a követés a csillag.
 
 A „híres névviselők” lista a `tools/hiresek.json`-ból jön (nevenként legfeljebb 5 személy; a lista a Codexé (magyarok; ahol nincs magyar, külföldi is lehet, elsősorban magyar vonatkozással), ellenőrizve: létező magyar Wikipédia-szócikk, nem egyértelműsítő lap, az évszámok a Wikidatából). A `nap/*.html` (365 napi oldal, közös év) ugyanebből a generátorból jön (`tools/napfelirat.json` feliratok); történet nélküli névnél a névre koppintás a napi oldalra visz. Új személyt csak ugyanígy ellenőrizve vegyél fel; ha a Wikidata nem egyértelmű, évszám ne legyen.
+
+## Saját dátumok (2026-12-21)
+
+`sajat-datumok.js` (tiszta logika, `tests/sajat-datumok.test.js`): születésnap, évforduló, egyéb; `localStorage['kalendarium-datumok']`, a mentésfájlban `dates`. A köszöntő blokkban `d:<id>|<dátum>` kulccsal jelennek meg; feliratok az `SD` objektumban (Codex). Szerverre nem kerülnek. Még nincs: `.ics`, `BDAY` import, push (`docs/sajat-datumok-terv.md` 5–7.).

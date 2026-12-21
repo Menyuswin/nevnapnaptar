@@ -151,7 +151,7 @@
       font:inherit; font-size:.85rem; font-weight:600; color:var(--accent); text-align:center; }
     .card-upcoming{ order:3; }
     .cal-card{ order:4; }
-    .card-followed{ order:5; }
+    .card-followed, .card-dates{ order:5; }
     .push-card{ order:6; }
     .install-card{ order:7; }
   }
@@ -415,6 +415,19 @@
   .contacts{ display:flex; flex-direction:column; gap:6px; margin-top:8px; padding-top:10px; border-top:1px solid var(--line); font-size:.85rem; }
   .contacts h3{ font-size:.95rem; margin:0; }
   .contacts p{ margin:0; line-height:1.45; }
+  .dt-form{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; margin-top:8px; }
+  .dt-form label{ display:flex; flex-direction:column; gap:3px; font-size:.8rem; color:var(--muted); flex:1 1 30%; min-width:0; }
+  .dt-form label.dt-wide{ flex-basis:100%; }
+  .dt-form label.dt-month{ flex:3 1 45%; }
+  .dt-form label.dt-day{ flex:1 1 22%; }
+  .dt-form label.dt-year{ flex:1 1 100%; }
+  .dt-form input, .dt-form select{ font:inherit; font-size:16px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 10px; width:100%; min-height:40px; box-sizing:border-box; min-width:0; }
+  .dt-list{ list-style:none; margin:8px 0; padding:0; }
+  .dt-list li{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--line); }
+  .dt-list .dt-info{ flex:1 1 100%; min-width:0; overflow-wrap:anywhere; }
+  .card-dates p{ margin:0; font-size:.85rem; line-height:1.45; }
+  .dt-meta{ color:var(--muted); font-size:.8rem; display:block; }
+  .dt-list button{ min-height:40px; }
   .contacts .ct-note{ color:var(--muted); font-size:.8rem; }
   .ct-actions{ display:flex; flex-wrap:wrap; gap:8px; }
   .ct-actions button{ min-height:40px; }
@@ -581,6 +594,8 @@
         </div>
       </div>
 
+      <div class="card card-dates" id="dates-card"></div>
+
       <div class="card install-card" id="install-card" hidden></div>
 
       <div class="card push-card" id="push-card">
@@ -634,7 +649,7 @@
     Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
     A piros pont munkaszüneti napot, a lila katolikus ünnepet jelöl. A naptár évente kiszámolja a húsvéthoz kötött ünnepek dátumát.
     A kék karikás napok nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
-    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver.
+    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. A saját dátumaidat a készüléked böngészője tárolja, szerverre nem kerülnek. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver.
     <p><a href="nap/index.html">Névnapnaptár hónapok szerint</a></p>
     <p><a href="nev/index.html">Névtörténetek</a></p>
     <div class="legend" aria-label="Jelmagyarázat">
@@ -650,6 +665,7 @@
 <script src="kalendarium-core.js"></script>
 <script src="nevtortenet.js"></script>
 <script src="nevjegyek.js"></script>
+<script src="sajat-datumok.js"></script>
 <script src="mentes.js"></script>
 <script src="ertesites.js" defer></script>
 <script>
@@ -836,18 +852,25 @@
         if (K.isOwnNameDay(name, day.year, day.month, day.day))
           items.push({ name: name, diff: diff, date: day, key: name + '|' + isoDate(day) });
       });
+      dates.forEach(function(x){
+        if (D.matches(x, day.year, day.month, day.day))
+          items.push({ name: x.nev, own: x, diff: diff, date: day, key: 'd:' + x.id + '|' + isoDate(day) });
+      });
     }
     return items;
   }
-  function fromTemplate(i, name){ return fill(T.sablonok[i].szoveg, { nev: name }); }
-  function mailHref(name, text){
+  // saját dátumnál az alkalom szerinti sablonok, névnapnál a névnapiak
+  function templates(it){ return it.own ? SD.sablonok[it.own.tipus] : T.sablonok; }
+  function fromTemplate(it, i){ return fill(templates(it)[i].szoveg, { nev: it.name }); }
+  function itemByKey(key){ return greetItems().filter(function(x){ return x.key === key; })[0]; }
+  function mailHref(it, text){
     var email = (document.getElementById('reminder-email').value || '').trim();
     return 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@') +
-      '?subject=' + encodeURIComponent(fill(T.email_targy, { nev: name })) + '&body=' + encodeURIComponent(outgoing(text));
+      '?subject=' + encodeURIComponent(fill(it.own ? SD.email_targy[it.own.tipus] : T.email_targy, { nev: it.name })) + '&body=' + encodeURIComponent(outgoing(text));
   }
-  function greetText(name){
-    var s = story(name), q = s && panel.q >= 0 ? s.idezetek[panel.q] : '';
-    return fromTemplate(panel.tpl, name) + (q ? ' ' + q : '');
+  function greetText(it){
+    var s = !it.own && story(it.name), q = s && panel.q >= 0 ? s.idezetek[panel.q] : '';
+    return fromTemplate(it, panel.tpl) + (q ? ' ' + q : '');
   }
   function quoteHtml(name){
     var s = story(name);
@@ -856,23 +879,24 @@
       s.idezetek.map(function(q, i){ return '<option value="' + i + '"' + (i === panel.q ? ' selected' : '') + '>' + esc(q) + '</option>'; }).join('') + '</select></label>';
   }
   function panelHtml(it){
-    var options = T.sablonok.map(function(s, i){
+    var options = templates(it).map(function(s, i){
       return '<option value="' + i + '"' + (i === panel.tpl ? ' selected' : '') + '>' + esc(s.cimke) + '</option>';
     }).join('');
-    return '<div class="gr-panel" role="group" aria-label="' + esc(fill(T.panel_cim, { nev: it.name })) + '">' +
-      '<label>' + esc(T.sablon_valasztas) + '<select id="gr-tpl">' + options + '</select></label>' + quoteHtml(it.name) +
+    return '<div class="gr-panel" role="group" aria-label="' + esc(fill(it.own ? SD.panel_cim[it.own.tipus] : T.panel_cim, { nev: it.name })) + '">' +
+      '<label>' + esc(T.sablon_valasztas) + '<select id="gr-tpl">' + options + '</select></label>' + (it.own ? '' : quoteHtml(it.name)) +
       '<label>' + esc(T.uzenet_cimke) + '<textarea id="gr-text" rows="4">' + esc(panel.text) + '</textarea></label>' +
       '<label class="gr-sig"><input type="checkbox" id="gr-sig"' + (signature ? ' checked' : '') + '><span>' + esc(IN.alairas_valaszto) + '</span></label>' +
       '<div class="gr-actions">' +
       (canNativeShare() ? '<button type="button" class="fe-btn" data-gr="share">' + esc(T.gomb_megosztas) + '</button>' : '') +
       '<button type="button" class="share-btn" data-gr="copy">' + esc(T.gomb_masolas) + '</button>' +
-      '<a class="share-btn gr-mail" id="gr-mail" href="' + esc(mailHref(it.name, panel.text)) + '">' + esc(T.gomb_email) + '</a>' +
+      '<a class="share-btn gr-mail" id="gr-mail" href="' + esc(mailHref(it, panel.text)) + '">' + esc(T.gomb_email) + '</a>' +
       '</div></div>';
   }
   function rowHtml(it){
     var open = panel && panel.key === it.key, isDone = !!done[it.key];
     return '<div class="gr-row" data-key="' + esc(it.key) + '" data-name="' + esc(it.name) + '">' +
-      '<span><span class="gr-name">' + nameLinkHtml(it.name) + (notes[it.name] ? esc(' (' + notes[it.name] + ')') : '') + '</span>' +
+      '<span><span class="gr-name">' + (it.own ? esc(it.name) : nameLinkHtml(it.name) + (notes[it.name] ? esc(' (' + notes[it.name] + ')') : '')) + '</span>' +
+      (it.own ? ' <span class="gr-meta">' + esc(occasion(it.own, it.date.year) + (it.own.megjegyzes ? ' (' + it.own.megjegyzes + ')' : '')) + '</span>' : '') +
       (it.diff > 1 ? ' <span class="gr-meta">' + esc(shortDate(it.date) + ' · ' + whenText(it.diff)) + '</span>' : '') +
       (isDone ? ' <span class="gr-meta">✓ ' + esc(T.kesz_jelolve) + '</span>' : '') + '</span>' +
       '<span class="gr-actions">' +
@@ -883,12 +907,13 @@
   function renderGreet(){
     var body = document.getElementById('greet-body');
     var items = greetItems(), html = '';
-    if (!followed.length) html = '<p>' + esc(T.nincs_kovetett) + '</p>';
+    if (!followed.length && !dates.length) html = '<p>' + esc(SD.nincs_semmi) + '</p>';
     else if (!items.length) {
-      var next = followed.map(function(n){ return { name: n, occ: K.nextOccurrence(n, todayObj()) }; })
+      var next = followed.map(function(n){ return { name: withNote(n), occ: K.nextOccurrence(n, todayObj()) }; })
+        .concat(dates.map(function(x){ return { name: x.nev, occ: D.next(x, todayObj()) }; }))
         .filter(function(r){ return r.occ; }).sort(function(a, b){ return a.occ.diff - b.occ.diff; })[0];
-      html = '<p>' + esc(T.senki_hetben) + '</p>' + (next ? '<p class="gr-meta">' +
-        esc(fill(T.kovetkezo, { nev: withNote(next.name), mikor: shortDate(next.occ) })) + '</p>' : '');
+      html = '<p>' + esc(SD.senki_hetben) + '</p>' + (next ? '<p class="gr-meta">' +
+        esc(fill(SD.kovetkezo, { nev: next.name, mikor: shortDate(next.occ) })) + '</p>' : '');
     } else {
       [[T.ma, 0, 0], [T.holnap, 1, 1], [T.hetben, 2, 7]].forEach(function(g){
         var rows = items.filter(function(it){ return it.diff >= g[1] && it.diff <= g[2]; });
@@ -902,7 +927,7 @@
   greetEl.addEventListener('click', function(e){
     var btn = e.target.closest('[data-gr]');
     if (!btn) return;
-    var row = btn.closest('.gr-row'), key = row.getAttribute('data-key'), name = row.getAttribute('data-name');
+    var row = btn.closest('.gr-row'), key = row.getAttribute('data-key');
     var action = btn.getAttribute('data-gr');
     if (action === 'share') { navigator.share({ text: outgoing(panel.text) }).catch(function(){}); return; }
     if (action === 'copy') {
@@ -913,7 +938,7 @@
       }, manual);
       return;
     }
-    if (action === 'open') panel = panel && panel.key === key ? null : { key: key, tpl: 0, q: -1, text: fromTemplate(0, name) };
+    if (action === 'open') panel = panel && panel.key === key ? null : { key: key, tpl: 0, q: -1, text: fromTemplate(itemByKey(key), 0) };
     else { if (done[key]) delete done[key]; else done[key] = 1; saveDone(); }
     renderGreet();
     var again = greetEl.querySelector('.gr-row[data-key="' + cssEsc(key) + '"] [data-gr="' + action + '"]');
@@ -921,16 +946,187 @@
   });
   greetEl.addEventListener('input', function(e){
     if (!panel) return;
-    var row = e.target.closest('.gr-row'), name = row.getAttribute('data-name');
+    var it = itemByKey(e.target.closest('.gr-row').getAttribute('data-key'));
+    if (!it) return;
     if (e.target.id === 'gr-sig') {
       signature = e.target.checked;
       try { localStorage.setItem(SIG_KEY, signature ? '1' : '0'); } catch (err) {}
     } else if (e.target.id === 'gr-tpl' || e.target.id === 'gr-quote') {
       if (e.target.id === 'gr-tpl') panel.tpl = +e.target.value; else panel.q = +e.target.value;
-      panel.text = greetText(name); document.getElementById('gr-text').value = panel.text;
+      panel.text = greetText(it); document.getElementById('gr-text').value = panel.text;
     }
     else if (e.target.id === 'gr-text') panel.text = e.target.value;
-    document.getElementById('gr-mail').href = mailHref(name, panel.text);
+    document.getElementById('gr-mail').href = mailHref(it, panel.text);
+  });
+
+  // ---- saját dátumok: születésnap, évforduló, egyéb (csak a készüléken) ----
+  var SD = {
+    "cim": "Saját dátumok",
+    "leiras": "Vegyél fel születésnapot, évfordulót vagy más alkalmat. Add meg a nevet, a hónapot és a napot. Évet és megjegyzést is megadhatsz. A „Kit köszöntsek ma?” blokkban a névnapok mellett látod a mai, a holnapi és a 7 napon belüli alkalmakat. Ha az év nem szökőév, a február 29-i alkalmak február 28-án jelennek meg. A saját dátumokhoz még nincs értesítés vagy naptárfájl.",
+    "tipus_cimke": "Alkalom típusa",
+    "tipus": {
+      "szuletesnap": "Születésnap",
+      "evfordulo": "Évforduló",
+      "egyeb": "Egyéb alkalom"
+    },
+    "nev_cimke": "Név",
+    "nev_helyorzo": "Például Anna",
+    "ho_cimke": "Hónap",
+    "nap_cimke": "Nap",
+    "ev_cimke": "Év (nem kötelező)",
+    "megjegyzes_cimke": "Megjegyzés (nem kötelező)",
+    "megjegyzes_helyorzo": "Például közös vacsora",
+    "gomb_hozzaad": "Hozzáadás",
+    "gomb_mentes": "Mentés",
+    "gomb_megse": "Mégse",
+    "gomb_szerkeszt": "Szerkesztés",
+    "gomb_torol": "Törlés",
+    "torles_kerdes": "Törlöd ezt a dátumot ({nev})?",
+    "ures": "Még nincs saját dátumod.",
+    "hiba_nev": "Adj meg egy nevet.",
+    "hiba_datum": "Ellenőrizd a hónapot és a napot. Ha évet is megadtál, azt is ellenőrizd.",
+    "hanyadik": {
+      "szuletesnap": "{n}. születésnap",
+      "evfordulo": "{n}. évforduló",
+      "egyeb": "{n}. alkalom"
+    },
+    "senki_hetben": "A következő 7 napban nincs követett névnapod vagy saját dátumod.",
+    "nincs_semmi": "Még nem követsz nevet, és nincs saját dátumod. A követéshez koppints a név melletti csillagra. Saját dátumot is felvehetsz.",
+    "kovetkezo": "Következő – {nev}, {mikor}",
+    "panel_cim": {
+      "szuletesnap": "Születésnap – {nev}",
+      "evfordulo": "Évforduló – {nev}",
+      "egyeb": "Egyéb alkalom – {nev}"
+    },
+    "email_targy": {
+      "szuletesnap": "Születésnapi köszöntő – {nev}",
+      "evfordulo": "Évfordulós köszöntő – {nev}",
+      "egyeb": "Jókívánság – {nev}"
+    },
+    "sablonok": {
+      "szuletesnap": [
+        {
+          "cimke": "Családtagnak, tegezve",
+          "szoveg": "Kedves {nev}, szeretettel köszöntelek a születésnapodon. Kívánom, hogy ma azokkal lehess, akikkel a legszívesebben vagy együtt."
+        },
+        {
+          "cimke": "Családtagnak, magázva",
+          "szoveg": "Kedves {nev}, szeretettel köszöntöm a születésnapján. Kívánom, hogy a következő évben sokszor összegyűlhessen a család."
+        },
+        {
+          "cimke": "Barátnak, tegezve",
+          "szoveg": "Kedves {nev}, boldog születésnapot kívánok. Remélem, hamarosan lesz időnk leülni és beszélgetni egy jót."
+        },
+        {
+          "cimke": "Barátnak, magázva",
+          "szoveg": "Kedves {nev}, boldog születésnapot kívánok. Remélem, idén jut ideje arra is, amit már régóta szeretne kipróbálni."
+        },
+        {
+          "cimke": "Kollégának, tegezve",
+          "szoveg": "Kedves {nev}, örülök, hogy együtt dolgozunk. Születésnapodra nyugodt, vidám napot kívánok."
+        },
+        {
+          "cimke": "Kollégának, magázva",
+          "szoveg": "Kedves {nev}, boldog születésnapot kívánok. Öröm Önnel dolgozni."
+        }
+      ],
+      "evfordulo": [
+        {
+          "cimke": "Rövid",
+          "szoveg": "Kedves {nev}, örömteli évfordulót kívánok."
+        },
+        {
+          "cimke": "Az ünnepléshez",
+          "szoveg": "Kedves {nev}, az évfordulóra olyan ünneplést kívánok, amire jó lesz visszagondolni."
+        },
+        {
+          "cimke": "Az emlékekhez",
+          "szoveg": "Kedves {nev}, kívánom, hogy ezen az évfordulón legyen idő felidézni, hogyan kezdődött minden."
+        },
+        {
+          "cimke": "A következő évre",
+          "szoveg": "Kedves {nev}, az évforduló alkalmából azt kívánom, hogy a következő év is adjon okot az ünneplésre."
+        }
+      ],
+      "egyeb": [
+        {
+          "cimke": "Rövid",
+          "szoveg": "Kedves {nev}, sok örömet kívánok erre az alkalomra."
+        },
+        {
+          "cimke": "Az együttléthez, tegezve",
+          "szoveg": "Kedves {nev}, remélem, lesz alkalmad azokkal ünnepelni, akik fontosak neked."
+        },
+        {
+          "cimke": "A következő napokra, tegezve",
+          "szoveg": "Kedves {nev}, azt kívánom, hogy a következő napokban is legyen időd arra, ami jólesik."
+        }
+      ]
+    },
+    "lablec": "A saját dátumaidat a készüléked böngészője tárolja, szerverre nem kerülnek.",
+    "mentes_leiras": "A mentési fájlban a saját dátumaid is benne vannak."
+  };
+  var D = window.KalendariumDatumok;
+  var DATES_KEY = 'kalendarium-datumok';
+  var dates = [];
+  try { dates = D.cleanList(JSON.parse(localStorage.getItem(DATES_KEY) || '[]')); } catch (e) {}
+  var editId = null;
+  function saveDates(){ try { localStorage.setItem(DATES_KEY, JSON.stringify(dates)); } catch (e) {} }
+  function occasion(x, year){
+    var n = D.nth(x, year);
+    return n ? fill(SD.hanyadik[x.tipus], { n: n }) : SD.tipus[x.tipus];
+  }
+  function datesOpt(v, label, sel){ return '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+  function renderDates(){
+    var cur = dates.filter(function(x){ return x.id === editId; })[0] || { tipus: 'szuletesnap', nev: '', ho: todayM, nap: todayD };
+    var rows = dates.map(function(x){ return { x: x, occ: D.next(x, todayObj()) }; }).sort(function(a, b){ return a.occ.diff - b.occ.diff; });
+    var days = '';
+    for (var i = 1; i <= 31; i++) days += datesOpt(i, i + '.', cur.nap);
+    function field(cls, label, html){ return '<label' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(label) + html + '</label>'; }
+    document.getElementById('dates-card').innerHTML = '<h2>' + esc(SD.cim) + '</h2><p>' + esc(SD.leiras) + '</p>' +
+      (rows.length ? '<ul class="dt-list">' + rows.map(function(r){
+        return '<li data-id="' + esc(r.x.id) + '"><span class="dt-info">' + esc(r.x.nev) + '<span class="dt-meta">' +
+          esc(shortDate(r.occ) + ' · ' + occasion(r.x, r.occ.year) + (r.x.megjegyzes ? ' · ' + r.x.megjegyzes : '')) + '</span></span>' +
+          '<button type="button" class="share-btn" data-dt="edit">' + esc(SD.gomb_szerkeszt) + '</button>' +
+          '<button type="button" class="share-btn" data-dt="del">' + esc(SD.gomb_torol) + '</button></li>';
+      }).join('') + '</ul>' : '<p class="dt-meta">' + esc(SD.ures) + '</p>') +
+      '<form class="dt-form" id="dt-form" novalidate>' +
+      field('dt-wide', SD.tipus_cimke, '<select name="tipus">' + D.TYPES.map(function(t){ return datesOpt(t, SD.tipus[t], cur.tipus); }).join('') + '</select>') +
+      field('dt-wide', SD.nev_cimke, '<input name="nev" maxlength="40" autocomplete="off" placeholder="' + esc(SD.nev_helyorzo) + '" value="' + esc(cur.nev) + '">') +
+      field('dt-month', SD.ho_cimke, '<select name="ho">' + MONTH_NAMES.map(function(m, i){ return datesOpt(i + 1, m, cur.ho); }).join('') + '</select>') +
+      field('dt-day', SD.nap_cimke, '<select name="nap">' + days + '</select>') +
+      field('dt-year', SD.ev_cimke, '<input name="ev" inputmode="numeric" maxlength="4" value="' + esc(cur.ev || '') + '">') +
+      field('dt-wide', SD.megjegyzes_cimke, '<input name="megjegyzes" maxlength="80" placeholder="' + esc(SD.megjegyzes_helyorzo) + '" value="' + esc(cur.megjegyzes || '') + '">') +
+      '<div class="ct-actions"><button type="submit" class="fe-btn">' + esc(editId ? SD.gomb_mentes : SD.gomb_hozzaad) + '</button>' +
+      (editId ? '<button type="button" class="share-btn" data-dt="cancel">' + esc(SD.gomb_megse) + '</button>' : '') +
+      '</div></form><p id="dt-msg" role="status"></p>';
+  }
+  function datesChanged(){ saveDates(); panel = null; renderDates(); renderGreet(); }
+  document.getElementById('dates-card').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target.elements;
+    var item = D.clean({ id: editId || Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      tipus: f.namedItem('tipus').value, nev: f.namedItem('nev').value, ho: f.namedItem('ho').value, nap: f.namedItem('nap').value,
+      ev: f.namedItem('ev').value.trim(), megjegyzes: f.namedItem('megjegyzes').value });
+    if (!item || item.ev > todayY) {
+      document.getElementById('dt-msg').textContent = f.namedItem('nev').value.trim() ? SD.hiba_datum : SD.hiba_nev;
+      return;
+    }
+    var i = dates.map(function(x){ return x.id; }).indexOf(item.id);
+    if (i === -1) dates.push(item); else dates[i] = item;
+    editId = null; datesChanged();
+  });
+  document.getElementById('dates-card').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-dt]');
+    if (!btn) return;
+    var action = btn.getAttribute('data-dt'), li = btn.closest('li'), id = li && li.getAttribute('data-id');
+    if (action === 'edit') { editId = id; renderDates(); document.querySelector('#dt-form [name=nev]').focus(); return; }
+    if (action === 'cancel') { editId = null; renderDates(); return; }
+    var x = dates.filter(function(d){ return d.id === id; })[0];
+    if (!x || !window.confirm(fill(SD.torles_kerdes, { nev: x.nev }))) return;
+    dates = dates.filter(function(d){ return d.id !== id; });
+    if (editId === id) editId = null;
+    datesChanged();
   });
 
   // ---- névjegyek: a keresztnevek alapján követés (minden a készüléken marad) ----
@@ -1032,7 +1228,7 @@
   };
   var backupMsg = '';
   function renderBackup(){
-    document.getElementById('backup').innerHTML = '<h3>' + esc(BK.cim) + '</h3>' + BK.leiras.split(/\n+/).map(function(x){ return '<p class="ct-note">' + esc(x) + '</p>'; }).join('') +
+    document.getElementById('backup').innerHTML = '<h3>' + esc(BK.cim) + '</h3>' + (BK.leiras + '\n' + SD.mentes_leiras).split(/\n+/).map(function(x){ return '<p class="ct-note">' + esc(x) + '</p>'; }).join('') +
       '<div class="ct-actions"><button type="button" class="share-btn" data-bk="save">' + esc(BK.gomb_mentes) + '</button>' +
       '<button type="button" class="share-btn" data-bk="load">' + esc(BK.gomb_visszaallitas) + '</button></div>' +
       '<input type="file" id="bk-file" accept=".json,application/json" hidden><p role="status">' + esc(backupMsg) + '</p>';
@@ -1042,7 +1238,7 @@
     if (!btn) return;
     if (btn.getAttribute('data-bk') === 'load') { document.getElementById('bk-file').click(); return; }
     var json = window.KalendariumMentes.build({ followed: followed, notes: notes, done: done,
-      email: document.getElementById('reminder-email').value.trim() });
+      email: document.getElementById('reminder-email').value.trim(), dates: dates });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     a.download = 'kalendarium-mentes-' + isoDate(todayObj()) + '.json';
@@ -1054,8 +1250,9 @@
     if (e.target.id !== 'bk-file' || !e.target.files[0]) return;
     e.target.files[0].text().then(function(text){
       var r = window.KalendariumMentes.merge({ followed: followed, notes: notes, done: done,
-        email: document.getElementById('reminder-email').value.trim() }, text, K.UNIQUE_NAMES);
-      followed = r.followed; notes = r.notes; done = r.done;
+        email: document.getElementById('reminder-email').value.trim(), dates: dates }, text, K.UNIQUE_NAMES);
+      followed = r.followed; notes = r.notes; done = r.done; dates = r.dates;
+      saveDates(); panel = null; renderDates();
       saveFollowed(); saveDone(); saveReminderEmail(r.email);
       document.getElementById('reminder-email').value = r.email;
       try { localStorage.setItem('kalendarium-notes', JSON.stringify(notes)); } catch (err) {}
@@ -1558,7 +1755,7 @@
   function openGreeting(iso){
     var items = greetItems().filter(function(it){ return isoDate(it.date) === iso; });
     var it = items.filter(function(x){ return !done[x.key]; })[0];
-    if (it && !(panel && panel.key === it.key)) panel = { key: it.key, tpl: 0, q: -1, text: fromTemplate(0, it.name) };
+    if (it && !(panel && panel.key === it.key)) panel = { key: it.key, tpl: 0, q: -1, text: fromTemplate(it, 0) };
     renderGreet();
     var row = it && greetEl.querySelector('.gr-row[data-key="' + cssEsc(it.key) + '"]');
     (row || greetEl).scrollIntoView({ block: 'start' });
@@ -1608,6 +1805,7 @@
     renderHero();
     renderUpcoming();
     renderFollowedList();
+    renderDates();
     renderGreet();
     if (mode === 'month') renderCalendar();
     if (lastSearch) renderSearch(lastSearch);
@@ -1625,6 +1823,7 @@
   renderUpcoming();
   renderCalendar();
   renderFollowedList();
+  renderDates();
   renderGreet();
   if (location.hash) applyHash();
 

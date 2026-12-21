@@ -88,3 +88,7 @@ A „híres névviselők” lista a `tools/hiresek.json`-ból jön (nevenként l
 `sajat-datumok.js` (tiszta logika, `tests/sajat-datumok.test.js`): születésnap, évforduló, egyéb; `localStorage['kalendarium-datumok']`, a mentésfájlban `dates`. A köszöntő blokkban `d:<id>|<dátum>` kulccsal jelennek meg; feliratok az `SD` objektumban (Codex). Szerverre nem kerülnek. Még nincs: `.ics`, `BDAY` import, push (`docs/sajat-datumok-terv.md` 5–7.).
 
 `nevnem.js` (generált, `tests/nevnem.test.js`): a nevek neme a Nyelvtudományi Kutatóközpont utónévlistáiból; a „Kinek?” mező példája (apu/anyu) ettől függ.
+
+## Üzenetíró segéd (2026-12-22)
+
+`uzenet.js` (tiszta logika, `tests/uzenet.test.js`): névragozás (-nak/-nek) és az üzenettár kiválasztása. Az üzenettár (`tools/uzenetek.json`, a Codex írta, JEV-es lektorálás után javítva) névnapra és születésnapra: 4 kapcsolat (család, barát, kollega, tisztelt = magázva) × 4 hangnem (meghitt, vicces, ünnepélyes, rövid) × 3 üzenet; a `feliratok` kulcs a felület szövege és az oldal bevezetője. `node tools/uzenetek.mjs` generálja az `uzenetek.js`-t, kézzel ne szerkeszd. A választott kapcsolat névenként, a hangnem általánosan a készüléken marad (`kalendarium-uzenet`). Évfordulóra és egyébre a régi sablonok maradnak. Új szöveget csak a Codex írjon, a Claude ellenőriz és beépít.

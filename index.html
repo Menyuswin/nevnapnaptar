@@ -465,6 +465,7 @@
   /* ---- kit köszöntsek ---- */
   .greet{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; margin-bottom:16px; }
   .greet h2{ font-family:'Fraunces', serif; font-size:1.2rem; margin:0 0 6px; }
+  .greet .greet-intro{ color:var(--muted); font-size:.88rem; margin:0 0 8px; }
   .greet h3{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:10px 0 2px; }
   .greet p{ margin:0; font-size:.9rem; line-height:1.45; }
   .gr-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:6px 0; border-top:1px solid var(--line); }
@@ -550,6 +551,7 @@
 
   <section class="greet" id="greet" aria-labelledby="greet-title">
     <h2 id="greet-title"></h2>
+    <p class="greet-intro" id="greet-intro"></p>
     <div id="greet-body"></div>
   </section>
 
@@ -649,7 +651,7 @@
     Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
     A piros pont munkaszüneti napot, a lila katolikus ünnepet jelöl. A naptár évente kiszámolja a húsvéthoz kötött ünnepek dátumát.
     A kék karikás napok nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
-    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. A saját dátumaidat a készüléked böngészője tárolja, szerverre nem kerülnek. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver.
+    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. A saját dátumaidat a készüléked böngészője tárolja, szerverre nem kerülnek. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver. A Kalendárium emlékeztet az alkalmakra, és segít személyes jókívánságot írni.
     <p><a href="nap/index.html">Névnapnaptár hónapok szerint</a></p>
     <p><a href="nev/index.html">Névtörténetek</a></p>
     <div class="legend" aria-label="Jelmagyarázat">
@@ -666,6 +668,8 @@
 <script src="nevtortenet.js"></script>
 <script src="nevjegyek.js"></script>
 <script src="sajat-datumok.js"></script>
+<script src="uzenet.js"></script>
+<script src="uzenetek.js"></script>
 <script src="mentes.js"></script>
 <script src="nevnem.js"></script>
 <script src="ertesites.js" defer></script>
@@ -840,7 +844,22 @@
   var DONE_KEY = 'kalendarium-koszontve'; // { "Név|ÉÉÉÉ-HH-NN": 1 }, csak a készüléken
   var done = {};
   try { done = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) {}
-  var panel = null; // { key, tpl, text }
+  var panel = null; // { key, tpl, text, kap, hang, n }
+  // üzenettár: alkalom + kapcsolat + hangnem; nevnapra és születésnapra van, a többinél a régi sablonok
+  var U = window.KalendariumUzenet, LIB = window.KalendariumUzenetek || {}, UZ = LIB.feliratok || {};
+  var UZ_KEY = 'kalendarium-uzenet'; // { kap: { "Név": "barat" }, hang: "meghitt" }, csak a készüléken
+  var uzPrefs = { kap: {}, hang: 'meghitt' };
+  try { var up = JSON.parse(localStorage.getItem(UZ_KEY) || '{}') || {}; uzPrefs.hang = U.HANGNEM.indexOf(up.hang) !== -1 ? up.hang : 'meghitt';
+    Object.keys(up.kap || {}).forEach(function(n){ if (U.KAPCSOLAT.indexOf(up.kap[n]) !== -1) uzPrefs.kap[n] = up.kap[n]; }); } catch (e) {}
+  function saveUzPrefs(){ try { localStorage.setItem(UZ_KEY, JSON.stringify(uzPrefs)); } catch (e) {} }
+  function occOf(it){ return it.own ? it.own.tipus : 'nevnap'; }
+  function useLib(it){ return U.has(LIB, occOf(it)); }
+  function textFor(it, p){ return useLib(it) ? U.pick(LIB, occOf(it), p.kap, p.hang, p.n, it.name) : fromTemplate(it, p.tpl); }
+  function newPanel(it){
+    var p = { key: it.key, tpl: 0, q: -1, kap: uzPrefs.kap[it.name] || 'barat', hang: uzPrefs.hang, n: 0 };
+    p.text = textFor(it, p);
+    return p;
+  }
 
   function saveDone(){
     var limit = isoDate(addDays(todayObj(), -30));
@@ -877,7 +896,7 @@
   }
   function greetText(it){
     var s = !it.own && story(it.name), q = s && panel.q >= 0 ? s.idezetek[panel.q] : '';
-    return fromTemplate(it, panel.tpl) + (q ? ' ' + q : '');
+    return textFor(it, panel) + (q ? ' ' + q : '');
   }
   function quoteHtml(name){
     var s = story(name);
@@ -886,12 +905,18 @@
       s.idezetek.map(function(q, i){ return '<option value="' + i + '"' + (i === panel.q ? ' selected' : '') + '>' + esc(q) + '</option>'; }).join('') + '</select></label>';
   }
   function panelHtml(it){
-    var options = templates(it).map(function(s, i){
+    var options = useLib(it) ? '' : templates(it).map(function(s, i){
       return '<option value="' + i + '"' + (i === panel.tpl ? ' selected' : '') + '>' + esc(s.cimke) + '</option>';
     }).join('');
+    function opts(list, labels, cur){ return list.map(function(k){ return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(labels[k]) + '</option>'; }).join(''); }
+    var chooser = useLib(it) ?
+      '<label>' + esc(UZ.kapcsolat_cimke) + '<select id="gr-kap">' + opts(U.KAPCSOLAT, UZ.kapcsolat, panel.kap) + '</select></label>' +
+      '<label>' + esc(UZ.hangnem_cimke) + '<select id="gr-hang">' + opts(U.HANGNEM, UZ.hangnem, panel.hang) + '</select></label>' :
+      '<label>' + esc(T.sablon_valasztas) + '<select id="gr-tpl">' + options + '</select></label>';
     return '<div class="gr-panel" role="group" aria-label="' + esc(fill(it.own ? SD.panel_cim[it.own.tipus] : T.panel_cim, { nev: it.name })) + '">' +
-      '<label>' + esc(T.sablon_valasztas) + '<select id="gr-tpl">' + options + '</select></label>' + (it.own ? '' : quoteHtml(it.name)) +
+      chooser + (it.own ? '' : quoteHtml(it.name)) +
       '<label>' + esc(T.uzenet_cimke) + '<textarea id="gr-text" rows="4">' + esc(panel.text) + '</textarea></label>' +
+      (useLib(it) ? '<button type="button" class="share-btn" data-gr="next">' + esc(UZ.masik_valtozat) + '</button>' : '') +
       '<label class="gr-sig"><input type="checkbox" id="gr-sig"' + (signature ? ' checked' : '') + '><span>' + esc(IN.alairas_valaszto) + '</span></label>' +
       '<div class="gr-actions">' +
       (canNativeShare() ? '<button type="button" class="fe-btn" data-gr="share">' + esc(T.gomb_megosztas) + '</button>' : '') +
@@ -931,11 +956,13 @@
   }
   var greetEl = document.getElementById('greet');
   document.getElementById('greet-title').textContent = T.cim;
+  document.getElementById('greet-intro').textContent = UZ.bevezeto || '';
   greetEl.addEventListener('click', function(e){
     var btn = e.target.closest('[data-gr]');
     if (!btn) return;
     var row = btn.closest('.gr-row'), key = row.getAttribute('data-key');
     var action = btn.getAttribute('data-gr');
+    if (action === 'next') { var cur = itemByKey(key); panel.n++; panel.text = greetText(cur); renderGreet(); var nb = greetEl.querySelector('.gr-row[data-key="' + cssEsc(key) + '"] [data-gr="next"]'); if (nb) nb.focus(); return; }
     if (action === 'share') { navigator.share({ text: outgoing(panel.text) }).catch(function(){}); return; }
     if (action === 'copy') {
       var manual = function(){ var ta = document.getElementById('gr-text'); ta.focus(); ta.select(); };
@@ -945,7 +972,7 @@
       }, manual);
       return;
     }
-    if (action === 'open') panel = panel && panel.key === key ? null : { key: key, tpl: 0, q: -1, text: fromTemplate(itemByKey(key), 0) };
+    if (action === 'open') panel = panel && panel.key === key ? null : newPanel(itemByKey(key));
     else { if (done[key]) delete done[key]; else done[key] = 1; saveDone(); }
     renderGreet();
     var again = greetEl.querySelector('.gr-row[data-key="' + cssEsc(key) + '"] [data-gr="' + action + '"]');
@@ -958,8 +985,14 @@
     if (e.target.id === 'gr-sig') {
       signature = e.target.checked;
       try { localStorage.setItem(SIG_KEY, signature ? '1' : '0'); } catch (err) {}
-    } else if (e.target.id === 'gr-tpl' || e.target.id === 'gr-quote') {
-      if (e.target.id === 'gr-tpl') panel.tpl = +e.target.value; else panel.q = +e.target.value;
+    } else if (e.target.id === 'gr-tpl' || e.target.id === 'gr-quote' || e.target.id === 'gr-kap' || e.target.id === 'gr-hang') {
+      if (e.target.id === 'gr-tpl') panel.tpl = +e.target.value;
+      else if (e.target.id === 'gr-quote') panel.q = +e.target.value;
+      else {
+        if (e.target.id === 'gr-kap') { panel.kap = e.target.value; uzPrefs.kap[it.name] = panel.kap; }
+        else { panel.hang = e.target.value; uzPrefs.hang = panel.hang; }
+        panel.n = 0; saveUzPrefs();
+      }
       panel.text = greetText(it); document.getElementById('gr-text').value = panel.text;
     }
     else if (e.target.id === 'gr-text') panel.text = e.target.value;
@@ -1762,7 +1795,7 @@
   function openGreeting(iso){
     var items = greetItems().filter(function(it){ return isoDate(it.date) === iso; });
     var it = items.filter(function(x){ return !done[x.key]; })[0];
-    if (it && !(panel && panel.key === it.key)) panel = { key: it.key, tpl: 0, q: -1, text: fromTemplate(it, 0) };
+    if (it && !(panel && panel.key === it.key)) panel = newPanel(it);
     renderGreet();
     var row = it && greetEl.querySelector('.gr-row[data-key="' + cssEsc(it.key) + '"]');
     (row || greetEl).scrollIntoView({ block: 'start' });

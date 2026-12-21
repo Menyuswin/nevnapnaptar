@@ -264,19 +264,6 @@
   .name-chip.followed .star{ opacity:1; }
   .name-chip:focus-visible{ outline:2px solid currentColor; outline-offset:2px; border-radius:2px; }
 
-  .today-alert{
-    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px 16px;
-    background:var(--accent); color:var(--accent-ink);
-    border-radius:14px; padding:14px 18px; margin-bottom:18px;
-    font-size:.92rem; font-weight:600; box-shadow:var(--shadow);
-  }
-  .today-alert .mail-btn{
-    font-family:inherit; font-weight:700; font-size:.78rem; letter-spacing:.03em; text-transform:uppercase;
-    text-decoration:none; color:var(--accent-ink);
-    background:rgba(255,255,255,.18); border-radius:999px; padding:8px 14px;
-    white-space:nowrap;
-  }
-  .today-alert .mail-btn:hover, .today-alert .mail-btn:focus-visible{ background:rgba(255,255,255,.3); }
 
   .followed-email-row{ margin-bottom:10px; }
   .followed-email-row label{
@@ -395,7 +382,7 @@
   .hero .holidays .htag, .yv-holidays .htag, .selected-strip .htag{ white-space:normal; }
   .yv-holidays .htag{ text-align:right; }
   .yv-empty{ padding:18px; color:var(--muted); font-size:.9rem; }
-  .weekrow[hidden], .cal-grid[hidden], .selected-strip[hidden], .year-view[hidden], .today-alert[hidden], .followed-export[hidden], .push-form[hidden], .push-actions[hidden]{ display:none !important; }
+  .weekrow[hidden], .cal-grid[hidden], .selected-strip[hidden], .year-view[hidden], .followed-export[hidden], .push-form[hidden], .push-actions[hidden]{ display:none !important; }
 
   /* ---- keresési találatok ---- */
   #search-result .sr-label{ display:block; margin-bottom:6px; }
@@ -437,6 +424,22 @@
   .push-status{ min-height:1.2em; font-size:.84rem; font-weight:600; }
   .push-status:empty{ display:none; }
 
+  /* ---- kit köszöntsek ---- */
+  .greet{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; margin-bottom:16px; }
+  .greet h2{ font-family:'Fraunces', serif; font-size:1.2rem; margin:0 0 6px; }
+  .greet h3{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:10px 0 2px; }
+  .greet p{ margin:0; font-size:.9rem; line-height:1.45; }
+  .gr-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:6px 0; border-top:1px solid var(--line); }
+  .gr-name{ font-weight:700; }
+  .gr-meta{ color:var(--muted); font-size:.82rem; }
+  .gr-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .greet button, .greet .gr-mail{ min-height:40px; }
+  .gr-panel{ flex-basis:100%; display:flex; flex-direction:column; gap:8px; padding:6px 0 4px; }
+  .gr-panel label{ font-size:.8rem; font-weight:600; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  .gr-panel select, .gr-panel textarea{ font:inherit; font-size:16px; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 10px; width:100%; box-sizing:border-box; min-width:0; }
+  .gr-panel textarea{ resize:vertical; line-height:1.45; }
+  .gr-mail{ display:inline-flex; align-items:center; text-decoration:none; }
+
   footer{
     margin-top:22px; font-size:.78rem; color:var(--muted); text-align:center;
     line-height:1.5;
@@ -476,7 +479,7 @@
       --nat:#B23A2E; --nat-tint:#F6DEDA; --cat:#6B4F9E; --cat-tint:#E6DEF2; --mem:#3F5671; --shadow:none;
       color-scheme:light;
     }
-    .today-alert, #search-result{ display:none !important; }
+    .greet, #search-result{ display:none !important; }
     .selected-strip .share-btn{ display:none; }
     body{ padding:0; background:#fff; color:#000; display:block; }
     .search-wrap, .cal-nav, .selected-strip, footer, .rail > *, .jump{ display:none !important; }
@@ -507,10 +510,10 @@
     </div>
   </div>
 
-  <div class="today-alert" id="today-alert" hidden>
-    <span id="today-alert-text"></span>
-    <a class="mail-btn" id="today-alert-mail" href="#">📧 E-mail előkészítése</a>
-  </div>
+  <section class="greet" id="greet" aria-labelledby="greet-title">
+    <h2 id="greet-title"></h2>
+    <div id="greet-body"></div>
+  </section>
 
   <div class="layout">
     <div class="rail">
@@ -602,7 +605,7 @@
     Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
     A piros pont munkaszüneti napot, a lila katolikus ünnepet jelöl. A naptár évente kiszámolja a húsvéthoz kötött ünnepek dátumát.
     A kék karikás napok nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
-    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében és az e-mail piszkozatában is megjelenhet. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver.
+    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver.
     <div class="legend" aria-label="Jelmagyarázat">
       <span class="htag"><span class="dot nat"></span>Munkaszüneti nap</span>
       <span class="htag"><span class="dot cat"></span>Katolikus ünnep</span>
@@ -632,7 +635,6 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
   var MONTH_SHORT = ['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
   function shortDate(o){ return MONTH_SHORT[o.month - 1] + ' ' + o.day + '.'; }
-  function dayCase(d){ return d === 1 ? 'jén' : [2,3,6,8,13,16,18,20,23,26,28,30].indexOf(d) !== -1 ? 'án' : 'én'; }
   function longDate(o){ return o.year + '. ' + MONTH_NAMES[o.month - 1] + ' ' + o.day + '.'; }
   function isoDate(o){ return o.year + '-' + K.pad2(o.month) + '-' + K.pad2(o.day); }
   function whenText(diff){ return diff === 0 ? 'ma' : diff === 1 ? 'holnap' : diff + ' nap múlva'; }
@@ -689,7 +691,7 @@
     if (v) notes[name] = v; else delete notes[name];
     try { localStorage.setItem('kalendarium-notes', JSON.stringify(notes)); } catch (err) {}
     shareNotes();
-    renderTodayAlert();
+    renderGreet();
   });
   window.KalendariumFollowed = function(){ return followed.slice(); };
 
@@ -717,22 +719,157 @@
     }).join('');
   }
 
-  function buildMailto(names){
-    var email = (document.getElementById('reminder-email').value || '').trim();
-    var subject = names.length === 1 ? 'Névnap ma: ' + names[0] : 'Mai névnapok: ' + names.join(', ');
-    var body = 'Ma, ' + MONTH_NAMES[todayM - 1] + ' ' + todayD + '-' + dayCase(todayD) + ' van ' + names.map(withNote).join(' és ') + ' névnapja.' +
-      '\n\nKalendárium (https://menyuswin.github.io/nevnapnaptar/)';
-    return 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  }
+  // ---- kit köszöntsek: ma, holnap, a következő 7 napban ----
+  var T = {
+    "cim": "Kit köszöntsek ma?",
+    "ma": "Ma",
+    "holnap": "Holnap",
+    "hetben": "A következő 7 napban",
+    "senki_hetben": "7 napon belül nincs követett névnap.",
+    "nincs_kovetett": "Még nem követsz egy nevet sem. Keress rá egy névre, és koppints a mellette lévő csillagra.",
+    "kovetkezo": "Következő névnap – {nev}, {mikor}",
+    "gomb_koszontes": "Köszöntés",
+    "panel_cim": "Névnapi köszöntés – {nev}",
+    "sablon_valasztas": "Válassz sablont",
+    "uzenet_cimke": "Üzenet",
+    "gomb_megosztas": "Megosztás",
+    "gomb_masolas": "Másolás",
+    "gomb_email": "E-mail előkészítése",
+    "email_targy": "Boldog névnapot, {nev}",
+    "masolva": "Másolva",
+    "gomb_kesz": "Felköszöntöttem",
+    "kesz_jelolve": "Felköszöntve",
+    "gomb_visszavonas": "Jelölés visszavonása",
+    "gomb_bezaras": "Bezárás",
+    "sablonok": [
+      {
+        "cimke": "Családtagnak, tegezve",
+        "szoveg": "Boldog névnapot, {nev}! Ölellek, és remélem, hamarosan együtt ünneplünk."
+      },
+      {
+        "cimke": "Barátnak, tegezve",
+        "szoveg": "Boldog névnapot, {nev}! Remélem, ma jut időd arra, amit igazán szeretsz."
+      },
+      {
+        "cimke": "Kollégának, tegezve",
+        "szoveg": "Boldog névnapot, {nev}! Jó veled együtt dolgozni."
+      },
+      {
+        "cimke": "Családtagnak, magázva",
+        "szoveg": "Kedves {nev}, szeretettel köszöntöm a névnapján. Remélem, hamarosan személyesen is találkozunk."
+      },
+      {
+        "cimke": "Barátnak, magázva",
+        "szoveg": "Boldog névnapot kívánok, {nev}! Remélem, úgy telik a napja, ahogy szeretné."
+      },
+      {
+        "cimke": "Kollégának, magázva",
+        "szoveg": "Kedves {nev}, boldog névnapot kívánok. Köszönöm, hogy számíthatok a segítségére."
+      }
+    ]
+  };
+  function fill(s, v){ return s.replace(/\{(\w+)\}/g, function(all, k){ return k in v ? v[k] : all; }); }
+  var DONE_KEY = 'kalendarium-koszontve'; // { "Név|ÉÉÉÉ-HH-NN": 1 }, csak a készüléken
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch (e) {}
+  var panel = null; // { key, tpl, text }
 
-  function renderTodayAlert(){
-    var matches = followed.filter(function(n){ return K.isOwnNameDay(n, todayY, todayM, todayD); });
-    var alertEl = document.getElementById('today-alert');
-    if (!matches.length) { alertEl.hidden = true; return; }
-    alertEl.hidden = false;
-    document.getElementById('today-alert-text').textContent = '🔔 Ma van ' + matches.map(withNote).join(' és ') + ' névnapja.';
-    document.getElementById('today-alert-mail').href = buildMailto(matches);
+  function saveDone(){
+    var limit = isoDate(addDays(todayObj(), -30));
+    Object.keys(done).forEach(function(k){ if (k.split('|')[1] < limit) delete done[k]; });
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {}
   }
+  function addDays(o, n){
+    var d = new Date(o.year, o.month - 1, o.day + n);
+    return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() };
+  }
+  function greetItems(){
+    var items = [];
+    for (var diff = 0; diff <= 7; diff++) {
+      var day = addDays(todayObj(), diff);
+      followed.forEach(function(name){
+        if (K.isOwnNameDay(name, day.year, day.month, day.day))
+          items.push({ name: name, diff: diff, date: day, key: name + '|' + isoDate(day) });
+      });
+    }
+    return items;
+  }
+  function fromTemplate(i, name){ return fill(T.sablonok[i].szoveg, { nev: name }); }
+  function mailHref(name, text){
+    var email = (document.getElementById('reminder-email').value || '').trim();
+    return 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@') +
+      '?subject=' + encodeURIComponent(fill(T.email_targy, { nev: name })) + '&body=' + encodeURIComponent(text);
+  }
+  function panelHtml(it){
+    var options = T.sablonok.map(function(s, i){
+      return '<option value="' + i + '"' + (i === panel.tpl ? ' selected' : '') + '>' + esc(s.cimke) + '</option>';
+    }).join('');
+    return '<div class="gr-panel" role="group" aria-label="' + esc(fill(T.panel_cim, { nev: it.name })) + '">' +
+      '<label>' + esc(T.sablon_valasztas) + '<select id="gr-tpl">' + options + '</select></label>' +
+      '<label>' + esc(T.uzenet_cimke) + '<textarea id="gr-text" rows="4">' + esc(panel.text) + '</textarea></label>' +
+      '<div class="gr-actions">' +
+      (canNativeShare() ? '<button type="button" class="fe-btn" data-gr="share">' + esc(T.gomb_megosztas) + '</button>' : '') +
+      '<button type="button" class="share-btn" data-gr="copy">' + esc(T.gomb_masolas) + '</button>' +
+      '<a class="share-btn gr-mail" id="gr-mail" href="' + esc(mailHref(it.name, panel.text)) + '">' + esc(T.gomb_email) + '</a>' +
+      '</div></div>';
+  }
+  function rowHtml(it){
+    var open = panel && panel.key === it.key, isDone = !!done[it.key];
+    return '<div class="gr-row" data-key="' + esc(it.key) + '" data-name="' + esc(it.name) + '">' +
+      '<span><span class="gr-name">' + esc(withNote(it.name)) + '</span>' +
+      (it.diff > 1 ? ' <span class="gr-meta">' + esc(shortDate(it.date) + ' · ' + whenText(it.diff)) + '</span>' : '') +
+      (isDone ? ' <span class="gr-meta">✓ ' + esc(T.kesz_jelolve) + '</span>' : '') + '</span>' +
+      '<span class="gr-actions">' +
+      '<button type="button" class="' + (isDone ? 'share-btn' : 'fe-btn') + '" data-gr="open" aria-expanded="' + !!open + '">' + esc(open ? T.gomb_bezaras : T.gomb_koszontes) + '</button>' +
+      '<button type="button" class="share-btn" data-gr="done">' + esc(isDone ? T.gomb_visszavonas : T.gomb_kesz) + '</button>' +
+      '</span>' + (open ? panelHtml(it) : '') + '</div>';
+  }
+  function renderGreet(){
+    var body = document.getElementById('greet-body');
+    var items = greetItems(), html = '';
+    if (!followed.length) html = '<p>' + esc(T.nincs_kovetett) + '</p>';
+    else if (!items.length) {
+      var next = followed.map(function(n){ return { name: n, occ: K.nextOccurrence(n, todayObj()) }; })
+        .filter(function(r){ return r.occ; }).sort(function(a, b){ return a.occ.diff - b.occ.diff; })[0];
+      html = '<p>' + esc(T.senki_hetben) + '</p>' + (next ? '<p class="gr-meta">' +
+        esc(fill(T.kovetkezo, { nev: withNote(next.name), mikor: shortDate(next.occ) })) + '</p>' : '');
+    } else {
+      [[T.ma, 0, 0], [T.holnap, 1, 1], [T.hetben, 2, 7]].forEach(function(g){
+        var rows = items.filter(function(it){ return it.diff >= g[1] && it.diff <= g[2]; });
+        if (rows.length) html += '<h3>' + esc(g[0]) + '</h3>' + rows.map(rowHtml).join('');
+      });
+    }
+    body.innerHTML = html;
+  }
+  var greetEl = document.getElementById('greet');
+  document.getElementById('greet-title').textContent = T.cim;
+  greetEl.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-gr]');
+    if (!btn) return;
+    var row = btn.closest('.gr-row'), key = row.getAttribute('data-key'), name = row.getAttribute('data-name');
+    var action = btn.getAttribute('data-gr');
+    if (action === 'share') { navigator.share({ text: panel.text }).catch(function(){}); return; }
+    if (action === 'copy') {
+      var manual = function(){ var ta = document.getElementById('gr-text'); ta.focus(); ta.select(); };
+      if (!navigator.clipboard) { manual(); return; }
+      navigator.clipboard.writeText(panel.text).then(function(){
+        btn.textContent = T.masolva; setTimeout(function(){ btn.textContent = T.gomb_masolas; }, 1500);
+      }, manual);
+      return;
+    }
+    if (action === 'open') panel = panel && panel.key === key ? null : { key: key, tpl: 0, text: fromTemplate(0, name) };
+    else { if (done[key]) delete done[key]; else done[key] = 1; saveDone(); }
+    renderGreet();
+    var again = greetEl.querySelector('.gr-row[data-key="' + cssEsc(key) + '"] [data-gr="' + action + '"]');
+    if (again) again.focus();
+  });
+  greetEl.addEventListener('input', function(e){
+    if (!panel) return;
+    var row = e.target.closest('.gr-row'), name = row.getAttribute('data-name');
+    if (e.target.id === 'gr-tpl') { panel.tpl = +e.target.value; panel.text = fromTemplate(panel.tpl, name); document.getElementById('gr-text').value = panel.text; }
+    else if (e.target.id === 'gr-text') panel.text = e.target.value;
+    document.getElementById('gr-mail').href = mailHref(name, panel.text);
+  });
 
   function refreshSelectedStrip(){
     if (selected) renderStrip(selected);
@@ -747,7 +884,7 @@
     renderHero();
     refreshSelectedStrip();
     renderFollowedList();
-    renderTodayAlert();
+    renderGreet();
     if (lastSearch) renderSearch(lastSearch);
   }
 
@@ -1208,7 +1345,7 @@
   emailInput.value = loadReminderEmail();
   emailInput.addEventListener('input', function(){
     saveReminderEmail(emailInput.value);
-    renderTodayAlert();
+    renderGreet();
   });
 
   // ---- napváltás: éjfél után, illetve visszatéréskor frissül a "ma" ----
@@ -1217,7 +1354,7 @@
     renderHero();
     renderUpcoming();
     renderFollowedList();
-    renderTodayAlert();
+    renderGreet();
     if (mode === 'month') renderCalendar();
     if (lastSearch) renderSearch(lastSearch);
   }
@@ -1231,7 +1368,7 @@
   renderUpcoming();
   renderCalendar();
   renderFollowedList();
-  renderTodayAlert();
+  renderGreet();
   if (location.hash) applyHash();
 
   // ---- offline működés ----

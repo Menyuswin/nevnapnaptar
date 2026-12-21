@@ -17,6 +17,13 @@
     "meghalt": 2003
    },
    {
+    "nev": "Krasznahorkai László",
+    "wiki": "Krasznahorkai László",
+    "leiras": "Nobel-díjas író",
+    "szuletett": 1954,
+    "meghalt": null
+   },
+   {
     "nev": "Nagy László",
     "wiki": "Nagy László (költő)",
     "leiras": "költő, műfordító",
@@ -327,6 +334,13 @@
   ],
   "Péter": [
    {
+    "nev": "Esterházy Péter",
+    "wiki": "Esterházy Péter",
+    "leiras": "író",
+    "szuletett": 1950,
+    "meghalt": 2016
+   },
+   {
     "nev": "Eötvös Péter",
     "wiki": "Eötvös Péter",
     "leiras": "zeneszerző, karmester",
@@ -362,6 +376,13 @@
     "leiras": "énekes, dalszerző",
     "szuletett": 1943,
     "meghalt": 2009
+   },
+   {
+    "nev": "Major Tamás",
+    "wiki": "Major Tamás",
+    "leiras": "színész, színházi rendező",
+    "szuletett": 1910,
+    "meghalt": 1986
    },
    {
     "nev": "Vásáry Tamás",
@@ -424,6 +445,13 @@
   ],
   "Tibor": [
    {
+    "nev": "Déry Tibor",
+    "wiki": "Déry Tibor",
+    "leiras": "író, költő",
+    "szuletett": 1894,
+    "meghalt": 1977
+   },
+   {
     "nev": "Benedek Tibor",
     "wiki": "Benedek Tibor (vízilabdázó)",
     "leiras": "háromszoros olimpiai bajnok vízilabdázó",
@@ -458,6 +486,13 @@
     "wiki": "Hajós András",
     "leiras": "énekes, dalszerző, műsorvezető",
     "szuletett": 1969,
+    "meghalt": null
+   },
+   {
+    "nev": "Schiff András",
+    "wiki": "Schiff András",
+    "leiras": "zongoraművész, karmester",
+    "szuletett": 1953,
     "meghalt": null
    },
    {
@@ -521,6 +556,20 @@
     "meghalt": 1864
    },
    {
+    "nev": "Kertész Imre",
+    "wiki": "Kertész Imre (író)",
+    "leiras": "Nobel-díjas író",
+    "szuletett": 1929,
+    "meghalt": 2016
+   },
+   {
+    "nev": "Nagy Imre",
+    "wiki": "Nagy Imre (miniszterelnök)",
+    "leiras": "miniszterelnök",
+    "szuletett": 1896,
+    "meghalt": 1958
+   },
+   {
     "nev": "Sinkovits Imre",
     "wiki": "Sinkovits Imre",
     "leiras": "színművész",
@@ -558,6 +607,13 @@
     "meghalt": 1849
    },
    {
+    "nev": "Kassák Lajos",
+    "wiki": "Kassák Lajos",
+    "leiras": "író, költő, képzőművész",
+    "szuletett": 1887,
+    "meghalt": 1967
+   },
+   {
     "nev": "Básti Lajos",
     "wiki": "Básti Lajos",
     "leiras": "színművész",
@@ -586,6 +642,13 @@
     "leiras": "zongoraművész",
     "szuletett": 1921,
     "meghalt": 1994
+   },
+   {
+    "nev": "Faludy György",
+    "wiki": "Faludy György",
+    "leiras": "költő, író, műfordító",
+    "szuletett": 1910,
+    "meghalt": 2006
    }
   ],
   "Balázs": [
@@ -738,6 +801,13 @@
   ],
   "Róbert": [
    {
+    "nev": "Berény Róbert",
+    "wiki": "Berény Róbert",
+    "leiras": "festő, grafikus",
+    "szuletett": 1887,
+    "meghalt": 1953
+   },
+   {
     "nev": "Rátonyi Róbert",
     "wiki": "Rátonyi Róbert (színművész)",
     "leiras": "színművész, operetténekes",
@@ -787,6 +857,13 @@
     "leiras": "író, esszéista",
     "szuletett": 1897,
     "meghalt": 1968
+   },
+   {
+    "nev": "Balázs Béla",
+    "wiki": "Balázs Béla (író)",
+    "leiras": "író, költő, filmesztéta",
+    "szuletett": 1884,
+    "meghalt": 1949
    }
   ],
   "Dávid": [
@@ -937,6 +1014,13 @@
     "leiras": "költő, műfordító",
     "szuletett": 1909,
     "meghalt": 1944
+   },
+   {
+    "nev": "Jancsó Miklós",
+    "wiki": "Jancsó Miklós (filmrendező)",
+    "leiras": "filmrendező",
+    "szuletett": 1921,
+    "meghalt": 2014
    },
    {
     "nev": "Ybl Miklós",

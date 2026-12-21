@@ -1,11 +1,12 @@
 // A névoldalak (nev/*.html) és a nevtortenet.js előállítása a tools/nevtortenet.json adataiból.
 // Futtatás a repó gyökeréből: node tools/nevoldalak.mjs
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import K from '../kalendarium-core.js';
 
 const data = JSON.parse(readFileSync('tools/nevtortenet.json', 'utf8'));
 const sources = JSON.parse(readFileSync('tools/nevforras.json', 'utf8')); // név -> Wikipédia-szócikk címe
 const L = data.feliratok;
+const famous = existsSync('tools/hiresek.json') ? JSON.parse(readFileSync('tools/hiresek.json', 'utf8')) : { nevek: {} }; // ellenőrzött híres névviselők
 const BASE = 'https://menyuswin.github.io/nevnapnaptar/';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (all, k) => (k in v ? v[k] : all));
@@ -46,6 +47,8 @@ a{color:var(--accent)}
 blockquote{margin:10px 0;padding:2px 0 2px 12px;border-left:3px solid var(--accent)}
 ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
 ul a{display:inline-block;padding:8px 0}
+ol{padding-left:22px}
+ol li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -59,6 +62,17 @@ ${body}
 </html>
 `;
 
+function famousHtml(name) {
+  const list = famous.nevek[name] || [];
+  if (!list.length) return '';
+  const years = (p) => (p.szuletett ? ` (${p.szuletett}–${p.meghalt || ''})` : '');
+  return `<h2>${esc(fill(famous.cim, { nev: name }))}</h2>
+<ol>
+${list.map((p) => `<li><a href="${wiki(p.wiki)}">${esc(p.nev)}</a> – ${esc(p.leiras)}${years(p)}</li>`).join('\n')}
+</ol>
+`;
+}
+
 rmSync('nev', { recursive: true, force: true });
 mkdirSync('nev');
 for (const name of names) {
@@ -68,7 +82,7 @@ for (const name of names) {
 <a class="follow" href="../index.html#nev=${encodeURIComponent(name)}">☆ ${esc(L.kovetes)}</a>
 <h2>${esc(L.eredet_cim)}</h2>
 ${e.tortenet.map((p) => `<p>${esc(p)}</p>`).join('\n')}
-<h2>${esc(L.idezet_cim)}</h2>
+${famousHtml(name)}<h2>${esc(L.idezet_cim)}</h2>
 ${e.idezetek.map((q) => `<blockquote>${esc(q)}</blockquote>`).join('\n')}
 <p class="source"><a href="${wiki(title)}">${esc(fill(L.forras, { cim: title }))}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu">CC BY-SA 4.0</a></p>
 <a class="back" href="index.html">${esc(L.nevlista_cim)}</a>`;
@@ -78,6 +92,14 @@ const list = (g) => '<ul>' + names.filter((n) => data.nevek[n].nem === g)
   .map((n) => `<li><a href="${slug(n)}.html">${esc(n)}</a></li>`).join('') + '</ul>';
 writeFileSync('nev/index.html', page(L.nevlista_cim + ' – Kalendárium', L.nevlista_cim, 'nev/',
   `<h1>${esc(L.nevlista_cim)}</h1>\n<h2>${esc(L.noi_nevek)}</h2>\n${list('noi')}\n<h2>${esc(L.ferfi_nevek)}</h2>\n${list('ferfi')}`));
+
+// oldaltérkép (a Search Console-ban kell beküldeni: github.io alatt az alkönyvtári robots.txt nem számít)
+const urls = ['', 'nev/', ...names.map((n) => `nev/${slug(n)}.html`)];
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${BASE}${u}</loc></url>`).join('\n')}
+</urlset>
+`);
 
 const app = { feliratok: { idezet_valaszto: L.idezet_valaszto, idezet_nincs: L.idezet_nincs }, nevek: {} };
 for (const n of names) app.nevek[n] = { slug: slug(n), idezetek: data.nevek[n].idezetek };

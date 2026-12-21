@@ -69,6 +69,14 @@ Deployment is GitHub Pages serving directly from the `main` branch root — a pu
 
 `nevjegyek.js` (tiszta logika, `tests/nevjegyek.test.js`): vCard-olvasás és keresztnév-egyeztetés. A felület a „Követett névnapok” kártyán: `navigator.contacts` (gyakorlatilag csak Android Chrome) vagy `.vcf` fájl. A névjegyek nem hagyják el a készüléket; a teljes nevek a megjegyzésbe kerülnek.
 
+## Mentés és oldaltérkép (2026-12-21)
+
+`mentes.js` (tiszta logika, `tests/mentes.test.js`): JSON-mentés és hozzáadó visszaállítás a „Követett névnapok” kártyán; a push-beállítás nincs benne. `sitemap.xml`-t a `tools/nevoldalak.mjs` írja.
+
+## Telepítés és aláírássor (2026-12-21)
+
+Az `#install-card` telepített (standalone) módban rejtve. A köszöntő aláírássora (`outgoing()`) alapból ki van kapcsolva (`kalendarium-alairas`), és csak a küldött/másolt szöveghez kerül hozzá.
+
 ## Névtörténetek (2026-12-21)
 
 100 névoldal (`nev/*.html`), a névlista (`nev/index.html`) és `nevtortenet.js` **generált**: `node tools/nevoldalak.mjs` a `tools/nevtortenet.json` (szöveg, a Codex írta) és `tools/nevforras.json` (név → Wikipédia-szócikk) alapján; kézzel ne szerkeszd. A szövegek CC BY-SA 4.0 alattiak, az oldalak a forrásszócikkre mutatnak. A köszöntőbe illesztett mondatok megszólítás nélküliek (tegező és magázó sablonhoz is illeniük kell). A névre koppintás a történetre visz, a követés a csillag.

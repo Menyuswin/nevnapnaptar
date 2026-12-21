@@ -3455,8 +3455,24 @@
     "meghalt": 1867
    }
   ],
-  "Achilles": [],
-  "Adalbert": [],
+  "Achilles": [
+   {
+    "nev": "Claude Debussy",
+    "wiki": "Claude Debussy",
+    "leiras": "francia impresszionista zeneszerző",
+    "szuletett": 1862,
+    "meghalt": 1918
+   }
+  ],
+  "Adalbert": [
+   {
+    "nev": "Prágai Szent Adalbert",
+    "wiki": "Prágai Szent Adalbert",
+    "leiras": "prágai püspök, aki Géza fejedelem udvarában is járt",
+    "szuletett": 956,
+    "meghalt": 997
+   }
+  ],
   "Adél": [
    {
     "nev": "Kováts Adél",
@@ -3615,7 +3631,15 @@
     "meghalt": 1634
    }
   ],
-  "Albin": [],
+  "Albin": [
+   {
+    "nev": "Albin Egger-Lienz",
+    "wiki": "Albin Egger-Lienz",
+    "leiras": "osztrák történelmi és vallási témájú festő",
+    "szuletett": 1868,
+    "meghalt": 1926
+   }
+  ],
   "Aletta": [],
   "Alex": [
    {
@@ -3663,7 +3687,22 @@
     "meghalt": null
    }
   ],
-  "Alfonz": [],
+  "Alfonz": [
+   {
+    "nev": "II. Alfonz aragóniai király",
+    "wiki": "II. Alfonz aragóniai király",
+    "leiras": "aragóniai király, Konstancia magyar királyné apja",
+    "szuletett": 1157,
+    "meghalt": 1196
+   },
+   {
+    "nev": "X. Alfonz kasztíliai király",
+    "wiki": "X. Alfonz kasztíliai király",
+    "leiras": "kasztíliai király, Árpád-házi Jolán veje",
+    "szuletett": 1221,
+    "meghalt": 1284
+   }
+  ],
   "Alfréd": [
    {
     "nev": "Hajós Alfréd",
@@ -3687,7 +3726,15 @@
     "meghalt": 1933
    }
   ],
-  "Alida": [],
+  "Alida": [
+   {
+    "nev": "Alida Valli",
+    "wiki": "Alida Valli",
+    "leiras": "olasz színházi és filmszínésznő",
+    "szuletett": 1921,
+    "meghalt": 2006
+   }
+  ],
   "Aliz": [
    {
     "nev": "Kertész Aliz",
@@ -3729,7 +3776,22 @@
     "meghalt": 1491
    }
   ],
-  "Anasztázia": [],
+  "Anasztázia": [
+   {
+    "nev": "Kijevi Anasztázia",
+    "wiki": "Anasztázia magyar királyné",
+    "leiras": "magyar királyné és Salamon király anyja",
+    "szuletett": 1023,
+    "meghalt": 1074
+   },
+   {
+    "nev": "Anasztázia Romanova",
+    "wiki": "Anasztaszija Nyikolajevna Romanova orosz nagyhercegnő",
+    "leiras": "orosz nagyhercegnő és ortodox szent",
+    "szuletett": 1901,
+    "meghalt": 1918
+   }
+  ],
   "Andor": [
    {
     "nev": "Földes Andor",
@@ -3819,7 +3881,13 @@
     "meghalt": 1888
    }
   ],
-  "Apollónia": [],
+  "Apollónia": [
+   {
+    "nev": "Szent Apollónia",
+    "wiki": "Szent Apollónia",
+    "leiras": "alexandriai vértanú, a fogorvosok védőszentje"
+   }
+  ],
   "Aranka": [
    {
     "nev": "Hegyi Aranka",
@@ -4089,7 +4157,22 @@
     "meghalt": 2021
    }
   ],
-  "Berta": [],
+  "Berta": [
+   {
+    "nev": "Sulzbachi Berta",
+    "wiki": "Sulzbachi Berta bizánci császárné",
+    "leiras": "bizánci császárné, Szent László unokájának felesége",
+    "szuletett": 1110,
+    "meghalt": 1159
+   },
+   {
+    "nev": "Savoyai Berta",
+    "wiki": "Savoyai Berta német-római császárné",
+    "leiras": "német-római császárné és császári hercegek anyja",
+    "szuletett": 1051,
+    "meghalt": 1087
+   }
+  ],
   "Bertalan": [
    {
     "nev": "Farkas Bertalan",
@@ -4113,8 +4196,31 @@
     "meghalt": 1992
    }
   ],
-  "Bertold": [],
-  "Bettina": [],
+  "Bertold": [
+   {
+    "nev": "Merániai Berthold",
+    "wiki": "Merániai Berthold",
+    "leiras": "kalocsai érsek és erdélyi vajda",
+    "szuletett": 1180,
+    "meghalt": 1251
+   },
+   {
+    "nev": "IV. Bertold merániai herceg",
+    "wiki": "IV. Bertold merániai herceg",
+    "leiras": "merániai herceg, Gertrúd magyar királyné apja",
+    "szuletett": 1153,
+    "meghalt": 1204
+   }
+  ],
+  "Bettina": [
+   {
+    "nev": "Fábián Bettina",
+    "wiki": "Fábián Bettina",
+    "leiras": "magyar világbajnoki bronzérmes nyílt vízi úszó",
+    "szuletett": 2004,
+    "meghalt": null
+   }
+  ],
   "Bianka": [
    {
     "nev": "Pap Bianka",
@@ -4259,7 +4365,29 @@
     "meghalt": null
    }
   ],
-  "Brúnó": [],
+  "Brúnó": [
+   {
+    "nev": "Querfurti Szent Brúnó",
+    "wiki": "Querfurti Brúnó",
+    "leiras": "érsek, aki Magyarországon is térített",
+    "szuletett": 970,
+    "meghalt": 1009
+   },
+   {
+    "nev": "Bruno Walter",
+    "wiki": "Bruno Walter",
+    "leiras": "német karmester, a budapesti Népopera vendégkarmestere",
+    "szuletett": 1876,
+    "meghalt": 1962
+   },
+   {
+    "nev": "Karthauzi Szent Brúnó",
+    "wiki": "Karthauzi Szent Brúnó",
+    "leiras": "a karthauzi szerzetesrend alapítója",
+    "szuletett": 1030,
+    "meghalt": 1101
+   }
+  ],
   "Buda": [
    {
     "nev": "Gulyás Buda",
@@ -4299,7 +4427,15 @@
     "meghalt": 2024
    }
   ],
-  "Cintia": [],
+  "Cintia": [
+   {
+    "nev": "Cynthia Rothrock",
+    "wiki": "Cynthia Rothrock",
+    "leiras": "amerikai harcművész és filmszínésznő",
+    "szuletett": 1957,
+    "meghalt": null
+   }
+  ],
   "Csanád": [
    {
     "nev": "Csanád vezér",
@@ -4399,7 +4535,22 @@
     "meghalt": null
    }
   ],
-  "Daniella": [],
+  "Daniella": [
+   {
+    "nev": "Daniella Monet",
+    "wiki": "Daniella Monet",
+    "leiras": "amerikai színésznő és énekesnő",
+    "szuletett": 1989,
+    "meghalt": null
+   },
+   {
+    "nev": "Daniella Pineda",
+    "wiki": "Daniella Pineda",
+    "leiras": "amerikai film- és televíziós színésznő",
+    "szuletett": 1987,
+    "meghalt": null
+   }
+  ],
   "Dénes": [
    {
     "nev": "Gábor Dénes",
@@ -4455,7 +4606,15 @@
     "meghalt": 2021
    }
   ],
-  "Dominika": [],
+  "Dominika": [
+   {
+    "nev": "Dominika Cibulková",
+    "wiki": "Dominika Cibulková",
+    "leiras": "szlovák teniszező, a WTA-világbajnokság győztese",
+    "szuletett": 1989,
+    "meghalt": null
+   }
+  ],
   "Domonkos": [
    {
     "nev": "Héja Domonkos",
@@ -4628,7 +4787,22 @@
     "meghalt": null
    }
   ],
-  "Eliza": [],
+  "Eliza": [
+   {
+    "nev": "Eliza Dushku",
+    "wiki": "Eliza Dushku",
+    "leiras": "amerikai film- és televíziós színésznő",
+    "szuletett": 1980,
+    "meghalt": null
+   },
+   {
+    "nev": "Eliza Taylor",
+    "wiki": "Eliza Taylor",
+    "leiras": "ausztrál film- és televíziós színésznő",
+    "szuletett": 1989,
+    "meghalt": null
+   }
+  ],
   "Ella": [
    {
     "nev": "Gombaszögi Ella",
@@ -4688,7 +4862,29 @@
     "meghalt": 1924
    }
   ],
-  "Emánuel": [],
+  "Emánuel": [
+   {
+    "nev": "I. Manuél bizánci császár",
+    "wiki": "I. Manuél bizánci császár",
+    "leiras": "bizánci császár, Szent László unokája",
+    "szuletett": 1118,
+    "meghalt": 1180
+   },
+   {
+    "nev": "Emanuel Swedenborg",
+    "wiki": "Emanuel Swedenborg",
+    "leiras": "svéd természettudós és teológiai író",
+    "szuletett": 1688,
+    "meghalt": 1772
+   },
+   {
+    "nev": "Emanuel Lasker",
+    "wiki": "Emanuel Lasker",
+    "leiras": "német sakkvilágbajnok és matematikus",
+    "szuletett": 1868,
+    "meghalt": 1941
+   }
+  ],
   "Emese": [
    {
     "nev": "Szász-Kovács Emese",
@@ -4798,7 +4994,13 @@
     "meghalt": 1986
    }
   ],
-  "Erhard": [],
+  "Erhard": [
+   {
+    "nev": "Szent Erhard",
+    "wiki": "Szent Erhard",
+    "leiras": "regensburgi püspök és hittérítő"
+   }
+  ],
   "Erik": [
    {
     "nev": "Farkas Erik",
@@ -4886,7 +5088,15 @@
     "meghalt": null
    }
   ],
-  "Eufrozina": [],
+  "Eufrozina": [
+   {
+    "nev": "Kijevi Eufrozina",
+    "wiki": "Eufrozina magyar királyné",
+    "leiras": "magyar királyné és két magyar király anyja",
+    "szuletett": 1130,
+    "meghalt": 1186
+   }
+  ],
   "Eugénia": [
    {
     "nev": "Gyulányi Eugénia",
@@ -4912,7 +5122,20 @@
     "meghalt": null
    }
   ],
-  "Fábián": [],
+  "Fábián": [
+   {
+    "nev": "Szent Fábián pápa",
+    "wiki": "Fábián pápa",
+    "leiras": "római pápa és vértanú"
+   },
+   {
+    "nev": "Fabiano Caruana",
+    "wiki": "Fabiano Caruana",
+    "leiras": "amerikai–olasz sakknagymester és világbajnoki kihívó",
+    "szuletett": 1992,
+    "meghalt": null
+   }
+  ],
   "Fanni": [
    {
     "nev": "Illés Fanni",
@@ -4952,8 +5175,24 @@
     "meghalt": 1679
    }
   ],
-  "Fatime": [],
-  "Felícia": [],
+  "Fatime": [
+   {
+    "nev": "Fátima bint Muhammad",
+    "wiki": "Fátima bint Muhammad",
+    "leiras": "az iszlám prófétájának lánya, Ali kalifa felesége",
+    "szuletett": 615,
+    "meghalt": 632
+   }
+  ],
+  "Felícia": [
+   {
+    "nev": "Roucy Felícia",
+    "wiki": "Roucy Felícia aragóniai királyné",
+    "leiras": "aragóniai királyné és két aragóniai király anyja",
+    "szuletett": 1060,
+    "meghalt": 1123
+   }
+  ],
   "Félix": [
    {
     "nev": "Lajkó Félix",
@@ -5155,7 +5394,22 @@
     "meghalt": 1999
    }
   ],
-  "Genovéva": [],
+  "Genovéva": [
+   {
+    "nev": "Szent Genovéva",
+    "wiki": "Szent Genovéva",
+    "leiras": "galliai szent, Párizs védőszentje",
+    "szuletett": 423,
+    "meghalt": 502
+   },
+   {
+    "nev": "Geneviève Bujold",
+    "wiki": "Geneviève Bujold",
+    "leiras": "kanadai színházi és filmszínésznő",
+    "szuletett": 1942,
+    "meghalt": 2026
+   }
+  ],
   "Georgina": [
    {
     "nev": "Póta Georgina",
@@ -5340,7 +5594,15 @@
     "meghalt": 1905
    }
   ],
-  "Hajna": [],
+  "Hajna": [
+   {
+    "nev": "Sziládi Hajna",
+    "wiki": "Sziládi Hajna",
+    "leiras": "magyar színésznő, a Szegedi Nemzeti Színházban játszott",
+    "szuletett": 1993,
+    "meghalt": null
+   }
+  ],
   "Hedvig": [
    {
     "nev": "Szent Hedvig",
@@ -5355,7 +5617,22 @@
     "meghalt": null
    }
   ],
-  "Helén": [],
+  "Helén": [
+   {
+    "nev": "Helen Mirren",
+    "wiki": "Helen Mirren",
+    "leiras": "brit színésznő, Oscar-díjas filmszereplő",
+    "szuletett": 1945,
+    "meghalt": null
+   },
+   {
+    "nev": "Helen Hunt",
+    "wiki": "Helen Hunt",
+    "leiras": "amerikai színésznő, Oscar-díjas filmszereplő",
+    "szuletett": 1963,
+    "meghalt": null
+   }
+  ],
   "Helga": [
    {
     "nev": "Németh Helga",
@@ -5372,7 +5649,15 @@
     "meghalt": null
    }
   ],
-  "Hella": [],
+  "Hella": [
+   {
+    "nev": "Hella Haasse",
+    "wiki": "Hella Haasse",
+    "leiras": "holland regényíró és esszéista",
+    "szuletett": 1918,
+    "meghalt": 2011
+   }
+  ],
   "Henrik": [
    {
     "nev": "Marczali Henrik",
@@ -5396,7 +5681,22 @@
     "meghalt": 1963
    }
   ],
-  "Herman": [],
+  "Herman": [
+   {
+    "nev": "Herman Melville",
+    "wiki": "Herman Melville",
+    "leiras": "amerikai regényíró és költő",
+    "szuletett": 1819,
+    "meghalt": 1891
+   },
+   {
+    "nev": "Hermann Hesse",
+    "wiki": "Hermann Hesse",
+    "leiras": "irodalmi Nobel-díjas német–svájci író",
+    "szuletett": 1877,
+    "meghalt": 1962
+   }
+  ],
   "Hermina": [
    {
     "nev": "Habsburg–Lotaringiai Hermina Amália",
@@ -5422,7 +5722,15 @@
     "meghalt": null
    }
   ],
-  "Hortenzia": [],
+  "Hortenzia": [
+   {
+    "nev": "Beauharnais Hortenzia",
+    "wiki": "Beauharnais Hortenzia holland királyné",
+    "leiras": "holland királyné és zeneszerző",
+    "szuletett": 1783,
+    "meghalt": 1837
+   }
+  ],
   "Huba": [
    {
     "nev": "Rózsa Huba",
@@ -5455,7 +5763,15 @@
     "meghalt": 1995
    }
   ],
-  "Hunor": [],
+  "Hunor": [
+   {
+    "nev": "Németh Hunor",
+    "wiki": "Németh Hunor",
+    "leiras": "magyar labdarúgó, középpályás",
+    "szuletett": 2007,
+    "meghalt": null
+   }
+  ],
   "Ibolya": [
    {
     "nev": "Csák Ibolya",
@@ -5594,7 +5910,15 @@
     "meghalt": null
    }
   ],
-  "Inez": [],
+  "Inez": [
+   {
+    "nev": "Inês de Castro",
+    "wiki": "Inês de Castro",
+    "leiras": "galíciai nemesasszony, Péter portugál király szerelme",
+    "szuletett": 1320,
+    "meghalt": 1355
+   }
+  ],
   "Ingrid": [
    {
     "nev": "Kertesi Ingrid",
@@ -5602,7 +5926,22 @@
     "leiras": "operaénekes és énekművész"
    }
   ],
-  "Ipoly": [],
+  "Ipoly": [
+   {
+    "nev": "Római Szent Hippolütosz",
+    "wiki": "Hippolütosz (ellenpápa)",
+    "leiras": "római teológus és ókeresztény vértanú",
+    "szuletett": 170,
+    "meghalt": 235
+   },
+   {
+    "nev": "Hippolyte Fizeau",
+    "wiki": "Hippolyte Fizeau",
+    "leiras": "francia fizikus, a fénysebesség mérésének úttörője",
+    "szuletett": 1819,
+    "meghalt": 1896
+   }
+  ],
   "Írisz": [
    {
     "nev": "Agócs Írisz",
@@ -5672,7 +6011,29 @@
     "meghalt": null
    }
   ],
-  "Ivó": [],
+  "Ivó": [
+   {
+    "nev": "Kermatini Szent Ivó",
+    "wiki": "Kermatini Szent Ivó",
+    "leiras": "breton pap, a jogászok védőszentje",
+    "szuletett": 1253,
+    "meghalt": 1303
+   },
+   {
+    "nev": "Yves Klein",
+    "wiki": "Yves Klein",
+    "leiras": "francia festő és performanszművész",
+    "szuletett": 1928,
+    "meghalt": 1962
+   },
+   {
+    "nev": "Yves Tanguy",
+    "wiki": "Yves Tanguy",
+    "leiras": "francia–amerikai szürrealista festő",
+    "szuletett": 1900,
+    "meghalt": 1955
+   }
+  ],
   "Izabella": [
    {
     "nev": "Varga Izabella",
@@ -5698,7 +6059,15 @@
     "meghalt": 1839
    }
   ],
-  "Izolda": [],
+  "Izolda": [
+   {
+    "nev": "Izolda Izvickaja",
+    "wiki": "Izolda Vasziljevna Izvickaja",
+    "leiras": "orosz színésznő, A negyvenegyedik című film főszereplője",
+    "szuletett": 1932,
+    "meghalt": 1971
+   }
+  ],
   "Izsó": [
    {
     "nev": "Köves Izsó",
@@ -5820,7 +6189,29 @@
     "meghalt": 1963
    }
   ],
-  "Jónás": [],
+  "Jónás": [
+   {
+    "nev": "Jonas Salk",
+    "wiki": "Jonas Edward Salk",
+    "leiras": "amerikai orvos, a gyermekbénulás elleni oltás fejlesztője",
+    "szuletett": 1914,
+    "meghalt": 1995
+   },
+   {
+    "nev": "Jonas Kaufmann",
+    "wiki": "Jonas Kaufmann",
+    "leiras": "német operaénekes, tenor",
+    "szuletett": 1969,
+    "meghalt": null
+   },
+   {
+    "nev": "Jonas Vingegaard",
+    "wiki": "Jonas Vingegaard",
+    "leiras": "dán országúti kerékpáros, Tour de France-győztes",
+    "szuletett": 1996,
+    "meghalt": null
+   }
+  ],
   "Júlia": [
    {
     "nev": "Szendrey Júlia",
@@ -5853,7 +6244,15 @@
     "meghalt": 1871
    }
   ],
-  "Jusztina": [],
+  "Jusztina": [
+   {
+    "nev": "Justine Henin",
+    "wiki": "Justine Henin",
+    "leiras": "belga teniszező, hétszeres Grand Slam-győztes egyesben",
+    "szuletett": 1982,
+    "meghalt": null
+   }
+  ],
   "Kálmán": [
    {
     "nev": "Könyves Kálmán",
@@ -5870,7 +6269,22 @@
     "meghalt": 1931
    }
   ],
-  "Kamilla": [],
+  "Kamilla": [
+   {
+    "nev": "Kamilla brit királyné",
+    "wiki": "Kamilla brit királyné",
+    "leiras": "brit királyné és jótékonysági szervezetek pártfogója",
+    "szuletett": 1947,
+    "meghalt": null
+   },
+   {
+    "nev": "Camilla Läckberg",
+    "wiki": "Camilla Läckberg",
+    "leiras": "svéd bűnügyi regények szerzője",
+    "szuletett": 1974,
+    "meghalt": null
+   }
+  ],
   "Karina": [
    {
     "nev": "Kecskés Karina",
@@ -5880,7 +6294,22 @@
     "meghalt": null
    }
   ],
-  "Kármen": [],
+  "Kármen": [
+   {
+    "nev": "Carmen McRae",
+    "wiki": "Carmen McRae",
+    "leiras": "amerikai dzsesszénekesnő és zongorista",
+    "szuletett": 1920,
+    "meghalt": 1994
+   },
+   {
+    "nev": "Carmen Miranda",
+    "wiki": "Carmen Miranda",
+    "leiras": "portugál születésű brazil énekesnő és színésznő",
+    "szuletett": 1909,
+    "meghalt": 1955
+   }
+  ],
   "Karola": [
    {
     "nev": "Csűrös Karola",
@@ -5906,7 +6335,22 @@
     "meghalt": 1882
    }
   ],
-  "Kázmér": [],
+  "Kázmér": [
+   {
+    "nev": "III. Kázmér lengyel király",
+    "wiki": "III. Kázmér lengyel király",
+    "leiras": "lengyel király, a visegrádi királytalálkozó résztvevője",
+    "szuletett": 1310,
+    "meghalt": 1370
+   },
+   {
+    "nev": "Szent Kázmér",
+    "wiki": "Szent Kázmér",
+    "leiras": "lengyel királyfi, aki Mátyás idején a magyar trónra pályázott",
+    "szuletett": 1458,
+    "meghalt": 1484
+   }
+  ],
   "Kelemen": [
    {
     "nev": "Mikes Kelemen",
@@ -5916,7 +6360,13 @@
     "meghalt": 1761
    }
   ],
-  "Kende": [],
+  "Kende": [
+   {
+    "nev": "Kond vezér",
+    "wiki": "Kond vezér",
+    "leiras": "a magyar krónikák egyik honfoglaló vezére"
+   }
+  ],
   "Kincső": [
    {
     "nev": "Takács Kincső",
@@ -5974,8 +6424,31 @@
     "meghalt": 1841
    }
   ],
-  "Klementina": [],
-  "Klotild": [],
+  "Klementina": [
+   {
+    "nev": "Habsburg–Lotaringiai Margit Klementina",
+    "wiki": "Habsburg–Lotaringiai Margit Klementina főhercegnő",
+    "leiras": "alcsúti születésű magyar királyi hercegnő és szobrász",
+    "szuletett": 1870,
+    "meghalt": 1955
+   }
+  ],
+  "Klotild": [
+   {
+    "nev": "Szász–Coburg–Koháry Klotild",
+    "wiki": "Szász–Coburg–Koháry Klotild hercegnő",
+    "leiras": "királyi hercegné, a budapesti Klotild-paloták építtetője",
+    "szuletett": 1846,
+    "meghalt": 1927
+   },
+   {
+    "nev": "Mária Klotild",
+    "wiki": "Mária Klotild francia királyi hercegnő",
+    "leiras": "francia királyi hercegnő és szárd királyné",
+    "szuletett": 1759,
+    "meghalt": 1802
+   }
+  ],
   "Kolos": [
    {
     "nev": "Vaszary Kolos",
@@ -5999,8 +6472,38 @@
     "meghalt": null
    }
   ],
-  "Konrád": [],
-  "Konstantin": [],
+  "Konrád": [
+   {
+    "nev": "III. Konrád német király",
+    "wiki": "III. Konrád német király",
+    "leiras": "német király, aki keresztes hadával Magyarországon is átvonult",
+    "szuletett": 1093,
+    "meghalt": 1152
+   },
+   {
+    "nev": "Konrad Duden",
+    "wiki": "Konrad Duden",
+    "leiras": "német nyelvész, a Duden helyesírási szótár szerkesztője",
+    "szuletett": 1829,
+    "meghalt": 1911
+   }
+  ],
+  "Konstantin": [
+   {
+    "nev": "Bíborbanszületett Konstantin",
+    "wiki": "VII. Kónsztantinosz bizánci császár",
+    "leiras": "bizánci császár, a magyar vezér Bulcsú keresztapja",
+    "szuletett": 905,
+    "meghalt": 959
+   },
+   {
+    "nev": "Nagy Konstantin",
+    "wiki": "I. Constantinus római császár",
+    "leiras": "római császár, Konstantinápoly névadója",
+    "szuletett": 272,
+    "meghalt": 337
+   }
+  ],
   "Koppány": [
    {
     "nev": "Koppány vezér",
@@ -6183,8 +6686,31 @@
     "meghalt": 1945
    }
   ],
-  "Leona": [],
-  "Leonóra": [],
+  "Leona": [
+   {
+    "nev": "Leona Lewis",
+    "wiki": "Leona Lewis",
+    "leiras": "brit énekesnő és dalszerző",
+    "szuletett": 1985,
+    "meghalt": null
+   }
+  ],
+  "Leonóra": [
+   {
+    "nev": "Gonzaga Eleonóra",
+    "wiki": "Gonzaga Eleonóra magyar királyné (1598–1655)",
+    "leiras": "magyar királyné és német-római császárné",
+    "szuletett": 1598,
+    "meghalt": 1655
+   },
+   {
+    "nev": "Leonora Carrington",
+    "wiki": "Leonora Carrington",
+    "leiras": "angol–mexikói szürrealista festő és író",
+    "szuletett": 1917,
+    "meghalt": 2011
+   }
+  ],
   "Lídia": [
    {
     "nev": "Dömölky Lídia",
@@ -6349,7 +6875,15 @@
     "meghalt": 2015
    }
   ],
-  "Lukrécia": [],
+  "Lukrécia": [
+   {
+    "nev": "Borgia Lukrécia",
+    "wiki": "Borgia Lukrécia modenai hercegné",
+    "leiras": "reneszánsz kori ferrarai és modenai hercegné",
+    "szuletett": 1480,
+    "meghalt": 1519
+   }
+  ],
   "Malvin": [],
   "Marcella": [
    {
@@ -6408,8 +6942,29 @@
     "meghalt": null
    }
   ],
-  "Martina": [],
-  "Matild": [],
+  "Martina": [
+   {
+    "nev": "Martina Hingis",
+    "wiki": "Martina Hingis",
+    "leiras": "világelső svájci teniszező, ötszörös Grand Slam-győztes egyesben",
+    "szuletett": 1980,
+    "meghalt": null
+   }
+  ],
+  "Matild": [
+   {
+    "nev": "Toszkánai Matilda",
+    "wiki": "Matilda toszkánai őrgrófnő",
+    "leiras": "toszkánai őrgrófnő, Canossa várának úrnője"
+   },
+   {
+    "nev": "Ringelheimi Szent Matilda",
+    "wiki": "Ringelheimi Matilda",
+    "leiras": "keleti frank királyné és szent",
+    "szuletett": 896,
+    "meghalt": 968
+   }
+  ],
   "Mátyás": [
    {
     "nev": "Hunyadi Mátyás",
@@ -6433,7 +6988,13 @@
     "meghalt": 1960
    }
   ],
-  "Medárd": [],
+  "Medárd": [
+   {
+    "nev": "Szent Medárd",
+    "wiki": "Szent Medárd",
+    "leiras": "noyoni püspök és frank szent"
+   }
+  ],
   "Melánia": [],
   "Melinda": [
    {
@@ -6517,8 +7078,24 @@
     "meghalt": 1967
    }
   ],
-  "Mirella": [],
-  "Mirjam": [],
+  "Mirella": [
+   {
+    "nev": "Mirella Freni",
+    "wiki": "Mirella Freni",
+    "leiras": "olasz operaénekesnő, lírai szoprán",
+    "szuletett": 1935,
+    "meghalt": 2020
+   }
+  ],
+  "Mirjam": [
+   {
+    "nev": "Miriam Hopkins",
+    "wiki": "Miriam Hopkins",
+    "leiras": "amerikai színházi és filmszínésznő",
+    "szuletett": 1902,
+    "meghalt": 1972
+   }
+  ],
   "Móric": [
    {
     "nev": "Benyovszky Móric",
@@ -6565,7 +7142,15 @@
     "meghalt": null
    }
   ],
-  "Nárcisz": [],
+  "Nárcisz": [
+   {
+    "nev": "Narciso Yepes",
+    "wiki": "Narciso Yepes",
+    "leiras": "spanyol klasszikus gitárművész",
+    "szuletett": 1927,
+    "meghalt": 1997
+   }
+  ],
   "Natália": [
    {
     "nev": "Nagy Natália",
@@ -6598,7 +7183,13 @@
     "meghalt": 2001
    }
   ],
-  "Olimpia": [],
+  "Olimpia": [
+   {
+    "nev": "Olympia Mancini",
+    "wiki": "Olympia Mancini",
+    "leiras": "soissons-i grófné, a zentai győztes Savoyai Jenő anyja"
+   }
+  ],
   "Olivér": [
    {
     "nev": "Halassy Olivér",
@@ -6647,7 +7238,22 @@
     "meghalt": 1944
    }
   ],
-  "Otília": [],
+  "Otília": [
+   {
+    "nev": "Borbáth Ottília",
+    "wiki": "Borbáth Ottília",
+    "leiras": "marosvásárhelyi születésű magyar színházi és filmszínésznő",
+    "szuletett": 1946,
+    "meghalt": null
+   },
+   {
+    "nev": "Csengeri Ottília",
+    "wiki": "Csengeri Ottilia",
+    "leiras": "magyar színésznő és musicalénekes",
+    "szuletett": 1966,
+    "meghalt": null
+   }
+  ],
   "Ottó": [
    {
     "nev": "Bláthy Ottó Titusz",
@@ -6680,10 +7286,59 @@
     "meghalt": 1959
    }
   ],
-  "Örs": [],
-  "Pálma": [],
-  "Paszkál": [],
-  "Patrícia": [],
+  "Örs": [
+   {
+    "nev": "Örs vezér",
+    "wiki": "Örs vezér",
+    "leiras": "a magyar krónikákban említett honfoglalás kori vezér"
+   }
+  ],
+  "Pálma": [
+   {
+    "nev": "Gyimesi Pálma",
+    "wiki": "Gyimesi Pálma",
+    "leiras": "magyar színésznő, a Vígszínház Aase-díjas tagja",
+    "szuletett": 1922,
+    "meghalt": 2017
+   }
+  ],
+  "Paszkál": [
+   {
+    "nev": "I. Paszkál pápa",
+    "wiki": "I. Paszkál pápa",
+    "leiras": "római pápa, templomok és mozaikok megrendelője",
+    "szuletett": 775,
+    "meghalt": 824
+   },
+   {
+    "nev": "II. Paszkál pápa",
+    "wiki": "II. Paszkál pápa",
+    "leiras": "római pápa az invesztitúraharc idején"
+   }
+  ],
+  "Patrícia": [
+   {
+    "nev": "Kovács Patrícia",
+    "wiki": "Kovács Patrícia (kézilabdázó)",
+    "leiras": "magyar születésű osztrák válogatott kézilabdázó",
+    "szuletett": 1996,
+    "meghalt": null
+   },
+   {
+    "nev": "Patricia Highsmith",
+    "wiki": "Patricia Highsmith",
+    "leiras": "amerikai regényíró, Ripley alakjának megalkotója",
+    "szuletett": 1921,
+    "meghalt": 1995
+   },
+   {
+    "nev": "Patricia Kaas",
+    "wiki": "Patricia Kaas",
+    "leiras": "francia sanzonénekesnő és színésznő",
+    "szuletett": 1966,
+    "meghalt": null
+   }
+  ],
   "Patrik": [
    {
     "nev": "Demjén Patrik",
@@ -6709,8 +7364,29 @@
     "meghalt": 1990
    }
   ],
-  "Paulina": [],
-  "Petronella": [],
+  "Paulina": [
+   {
+    "nev": "Pauline Bonaparte",
+    "wiki": "Pauline Bonaparte",
+    "leiras": "francia császári hercegnő, Napóleon húga",
+    "szuletett": 1780,
+    "meghalt": 1825
+   }
+  ],
+  "Petronella": [
+   {
+    "nev": "Petronila aragóniai királynő",
+    "wiki": "Petronila aragóniai királynő",
+    "leiras": "aragóniai uralkodó és Alfonz király anyja",
+    "szuletett": 1136,
+    "meghalt": 1174
+   },
+   {
+    "nev": "Szent Petronella",
+    "wiki": "Szent Petronella",
+    "leiras": "ókeresztény szent és római vértanú"
+   }
+  ],
   "Pongrác": [
    {
     "nev": "Kacsóh Pongrác",
@@ -6720,8 +7396,38 @@
     "meghalt": 1924
    }
   ],
-  "Rafael": [],
-  "Ráhel": [],
+  "Rafael": [
+   {
+    "nev": "Raffaello",
+    "wiki": "Raffaello Sanzio",
+    "leiras": "olasz reneszánsz festő és építész",
+    "szuletett": 1483,
+    "meghalt": 1520
+   },
+   {
+    "nev": "Rafael Nadal",
+    "wiki": "Rafael Nadal",
+    "leiras": "olimpiai bajnok és világelső spanyol teniszező",
+    "szuletett": 1986,
+    "meghalt": null
+   }
+  ],
+  "Ráhel": [
+   {
+    "nev": "Rachel Weisz",
+    "wiki": "Rachel Weisz",
+    "leiras": "magyar apától született Oscar-díjas brit színésznő",
+    "szuletett": 1970,
+    "meghalt": null
+   },
+   {
+    "nev": "Rachel McAdams",
+    "wiki": "Rachel McAdams",
+    "leiras": "kanadai film- és televíziós színésznő",
+    "szuletett": 1978,
+    "meghalt": null
+   }
+  ],
   "Rajmund": [
    {
     "nev": "Fodor Rajmund",
@@ -6747,7 +7453,22 @@
     "meghalt": null
    }
   ],
-  "Rebeka": [],
+  "Rebeka": [
+   {
+    "nev": "Kárpáti Rebeka",
+    "wiki": "Kárpáti Rebeka",
+    "leiras": "magyar színésznő és szépségkirálynő",
+    "szuletett": 1994,
+    "meghalt": null
+   },
+   {
+    "nev": "Rebecca Ferguson",
+    "wiki": "Rebecca Ferguson (színművész)",
+    "leiras": "svéd film- és televíziós színésznő",
+    "szuletett": 1983,
+    "meghalt": null
+   }
+  ],
   "Regina": [
    {
     "nev": "Dukai Regina",
@@ -6757,7 +7478,22 @@
     "meghalt": null
    }
   ],
-  "Renátó": [],
+  "Renátó": [
+   {
+    "nev": "Renato Dulbecco",
+    "wiki": "Renato Dulbecco",
+    "leiras": "olasz–amerikai virológus, orvosi Nobel-díjas",
+    "szuletett": 1914,
+    "meghalt": 2012
+   },
+   {
+    "nev": "Renato Carosone",
+    "wiki": "Renato Carosone",
+    "leiras": "olasz énekes, zongorista és zeneszerző",
+    "szuletett": 1920,
+    "meghalt": 2001
+   }
+  ],
   "Rezső": [
    {
     "nev": "Seress Rezső",
@@ -6802,8 +7538,29 @@
     "meghalt": null
    }
   ],
-  "Rómeó": [],
-  "Roxána": [],
+  "Rómeó": [
+   {
+    "nev": "Romeo Benetti",
+    "wiki": "Romeo Benetti",
+    "leiras": "olasz válogatott labdarúgó, középpályás",
+    "szuletett": 1945,
+    "meghalt": null
+   },
+   {
+    "nev": "Roméo Lavia",
+    "wiki": "Roméo Lavia",
+    "leiras": "belga válogatott labdarúgó, középpályás",
+    "szuletett": 2004,
+    "meghalt": null
+   }
+  ],
+  "Roxána": [
+   {
+    "nev": "Rhóxané",
+    "wiki": "Rhóxané",
+    "leiras": "baktriai nemesasszony, Nagy Sándor felesége"
+   }
+  ],
   "Rozália": [
    {
     "nev": "Schodelné Klein Rozália",
@@ -6965,7 +7722,15 @@
     "meghalt": 2001
    }
   ],
-  "Stella": [],
+  "Stella": [
+   {
+    "nev": "Stella McCartney",
+    "wiki": "Stella McCartney",
+    "leiras": "brit divattervező, önálló divatmárka alapítója",
+    "szuletett": 1971,
+    "meghalt": null
+   }
+  ],
   "Szabina": [
    {
     "nev": "Tápai Szabina",
@@ -7000,7 +7765,13 @@
     "meghalt": 1923
    }
   ],
-  "Szervác": [],
+  "Szervác": [
+   {
+    "nev": "Szent Szervác",
+    "wiki": "Szent Szerváciusz",
+    "leiras": "tongereni püspök, a fagyosszentek egyike"
+   }
+  ],
   "Szilárda": [],
   "Szilveszter": [
    {
@@ -7225,7 +7996,22 @@
     "meghalt": 1812
    }
   ],
-  "Ulrik": [],
+  "Ulrik": [
+   {
+    "nev": "Augsburgi Szent Ulrik",
+    "wiki": "Szent Ulrik",
+    "leiras": "augsburgi püspök és szent",
+    "szuletett": 890,
+    "meghalt": 973
+   },
+   {
+    "nev": "Ulrich Zwingli",
+    "wiki": "Ulrich Zwingli",
+    "leiras": "svájci reformátor és teológus",
+    "szuletett": 1484,
+    "meghalt": 1531
+   }
+  ],
   "Valentin": [
    {
     "nev": "Novák Valentin",
@@ -7329,8 +8115,31 @@
     "meghalt": null
    }
   ],
-  "Vid": [],
-  "Vilhelmina": [],
+  "Vid": [
+   {
+    "nev": "Szent Vid",
+    "wiki": "Szent Vitus",
+    "leiras": "ókeresztény vértanú, a tizennégy segítőszent egyike",
+    "szuletett": 290,
+    "meghalt": 303
+   },
+   {
+    "nev": "Vid Belec",
+    "wiki": "Vid Belec",
+    "leiras": "szlovén válogatott labdarúgókapus",
+    "szuletett": 1990,
+    "meghalt": null
+   }
+  ],
+  "Vilhelmina": [
+   {
+    "nev": "Wilhelmina Cooper",
+    "wiki": "Wilhelmina Cooper",
+    "leiras": "holland–amerikai modell, modellügynökség alapítója",
+    "szuletett": 1939,
+    "meghalt": 1980
+   }
+  ],
   "Villő": [
    {
     "nev": "Kormos Villő",
@@ -7471,7 +8280,15 @@
     "meghalt": null
    }
   ],
-  "Zakariás": [],
+  "Zakariás": [
+   {
+    "nev": "Zakariás pápa",
+    "wiki": "Zakariás pápa",
+    "leiras": "görög származású római pápa",
+    "szuletett": 679,
+    "meghalt": 752
+   }
+  ],
   "Zalán": [
    {
     "nev": "Makranczi Zalán",
@@ -7493,7 +8310,22 @@
     "leiras": "tubaművész és zenepedagógus"
    }
   ],
-  "Zelma": [],
+  "Zelma": [
+   {
+    "nev": "Selma Lagerlöf",
+    "wiki": "Selma Lagerlöf",
+    "leiras": "irodalmi Nobel-díjas svéd írónő",
+    "szuletett": 1858,
+    "meghalt": 1940
+   },
+   {
+    "nev": "Selma Blair",
+    "wiki": "Selma Blair",
+    "leiras": "amerikai film- és televíziós színésznő",
+    "szuletett": 1972,
+    "meghalt": null
+   }
+  ],
   "Zénó": [
    {
     "nev": "Terplán Zénó",

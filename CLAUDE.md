@@ -65,6 +65,10 @@ Deployment is GitHub Pages serving directly from the `main` branch root — a pu
 - 760 px alatt a `.rail` `display:contents`, a sorrendet CSS `order` adja (mai nap, következő napok, naptár, beállítások). 480 px alatt a `#selected-strip` a koppintott sor alá kerül a rácsba; a rács ürítése előtt vissza kell tenni a `.cal-card`-ba.
 - „Kinek?” megjegyzés: `localStorage[kalendarium-notes]`, másolata a `nevnap-jegyzetek` gyorsítótárban a service workernek. A szerverre nem kerül fel. A gyorsítótár neve szándékosan nem `kalendarium-` kezdetű, hogy verzióváltáskor ne törlődjön.
 
+## Névjegyek (2026-12-21)
+
+`nevjegyek.js` (tiszta logika, `tests/nevjegyek.test.js`): vCard-olvasás és keresztnév-egyeztetés. A felület a „Követett névnapok” kártyán: `navigator.contacts` (gyakorlatilag csak Android Chrome) vagy `.vcf` fájl. A névjegyek nem hagyják el a készüléket; a teljes nevek a megjegyzésbe kerülnek.
+
 ## Névtörténetek (2026-12-21)
 
 100 névoldal (`nev/*.html`), a névlista (`nev/index.html`) és `nevtortenet.js` **generált**: `node tools/nevoldalak.mjs` a `tools/nevtortenet.json` (szöveg, a Codex írta) és `tools/nevforras.json` (név → Wikipédia-szócikk) alapján; kézzel ne szerkeszd. A szövegek CC BY-SA 4.0 alattiak, az oldalak a forrásszócikkre mutatnak. A köszöntőbe illesztett mondatok megszólítás nélküliek (tegező és magázó sablonhoz is illeniük kell). A névre koppintás a történetre visz, a követés a csillag.

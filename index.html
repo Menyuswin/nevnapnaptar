@@ -409,6 +409,18 @@
   .selected-strip{ justify-content:space-between; gap:8px 12px; flex-wrap:wrap; }
   .selected-strip .share-btn{ font-size:.78rem; padding:4px 10px; min-height:28px; }
 
+  /* ---- névjegyek ---- */
+  .contacts{ display:flex; flex-direction:column; gap:6px; margin-top:8px; padding-top:10px; border-top:1px solid var(--line); font-size:.85rem; }
+  .contacts h3{ font-size:.95rem; margin:0; }
+  .contacts p{ margin:0; line-height:1.45; }
+  .contacts .ct-note{ color:var(--muted); font-size:.8rem; }
+  .ct-actions{ display:flex; flex-wrap:wrap; gap:8px; }
+  .ct-actions button{ min-height:40px; }
+  .ct-list{ list-style:none; margin:0; padding:0; max-height:320px; overflow:auto; }
+  .ct-list label{ display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--line); }
+  .ct-list input{ width:20px; height:20px; flex:none; accent-color:var(--accent); }
+  .ct-people{ color:var(--muted); overflow-wrap:anywhere; }
+
   /* ---- követettek exportja ---- */
   .followed-export{ display:flex; flex-direction:column; gap:6px; margin-top:6px; padding-top:10px; border-top:1px solid var(--line); font-size:.85rem; }
   .followed-export .fe-note{ margin:0; color:var(--muted); font-size:.8rem; line-height:1.4; }
@@ -553,6 +565,7 @@
         </div>
         <ul class="followed-list" id="followed-list"></ul>
         <p class="followed-empty" id="followed-empty">A követéshez jelölj meg egy nevet a mellette lévő csillaggal.</p>
+        <div class="contacts" id="contacts"></div>
         <div class="followed-export" id="followed-export" hidden>
           <p class="fe-note">Töltsd le a fájlt, és add hozzá a naptáradhoz. A szökőévben eltolódó névnapokat a fájl 10 évre tartalmazza. A többi névnap évente ismétlődik.</p>
           <label><input type="checkbox" id="alarm-morning" checked> Aznap 9:00-kor</label>
@@ -625,6 +638,7 @@
 <script src="nevek-bovitett.js"></script>
 <script src="kalendarium-core.js"></script>
 <script src="nevtortenet.js"></script>
+<script src="nevjegyek.js"></script>
 <script src="ertesites.js" defer></script>
 <script>
 (function(){
@@ -901,6 +915,93 @@
     }
     else if (e.target.id === 'gr-text') panel.text = e.target.value;
     document.getElementById('gr-mail').href = mailHref(name, panel.text);
+  });
+
+  // ---- névjegyek: a keresztnevek alapján követés (minden a készüléken marad) ----
+  var CT = {
+    "cim": "Névnapok a névjegyeidből",
+    "leiras": "Androidon a Chrome-ban a telefon névjegyeiből választhatsz. Névjegyfájlt (.vcf) bármelyik eszközön betölthetsz. Jelöld be azokat a keresztneveket, amelyeknek követnéd a névnapját. A hozzájuk tartozó személyek neve a keresztnév melletti megjegyzésbe kerül.",
+    "gomb_valaszto": "Névjegyek kiválasztása",
+    "gomb_fajl": "Névjegyfájl betöltése",
+    "iphone_sugo": "iPhone-on nyisd meg a Névjegyek alkalmazást, és koppints a Listákra. Tartsd az ujjad a listán, majd válaszd az Exportálást. Mentsd a fájlt a Fájlok közé.",
+    "adatvedelem": "A böngésződ a fájlt a készülékeden olvassa be. A névjegyek a készülékeden maradnak. A megjegyzéseket a készülék tárolja, és a letöltött naptárfájl is tartalmazza őket. Bekapcsolt értesítésnél a követett keresztnevekből legfeljebb 50 kerül a szerverre.",
+    "talalat_cim": "{db} keresztnév a névjegyekből",
+    "nincs_talalat": "A névjegyek alapján egyetlen névnapot sem találtunk.",
+    "hiba_fajl": "A fájlt nem sikerült beolvasni. Válassz egy .vcf névjegyfájlt.",
+    "gomb_hozzaad": "Kijelölt névnapok követése",
+    "gomb_megse": "Mégse",
+    "mar_koveted": "Már követed",
+    "sok_nev": "50-nél több nevet követsz. Értesítést legfeljebb 50 keresztnévhez kaphatsz.",
+    "hozzaadva": "{db} keresztnév került a követettek közé."
+  };
+  var found = null; // a fájlból vagy a névválasztóból talált nevek
+  var contactsMsg = '';
+  var canPick = 'contacts' in navigator && 'ContactsManager' in window;
+  function renderContacts(){
+    var box = document.getElementById('contacts');
+    var html = '<h3>' + esc(CT.cim) + '</h3>';
+    if (found) {
+      html += '<p>' + esc(fill(CT.talalat_cim, { db: found.length })) + '</p><ul class="ct-list">' + found.map(function(f, i){
+        var has = followed.indexOf(f.name) !== -1;
+        return '<li><label><input type="checkbox" data-i="' + i + '" checked><span><strong>' + esc(f.name) + '</strong>' +
+          (has ? ' <span class="ct-note">' + esc(CT.mar_koveted) + '</span>' : '') +
+          '<br><span class="ct-people">' + esc(f.people.join(', ')) + '</span></span></label></li>';
+      }).join('') + '</ul><div class="ct-actions"><button type="button" class="fe-btn" data-ct="add">' + esc(CT.gomb_hozzaad) +
+        '</button><button type="button" class="share-btn" data-ct="cancel">' + esc(CT.gomb_megse) + '</button></div>';
+    } else {
+      html += '<p>' + esc(CT.leiras) + '</p><div class="ct-actions">' +
+        (canPick ? '<button type="button" class="fe-btn" data-ct="pick">' + esc(CT.gomb_valaszto) + '</button>' : '') +
+        '<button type="button" class="share-btn" data-ct="file">' + esc(CT.gomb_fajl) + '</button></div>' +
+        '<input type="file" id="ct-file" accept=".vcf,text/vcard,text/x-vcard" hidden>' +
+        '<p class="ct-note">' + esc(CT.iphone_sugo) + '</p><p class="ct-note">' + esc(CT.adatvedelem) + '</p>';
+    }
+    html += '<p role="status">' + esc(contactsMsg) + '</p>';
+    box.innerHTML = html;
+  }
+  function showFound(contacts){
+    var list = window.KalendariumNevjegyek.match(contacts, K.UNIQUE_NAMES);
+    found = list.length ? list : null;
+    contactsMsg = list.length ? '' : CT.nincs_talalat;
+    renderContacts();
+  }
+  function addFound(picked){
+    picked.forEach(function(f){
+      if (followed.indexOf(f.name) === -1) followed.push(f.name);
+      // a kézzel írt megjegyzést nem írjuk felül
+      if (!notes[f.name]) notes[f.name] = f.people.join(', ').slice(0, 40);
+    });
+    saveFollowed();
+    try { localStorage.setItem('kalendarium-notes', JSON.stringify(notes)); } catch (e) {}
+    shareNotes();
+    document.dispatchEvent(new CustomEvent('kalendarium-followed'));
+    found = null;
+    contactsMsg = fill(CT.hozzaadva, { db: picked.length }) + (followed.length > 50 ? ' ' + CT.sok_nev : '');
+    renderHero(); refreshSelectedStrip(); renderFollowedList(); renderGreet(); renderContacts();
+    if (lastSearch) renderSearch(lastSearch);
+  }
+  document.getElementById('contacts').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-ct]');
+    if (!btn) return;
+    var action = btn.getAttribute('data-ct');
+    if (action === 'file') { document.getElementById('ct-file').click(); return; }
+    if (action === 'pick') {
+      navigator.contacts.select(['name'], { multiple: true }).then(function(list){
+        if (!list.length) return;
+        showFound(list.map(function(c){ return { full: (c.name && c.name[0]) || '' }; }));
+      }).catch(function(){});
+      return;
+    }
+    if (action === 'cancel') { found = null; contactsMsg = ''; renderContacts(); return; }
+    addFound(Array.prototype.filter.call(this.querySelectorAll('input[data-i]'), function(b){ return b.checked; })
+      .map(function(b){ return found[+b.getAttribute('data-i')]; }));
+  });
+  document.getElementById('contacts').addEventListener('change', function(e){
+    if (e.target.id !== 'ct-file' || !e.target.files[0]) return;
+    e.target.files[0].text().then(function(text){
+      var cards = window.KalendariumNevjegyek.parseVcf(text);
+      if (!cards.length) throw new Error('üres');
+      showFound(cards);
+    }).catch(function(){ found = null; contactsMsg = CT.hiba_fajl; renderContacts(); });
   });
 
   function refreshSelectedStrip(){
@@ -1419,6 +1520,7 @@
 
   // ---- init ----
   saveView();
+  renderContacts();
   renderHero();
   renderUpcoming();
   renderCalendar();

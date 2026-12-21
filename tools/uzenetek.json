@@ -198,5 +198,195 @@
   },
   "masik_valtozat": "Másik üzenet",
   "ures_tar": "Ehhez az alkalomhoz nincs kész köszöntő, de a szövegmezőben megírhatod a sajátodat."
+ },
+ "talalkozo_elott": {
+  "csalad": {
+   "meghitt": [
+    "{nev}, jó érzés, hogy lesz egy kis időnk egymásra. Várom, hogy találkozzunk.",
+    "{nev}, jó lesz veled lenni és beszélgetni."
+   ],
+   "vicces": [
+    "{nev}, már a találkozónk gondolatától is mosolygok. Képzeld, mi lesz, ha meglátlak.",
+    "{nev}, ha rajtam múlna, a várakozásból lecsípnék egy kicsit, a találkozóhoz meg hozzáadnám."
+   ],
+   "unnepelyes": [
+    "Kedves {nev}, fontos nekem, hogy időt szánunk erre a találkozóra. Örömmel készülök rá.",
+    "Kedves {nev}, köszönöm, hogy időt szánsz rám. Jó lesz nyugodtan beszélgetni."
+   ],
+   "rovid": [
+    "Jó lesz együtt lenni egy kicsit, {nev}.",
+    "Várom, hogy lássalak."
+   ]
+  },
+  "barat": {
+   "meghitt": [
+    "{nev}, jó lesz félretenni minden mást egy kis időre, és veled lenni.",
+    "{nev}, várom, hogy találkozzunk. Jó lesz úgy együtt lenni, hogy a csend is belefér."
+   ],
+   "vicces": [
+    "{nev}, még szerencse, hogy a találkozóra elég egyszer megérkeznem. Gondolatban már ott vagyok.",
+    "{nev}, ha feleannyira élvezem majd a találkozónkat, mint amennyire várom, már jól járok."
+   ],
+   "unnepelyes": [
+    "Kedves {nev}, sokat jelent nekem a barátságunk. Örülök, hogy lesz alkalmunk együtt tölteni egy kis időt.",
+    "Kedves {nev}, sokat jelent nekem, hogy időt szakítasz a találkozónkra. Nagyon várom."
+   ],
+   "rovid": [
+    "Jó lesz hallani a hangod, {nev}.",
+    "Örülök, hogy lesz egy kis időnk beszélni."
+   ]
+  },
+  "kollega": {
+   "meghitt": [
+    "{nev}, jó lesz, hogy nyugodtan válthatunk pár szót.",
+    "{nev}, örülök, hogy a többi teendő mellett is jut időnk egymásra."
+   ],
+   "vicces": [
+    "{nev}, várom a találkozónkat. A komoly arcomat azért megpróbálom magammal hozni.",
+    "{nev}, a találkozónkra a jókedvet vállalom. A többit majd megbeszéljük."
+   ],
+   "unnepelyes": [
+    "Kedves {nev}, örömmel várom a beszélgetésünket.",
+    "Kedves {nev}, köszönöm, hogy időt szakítasz a találkozónkra. Sokat jelent ez nekem."
+   ],
+   "rovid": [
+    "{nev}, jó lesz veled beszélni.",
+    "Várom a találkozónkat."
+   ]
+  },
+  "tisztelt": {
+   "meghitt": [
+    "Kedves {nev}, örömmel gondolok a találkozónkra. Jólesik, hogy időt szán rám.",
+    "Kedves {nev}, jó lesz egy kis időt az Ön társaságában tölteni. Várom a találkozást."
+   ],
+   "vicces": [
+    "Kedves {nev}, a találkozónkon aligha tudom majd eltitkolni, mennyire örülök, hogy látom Önt.",
+    "Kedves {nev}, ha a várakozás is készülődésnek számít, a találkozónkra már egész jól felkészültem."
+   ],
+   "unnepelyes": [
+    "Tisztelt {nev}, köszönöm, hogy lehetőséget ad a találkozásra. Megtiszteltetés számomra, hogy beszélhetek Önnel.",
+    "Tisztelt {nev}, nagyra becsülöm, hogy időt szán erre a találkozóra. Örömmel készülök rá."
+   ],
+   "rovid": [
+    "Kedves {nev}, öröm számomra, hogy találkozhatunk.",
+    "Örömmel várom, hogy szót válthassak Önnel."
+   ]
+  }
+ },
+ "talalkozo_utana": {
+  "csalad": {
+   "meghitt": [
+    "{nev}, jólesett, hogy egy kis időt csak egymásra szántunk.",
+    "{nev}, jó volt hallani a hangod. Örülök, hogy beszélgethettünk."
+   ],
+   "vicces": [
+    "{nev}, jó volt együtt lenni. Ha nálad is maradt belőle egy kis jókedv, tartsd meg nyugodtan.",
+    "{nev}, jólesett ez a kis idő veled. Egy ráadást is szívesen elfogadtam volna."
+   ],
+   "unnepelyes": [
+    "Kedves {nev}, köszönöm, hogy velem töltötted ezt az időt. Sokat jelentett nekem.",
+    "Kedves {nev}, örültem, hogy találkoztunk. Remélem, lesz még alkalmunk így együtt lenni."
+   ],
+   "rovid": [
+    "Jó volt veled lenni, {nev}. Köszönöm.",
+    "Jólesett a találkozás. Legyen még ilyen."
+   ]
+  },
+  "barat": {
+   "meghitt": [
+    "{nev}, jólesett, hogy egy kis időre félretehettem minden mást, és veled lehettem.",
+    "{nev}, jó érzés visszagondolni a beszélgetésünkre. Melletted önmagam lehettem."
+   ],
+   "vicces": [
+    "{nev}, a találkozó véget ért, a jókedvem erről még nem értesült.",
+    "{nev}, jó volt veled beszélgetni. A búcsúzást szívesen átugrottam volna."
+   ],
+   "unnepelyes": [
+    "Kedves {nev}, sokat jelentett nekem ez a találkozás. Köszönöm, hogy szakítottál rá időt.",
+    "Kedves {nev}, öröm volt veled beszélgetni. Szívesen folytatnám, ha lesz rá alkalmunk."
+   ],
+   "rovid": [
+    "{nev}, jólesett a társaságod.",
+    "Köszi a beszélgetést. Szívesen folytatnám."
+   ]
+  },
+  "kollega": {
+   "meghitt": [
+    "{nev}, jólesett, hogy volt egy kis időnk beszélgetni.",
+    "{nev}, örültem, hogy együtt tölthettünk egy kis időt. Remélem, lesz még rá alkalmunk."
+   ],
+   "vicces": [
+    "{nev}, a találkozónkról nehezen mondanék pártatlan véleményt. Túlságosan jól éreztem magam hozzá.",
+    "{nev}, jó volt beszélgetni. A folytatás ötletét egyhangúlag megszavaztam."
+   ],
+   "unnepelyes": [
+    "Kedves {nev}, köszönöm, hogy időt szántál a találkozónkra. Örültem a lehetőségnek.",
+    "Kedves {nev}, köszönöm a beszélgetést. Örülnék, ha máskor is lenne rá alkalmunk."
+   ],
+   "rovid": [
+    "{nev}, köszönöm, hogy időt szakítottál rám.",
+    "Örülök, hogy tudtunk beszélni."
+   ]
+  },
+  "tisztelt": {
+   "meghitt": [
+    "Kedves {nev}, jó érzéssel gondolok vissza a találkozónkra. Köszönöm a beszélgetést.",
+    "Kedves {nev}, jólesett az Ön társaságában tölteni ezt a kis időt."
+   ],
+   "vicces": [
+    "Kedves {nev}, olyan gyorsan eltelt az idő Önnel, hogy szívesen kértem volna még belőle.",
+    "Kedves {nev}, ha a jókedvet el lehetne tenni későbbre, ebből a találkozóból félretennék egy keveset. Köszönöm, hogy időt szánt rám."
+   ],
+   "unnepelyes": [
+    "Tisztelt {nev}, köszönöm, hogy megtisztelt a figyelmével. Nagyra értékelem a találkozásra szánt idejét.",
+    "Tisztelt {nev}, örülök, hogy alkalmam volt beszélgetni Önnel. Szívesen folytatnám, ha adódik rá lehetőség."
+   ],
+   "rovid": [
+    "Kedves {nev}, köszönöm, hogy időt szánt rám.",
+    "Jólesett Önnel beszélgetni."
+   ]
+  }
+ },
+ "talalkozo_feliratok": {
+  "cim": "Találkozók",
+  "leiras": "A Kalendárium üzenetet ajánl, amit a találkozó előtt vagy után elküldhetsz. A naptárfájlt a készülékeden olvassa be. Csak a találkozó címét, időpontját és a másik fél keresztnevét menti a készülékedre. Az adatok nem kerülnek szerverre.",
+  "export_sugo": "Számítógépen a Google Naptárból („Naptár exportálása”), az Apple Naptárból („Fájl > Exportálás”) és az Outlookból is menthetsz .ics fájlt. Telefonról ez általában nem érhető el.",
+  "gomb_betolt": "Naptárfájl betöltése",
+  "gomb_kezi": "Találkozó felvétele kézzel",
+  "gomb_torol_mind": "Összes találkozó törlése",
+  "gomb_torol": "Találkozó törlése",
+  "gomb_mentes": "Mentés",
+  "gomb_megse": "Mégse",
+  "betoltve": "{db} találkozót olvastam be, ebből {n} résztvevőt ismertem fel keresztnévről.",
+  "nincs_talalkozo": "A fájlban nincs találkozó a következő 14 napra.",
+  "hiba_fajl": "A fájlt nem sikerült beolvasni. Válassz egy .ics naptárfájlt.",
+  "nincs_nev": "Nem ismertük fel a résztvevő keresztnevét, ezért ehhez a találkozóhoz nem ajánlunk üzenetet.",
+  "email_cimke": "Saját e-mail-címed (nem kötelező)",
+  "email_helyorzo": "neved@pelda.hu",
+  "email_magyarazat": "A címed alapján a Kalendárium kihagy téged a résztvevők közül, amikor üzenetet ajánl. A címed a készülékeden marad.",
+  "kezi": {
+   "nev_cimke": "A másik fél keresztneve",
+   "nev_helyorzo": "Például Anna",
+   "nap_cimke": "Nap",
+   "ora_cimke": "Óra",
+   "cim_cimke": "A találkozó címe (nem kötelező)",
+   "cim_helyorzo": "Például közös ebéd",
+   "hiba_nev": "Add meg a másik fél keresztnevét.",
+   "hiba_datum": "Adj meg érvényes napot és időpontot."
+  },
+  "csoport_cim": "Közelgő találkozók",
+  "tipus": {
+   "talalkozo_elott": "Találkozó előtt",
+   "talalkozo_utana": "Találkozó után"
+  },
+  "panel_cim": {
+   "talalkozo_elott": "Üzenet a találkozó előtt – {nev}",
+   "talalkozo_utana": "Üzenet a találkozó után – {nev}"
+  },
+  "email_targy": {
+   "talalkozo_elott": "Hamarosan találkozunk, {nev}",
+   "talalkozo_utana": "Köszönöm a találkozót, {nev}"
+  },
+  "sor_meta": "{mikor}, {cim}"
  }
 }

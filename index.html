@@ -151,7 +151,7 @@
       font:inherit; font-size:.85rem; font-weight:600; color:var(--accent); text-align:center; }
     .card-upcoming{ order:3; }
     .cal-card{ order:4; }
-    .card-followed, .card-dates{ order:5; }
+    .card-followed, .card-dates, .card-meetings{ order:5; }
     .push-card{ order:6; }
     .install-card{ order:7; }
   }
@@ -415,6 +415,8 @@
   .contacts{ display:flex; flex-direction:column; gap:6px; margin-top:8px; padding-top:10px; border-top:1px solid var(--line); font-size:.85rem; }
   .contacts h3{ font-size:.95rem; margin:0; }
   .contacts p{ margin:0; line-height:1.45; }
+  .card-meetings p{ margin:0 0 8px; font-size:.85rem; line-height:1.45; }
+  .card-meetings .dt-form{ margin-top:8px; }
   .dt-form{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; margin-top:8px; }
   .dt-form label{ display:flex; flex-direction:column; gap:3px; font-size:.8rem; color:var(--muted); flex:1 1 30%; min-width:0; }
   .dt-form label.dt-wide{ flex-basis:100%; }
@@ -598,6 +600,8 @@
 
       <div class="card card-dates" id="dates-card"></div>
 
+      <div class="card card-meetings" id="meet-card"></div>
+
       <div class="card install-card" id="install-card" hidden></div>
 
       <div class="card push-card" id="push-card">
@@ -668,6 +672,7 @@
 <script src="nevtortenet.js"></script>
 <script src="nevjegyek.js"></script>
 <script src="sajat-datumok.js"></script>
+<script src="talalkozok.js"></script>
 <script src="uzenet.js"></script>
 <script src="uzenetek.js"></script>
 <script src="mentes.js"></script>
@@ -883,6 +888,15 @@
           items.push({ name: x.nev, own: x, diff: diff, date: day, key: 'd:' + x.id + '|' + isoDate(day) });
       });
     }
+    // találkozók: előtte a várakozás, a lezárulta után a köszönet üzenete
+    meetings.forEach(function(m){
+      var st = new Date(m.start), day = { year: st.getFullYear(), month: st.getMonth() + 1, day: st.getDate() };
+      var diff = Math.round((Date.UTC(day.year, day.month - 1, day.day) - Date.UTC(todayY, todayM - 1, todayD)) / 864e5);
+      if (diff < 0 || diff > 7) return;
+      var after = diff === 0 && Date.now() >= (m.vege > m.start ? m.vege : m.start + 36e5);
+      items.push({ name: m.nev, meeting: m, own: { tipus: after ? 'talalkozo_utana' : 'talalkozo_elott', nev: m.nev },
+        diff: diff, date: day, key: 'm:' + m.id + '|' + isoDate(day) });
+    });
     return items;
   }
   // saját dátumnál az alkalom szerinti sablonok, névnapnál a névnapiak
@@ -928,7 +942,7 @@
     var open = panel && panel.key === it.key, isDone = !!done[it.key];
     return '<div class="gr-row" data-key="' + esc(it.key) + '" data-name="' + esc(it.name) + '">' +
       '<span><span class="gr-name">' + (it.own ? esc(it.name) : nameLinkHtml(it.name) + (notes[it.name] ? esc(' (' + notes[it.name] + ')') : '')) + '</span>' +
-      (it.own ? ' <span class="gr-meta">' + esc(occasion(it.own, it.date.year) + (it.own.megjegyzes ? ' (' + it.own.megjegyzes + ')' : '')) + '</span>' : '') +
+      (it.own ? ' <span class="gr-meta">' + esc(it.meeting ? meetingMeta(it) : occasion(it.own, it.date.year) + (it.own.megjegyzes ? ' (' + it.own.megjegyzes + ')' : '')) + '</span>' : '') +
       (it.diff > 1 ? ' <span class="gr-meta">' + esc(shortDate(it.date) + ' · ' + whenText(it.diff)) + '</span>' : '') +
       (isDone ? ' <span class="gr-meta">✓ ' + esc(T.kesz_jelolve) + '</span>' : '') + '</span>' +
       '<span class="gr-actions">' +
@@ -939,7 +953,7 @@
   function renderGreet(){
     var body = document.getElementById('greet-body');
     var items = greetItems(), html = '';
-    if (!followed.length && !dates.length) html = '<p>' + esc(SD.nincs_semmi) + '</p>';
+    if (!followed.length && !dates.length && !meetings.length) html = '<p>' + esc(SD.nincs_semmi) + '</p>';
     else if (!items.length) {
       var next = followed.map(function(n){ return { name: withNote(n), occ: K.nextOccurrence(n, todayObj()) }; })
         .concat(dates.map(function(x){ return { name: x.nev, occ: D.next(x, todayObj()) }; }))
@@ -1167,6 +1181,99 @@
     dates = dates.filter(function(d){ return d.id !== id; });
     if (editId === id) editId = null;
     datesChanged();
+  });
+
+  // ---- találkozók: naptárfájlból (.ics) vagy kézzel; csak a készüléken ----
+  var TL = LIB.talalkozo_feliratok || {}, TK = window.KalendariumTalalkozok, NJ = window.KalendariumNevjegyek;
+  SD.tipus = Object.assign({}, SD.tipus, TL.tipus);
+  SD.panel_cim = Object.assign({}, SD.panel_cim, TL.panel_cim);
+  SD.email_targy = Object.assign({}, SD.email_targy, TL.email_targy);
+  var MEET_KEY = 'kalendarium-talalkozok', SELF_KEY = 'kalendarium-sajat-email';
+  var meetings = [], meetMsg = '', meetForm = false;
+  function dayStart(){ return new Date(todayY, todayM - 1, todayD).getTime(); }
+  function loadMeetings(){
+    try { meetings = (JSON.parse(localStorage.getItem(MEET_KEY) || '[]') || []).filter(function(m){
+      return m && typeof m.id === 'string' && typeof m.nev === 'string' && isFinite(m.start) && m.start >= dayStart() - 864e5 && m.start < dayStart() + 40 * 864e5;
+    }).map(function(m){ return { id: m.id, cim: String(m.cim || '').slice(0, 80), start: +m.start, vege: +m.vege || +m.start, nev: m.nev.slice(0, 40), kezi: !!m.kezi }; }); } catch (e) { meetings = []; }
+  }
+  function saveMeetings(){ try { localStorage.setItem(MEET_KEY, JSON.stringify(meetings)); } catch (e) {} }
+  loadMeetings();
+  var knownLower = new Map(K.UNIQUE_NAMES.map(function(n){ return [n.toLocaleLowerCase('hu'), n]; }));
+  function nameOfPerson(cn){ return (NJ.firstNames({ full: cn }, knownLower, K.isMainName)[0]) || ''; }
+  function nameInTitle(w){
+    var hit = knownLower.get(w.toLocaleLowerCase('hu'));
+    return hit && K.isMainName(hit) && w.charAt(0) !== w.charAt(0).toLocaleLowerCase('hu') ? hit : '';
+  }
+  function two(n){ return n < 10 ? '0' + n : '' + n; }
+  function timeText(ms){ var d = new Date(ms); return two(d.getHours()) + ':' + two(d.getMinutes()); }
+  function meetingMeta(it){
+    var m = it.meeting, mikor = timeText(m.start);
+    return SD.tipus[it.own.tipus] + ' · ' + (m.cim ? fill(TL.sor_meta, { mikor: mikor, cim: m.cim }) : mikor);
+  }
+  function renderMeet(){
+    var rows = meetings.slice().sort(function(a, b){ return a.start - b.start; });
+    var mine = '';
+    try { mine = localStorage.getItem(SELF_KEY) || ''; } catch (e) {}
+    function field(cls, label, html){ return '<label' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(label) + html + '</label>'; }
+    var K2 = TL.kezi || {}, today = isoDate(todayObj());
+    document.getElementById('meet-card').innerHTML = '<h2>' + esc(TL.cim) + '</h2><p>' + esc(TL.leiras) + '</p><p>' + esc(TL.export_sugo) + '</p>' +
+      '<div class="ct-actions"><button type="button" class="fe-btn" data-mt="file">' + esc(TL.gomb_betolt) + '</button>' +
+      '<button type="button" class="share-btn" data-mt="manual">' + esc(TL.gomb_kezi) + '</button></div>' +
+      '<input type="file" id="mt-file" accept=".ics,text/calendar" hidden>' +
+      (meetForm ? '<form class="dt-form" id="mt-form" novalidate>' +
+        field('dt-wide', K2.nev_cimke, '<input name="nev" maxlength="40" autocomplete="off" placeholder="' + esc(K2.nev_helyorzo) + '">') +
+        field('dt-month', K2.nap_cimke, '<input name="nap" type="date" value="' + today + '">') +
+        field('dt-day', K2.ora_cimke, '<input name="ora" type="time" value="12:00">') +
+        field('dt-wide', K2.cim_cimke, '<input name="cim" maxlength="80" placeholder="' + esc(K2.cim_helyorzo) + '">') +
+        '<div class="ct-actions"><button type="submit" class="fe-btn">' + esc(TL.gomb_mentes) + '</button><button type="button" class="share-btn" data-mt="cancel">' + esc(TL.gomb_megse) + '</button></div></form>' : '') +
+      '<p role="status" id="mt-msg">' + esc(meetMsg) + '</p>' +
+      (rows.length ? '<ul class="dt-list">' + rows.map(function(m){
+        var d = new Date(m.start);
+        return '<li data-id="' + esc(m.id) + '"><span class="dt-info">' + esc(m.nev) + '<span class="dt-meta">' +
+          esc(shortDate({ month: d.getMonth() + 1, day: d.getDate() }) + ' ' + timeText(m.start) + (m.cim ? ' · ' + m.cim : '')) + '</span></span>' +
+          '<button type="button" class="share-btn" data-mt="del" aria-label="' + esc(TL.gomb_torol) + '">' + esc(TL.gomb_torol) + '</button></li>';
+      }).join('') + '</ul><div class="ct-actions"><button type="button" class="share-btn" data-mt="clear">' + esc(TL.gomb_torol_mind) + '</button></div>' : '') +
+      '<div class="dt-form">' + field('dt-wide', TL.email_cimke, '<input id="mt-self" type="email" autocomplete="email" placeholder="' + esc(TL.email_helyorzo) + '" value="' + esc(mine) + '">') + '</div>' +
+      '<p class="dt-meta">' + esc(TL.email_magyarazat) + '</p>';
+  }
+  function meetingsChanged(){ saveMeetings(); panel = null; renderMeet(); renderGreet(); }
+  document.getElementById('meet-card').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-mt]');
+    if (!btn) return;
+    var a = btn.getAttribute('data-mt'), li = btn.closest('li');
+    if (a === 'file') { document.getElementById('mt-file').click(); return; }
+    if (a === 'manual') { meetForm = true; meetMsg = ''; renderMeet(); document.querySelector('#mt-form [name=nev]').focus(); return; }
+    if (a === 'cancel') { meetForm = false; renderMeet(); return; }
+    if (a === 'clear') { meetings = []; meetMsg = ''; meetingsChanged(); return; }
+    if (a === 'del' && li) { var id = li.getAttribute('data-id'); meetings = meetings.filter(function(m){ return m.id !== id; }); meetingsChanged(); }
+  });
+  document.getElementById('meet-card').addEventListener('input', function(e){
+    if (e.target.id !== 'mt-self') return;
+    try { localStorage.setItem(SELF_KEY, e.target.value.trim()); } catch (err) {}
+  });
+  document.getElementById('meet-card').addEventListener('change', function(e){
+    if (e.target.id !== 'mt-file' || !e.target.files[0]) return;
+    e.target.files[0].text().then(function(text){
+      var events = TK.parseIcs(text);
+      if (!events.length) throw new Error('üres');
+      var self = ''; try { self = localStorage.getItem(SELF_KEY) || ''; } catch (err) {}
+      var list = TK.meetings(events, dayStart(), { days: 14, self: [self], nameOfPerson: nameOfPerson, nameInTitle: nameInTitle });
+      meetings = meetings.filter(function(m){ return m.kezi; }).concat(list.map(function(m){ m.kezi = false; return m; }));
+      meetMsg = list.total === 0 ? TL.nincs_talalkozo : list.length ? fill(TL.betoltve, { db: list.total, n: list.length }) : TL.nincs_nev;
+      meetForm = false; meetingsChanged();
+    }).catch(function(){ meetMsg = TL.hiba_fajl; renderMeet(); });
+  });
+  document.getElementById('meet-card').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target.elements, nev = f.namedItem('nev').value.trim().slice(0, 40), nap = f.namedItem('nap').value, ora = f.namedItem('ora').value;
+    var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(nap), tm = /^(\d{2}):(\d{2})$/.exec(ora);
+    var st = dm && tm ? new Date(+dm[1], +dm[2] - 1, +dm[3], +tm[1], +tm[2]).getTime() : NaN;
+    var K2 = TL.kezi || {};
+    if (!nev) { document.getElementById('mt-msg').textContent = K2.hiba_nev; return; }
+    if (!isFinite(st)) { document.getElementById('mt-msg').textContent = K2.hiba_datum; return; }
+    meetings.push({ id: 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), cim: f.namedItem('cim').value.trim().slice(0, 80),
+      start: st, vege: st + 36e5, nev: nev, kezi: true });
+    meetForm = false; meetMsg = ''; meetingsChanged();
   });
 
   // ---- névjegyek: a keresztnevek alapján követés (minden a készüléken marad) ----
@@ -1846,6 +1953,8 @@
     renderUpcoming();
     renderFollowedList();
     renderDates();
+    loadMeetings();
+    renderMeet();
     renderGreet();
     if (mode === 'month') renderCalendar();
     if (lastSearch) renderSearch(lastSearch);
@@ -1864,6 +1973,7 @@
   renderCalendar();
   renderFollowedList();
   renderDates();
+  renderMeet();
   renderGreet();
   if (location.hash) applyHash();
 

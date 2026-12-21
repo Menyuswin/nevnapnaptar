@@ -95,7 +95,7 @@
       .map(function (n) { return { name: n, people: found.get(n).people, sure: found.get(n).sure }; });
   }
 
-  var api = { parseVcf: parseVcf, match: match };
+  var api = { parseVcf: parseVcf, match: match, firstNames: firstNames };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.KalendariumNevjegyek = api;
 })(this);

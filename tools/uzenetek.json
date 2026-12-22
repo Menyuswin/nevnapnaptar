@@ -388,5 +388,28 @@
    "talalkozo_utana": "Köszönöm a találkozót, {nev}"
   },
   "sor_meta": "{mikor}, {cim}"
+ },
+ "koszono": {
+  "eyebrow": "Üzenetek és jókívánságok",
+  "cim": "Küldj személyes üzenetet.",
+  "lead": "A Kalendárium segít, hogy időben eszedbe jusson, kinek írhatnál. Itt ahhoz is találsz szavakat, hogy jókívánságot vagy egy kedves üzenetet küldj a barátaidnak, ismerőseidnek és szeretteidnek.",
+  "pontok": [
+   {
+    "cim": "Kész üzenetek",
+    "szoveg": "Válassz aszerint, kinek írsz és milyen hangnemben. A kész szöveget átírhatod."
+   },
+   {
+    "cim": "Alkalmak és találkozók",
+    "szoveg": "A Kalendárium emlékeztet a névnapokra, születésnapokra, évfordulókra és találkozókra."
+   },
+   {
+    "cim": "Adataid",
+    "szoveg": "Az adataid a készülékeden maradnak."
+   }
+  ],
+  "gomb_ertem": "Értem",
+  "lablec": "A Kalendárium emlékeztet az alkalmakra, és segít személyes üzenetet írni.",
+  "meta_cim": "Kalendárium – Üzenetek és jókívánságok",
+  "meta_leiras": "Jókívánságok és átírható üzenetek névnapra, születésnapra, évfordulóra és találkozóra. A Kalendárium az alkalmakra is emlékeztet."
  }
 }

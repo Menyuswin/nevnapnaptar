@@ -1,6 +1,6 @@
 // Kalendárium service worker: a HTML és a JS hálózat-először (ne ragadjon be régi verzió),
 // a többi saját fájl gyorsítótárból, háttérben frissítve. Verzióváltáskor a VERSION nő.
-var VERSION = 'v21';
+var VERSION = 'v22';
 var CACHE = 'kalendarium-' + VERSION;
 var CORE = ['./', 'index.html', 'kalendarium-core.js', 'nevtortenet.js', 'nevjegyek.js', 'sajat-datumok.js', 'talalkozok.js', 'uzenet.js', 'uzenetek.js', 'mentes.js', 'nevnem.js', 'nevek-bovitett.js', 'ertesites.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 

@@ -2,8 +2,8 @@
 <html lang="hu">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalendárium – névnapok és ünnepek</title>
-<meta name="description" content="Magyar névnaptár ünnepekkel: kinek mikor van névnapja, keresés névre és dátumra, követett névnapok emlékeztetővel, naptárexport. Offline is működik.">
+<title>Kalendárium – Üzenetek és jókívánságok</title>
+<meta name="description" content="Jókívánságok és átírható üzenetek névnapra, születésnapra, évfordulóra és találkozóra. A Kalendárium az alkalmakra is emlékeztet.">
 <meta name="theme-color" content="#0B6E5B" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1F1C" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://menyuswin.github.io/nevnapnaptar/">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
-<meta property="og:title" content="Kalendárium – névnapok és ünnepek">
-<meta property="og:description" content="Kinek mikor van névnapja? Magyar névnaptár ünnepekkel, kereséssel és naptárba menthető emlékeztetővel.">
+<meta property="og:title" content="Kalendárium – Üzenetek és jókívánságok">
+<meta property="og:description" content="Jókívánságok és átírható üzenetek névnapra, születésnapra, évfordulóra és találkozóra. A Kalendárium az alkalmakra is emlékeztet.">
 <meta property="og:url" content="https://menyuswin.github.io/nevnapnaptar/">
 <meta property="og:image" content="https://menyuswin.github.io/nevnapnaptar/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -467,6 +467,12 @@
   /* ---- kit köszöntsek ---- */
   .greet{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; margin-bottom:16px; }
   .greet h2{ font-family:'Fraunces', serif; font-size:1.2rem; margin:0 0 6px; }
+  .welcome{ background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:16px; box-shadow:var(--shadow); padding:16px 18px; margin-bottom:16px; }
+  .welcome h2{ font-family:'Fraunces', serif; font-size:1.35rem; line-height:1.25; margin:0 0 8px; }
+  .welcome .welcome-lead{ margin:0 0 10px; font-size:.95rem; line-height:1.5; }
+  .welcome .welcome-points{ margin:0 0 12px; padding-left:18px; font-size:.9rem; line-height:1.45; }
+  .welcome .welcome-points li{ margin:0 0 6px; }
+  .welcome button{ min-height:40px; }
   .greet .greet-intro{ color:var(--muted); font-size:.88rem; margin:0 0 8px; }
   .greet h3{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:10px 0 2px; }
   .greet p{ margin:0; font-size:.9rem; line-height:1.45; }
@@ -537,7 +543,7 @@
 
   <div class="topbar">
     <div class="brand">
-      <span class="eyebrow">Névnapok · ünnepek</span>
+      <span class="eyebrow">Üzenetek és jókívánságok</span>
       <h1>Kalendárium</h1>
     </div>
     <div class="search-wrap">
@@ -551,9 +557,15 @@
     </div>
   </div>
 
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title" hidden>
+    <h2 id="welcome-title">Küldj személyes üzenetet.</h2>
+    <p class="welcome-lead">A Kalendárium segít, hogy időben eszedbe jusson, kinek írhatnál. Itt ahhoz is találsz szavakat, hogy jókívánságot vagy egy kedves üzenetet küldj a barátaidnak, ismerőseidnek és szeretteidnek.</p>
+    <ul class="welcome-points"><li><strong>Kész üzenetek</strong> Válassz aszerint, kinek írsz és milyen hangnemben. A kész szöveget átírhatod.</li><li><strong>Alkalmak és találkozók</strong> A Kalendárium emlékeztet a névnapokra, születésnapokra, évfordulókra és találkozókra.</li><li><strong>Adataid</strong> Az adataid a készülékeden maradnak.</li></ul>
+    <button type="button" class="fe-btn" id="welcome-ok">Értem</button>
+  </section>
+
   <section class="greet" id="greet" aria-labelledby="greet-title">
     <h2 id="greet-title"></h2>
-    <p class="greet-intro" id="greet-intro"></p>
     <div id="greet-body"></div>
   </section>
 
@@ -655,7 +667,7 @@
     Szökőévben február 24. a szökőnap: aznap nincs névnap, a február 24–28-i névnapok egy nappal később vannak (Mátyás 25-én, Elemér 29-én).
     A piros pont munkaszüneti napot, a lila katolikus ünnepet jelöl. A naptár évente kiszámolja a húsvéthoz kötött ünnepek dátumát.
     A kék karikás napok nemzeti emléknapok és gyásznapok; ezek nem munkaszüneti napok.
-    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. A saját dátumaidat a készüléked böngészője tárolja, szerverre nem kerülnek. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver. A Kalendárium emlékeztet az alkalmakra, és segít személyes jókívánságot írni.
+    A követett neveket, a címzett e-mail-címét és a megjegyzéseket a böngésződ tárolja. A megjegyzés bekerül a letöltött naptárfájlba. A követett névnap értesítésében is megjelenhet. A saját dátumaidat a készüléked böngészője tárolja, szerverre nem kerülnek. Az Értesítések kártya felsorolja, milyen adatokat tárol a szerver. A Kalendárium emlékeztet az alkalmakra, és segít személyes üzenetet írni.
     <p><a href="nap/index.html">Névnapnaptár hónapok szerint</a></p>
     <p><a href="nev/index.html">Névtörténetek</a></p>
     <div class="legend" aria-label="Jelmagyarázat">
@@ -970,7 +982,6 @@
   }
   var greetEl = document.getElementById('greet');
   document.getElementById('greet-title').textContent = T.cim;
-  document.getElementById('greet-intro').textContent = UZ.bevezeto || '';
   greetEl.addEventListener('click', function(e){
     var btn = e.target.closest('[data-gr]');
     if (!btn) return;
@@ -1973,6 +1984,15 @@
   renderCalendar();
   renderFollowedList();
   renderDates();
+  // beköszönő: amíg nincs adat, vagy amíg a felhasználó el nem rejti
+  (function(){
+    var box = document.getElementById('welcome'), KEY = 'kalendarium-koszono', hidden = false;
+    try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    box.hidden = hidden || (followed.length + dates.length + meetings.length) > 0;
+    document.getElementById('welcome-ok').addEventListener('click', function(){
+      box.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  })();
   renderMeet();
   renderGreet();
   if (location.hash) applyHash();

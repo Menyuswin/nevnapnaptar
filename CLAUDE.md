@@ -96,3 +96,11 @@ A „híres névviselők” lista a `tools/hiresek.json`-ból jön (nevenként l
 ## Találkozók (2026-12-22)
 
 `talalkozok.js` (tiszta logika, `tests/talalkozok.test.js`): `.ics` beolvasás (idézett CN, összefűzött sorok, TZID/UTC/lebegő idő, RRULE: napi/heti BYDAY/havi/éves, COUNT, UNTIL, EXDATE), a naptár tulajdonosának kiszűrése (a résztvevős alkalmak felében szereplő e-mail-cím vagy a megadott saját cím), a résztvevők keresztneve a `nevjegyek.js` `firstNames`-éből; résztvevő nélküli alkalomnál a címben álló fő keresztnév. Az egész napos, lemondott és felülírt (RECURRENCE-ID) alkalmak kimaradnak. Mentés: `kalendarium-talalkozok` (cím, idő, keresztnév; 14 napos ablak), `kalendarium-sajat-email`; szerverre nem megy. A köszöntő blokkban `m:<id>|<dátum>` kulccsal, „találkozó előtt/után” üzenettel (`talalkozo_elott`/`talalkozo_utana` az üzenettárban; a „utána” a találkozó vége után, aznap). Telefonról általában nem exportálható naptárfájl: ezért van kézi felvétel. Android share target és naptár-előfizetés (URL) még nincs: az URL szerveroldali letöltést kívánna.
+
+## Beköszönő és irány (2026-12-22)
+
+Zoltán iránya: az oldal az **üzenetek és jókívánságok oldala**; célja, hogy emlékeztessen, és segítsen szép, kedves üzeneteket küldeni barátoknak, ismerősöknek, szeretteknek (a névnap, születésnap, évforduló, találkozó csak az alkalom). A nyitóoldali beköszönő (`#welcome`, élesben 13119eb, sw v22) szövegét a Codex írta (`tools/uzenetek.json` `koszono` kulcs: eyebrow, cim, lead, pontok, gomb_ertem, lablec, meta_cim, meta_leiras); az `index.html` title/meta/og-ja is ebből van. Csak akkor látszik, ha nincs követett név, saját dátum vagy találkozó, és az „Értem” gomb elrejti (`kalendarium-koszono`). Szöveg csak a Codextől jöhet; újraíráskor a `tools/uzenetek.json`-t módosítsd, és `node tools/uzenetek.mjs`, majd az `index.html` megfelelő helyeit igazítsd.
+
+## Nemzetközi testvérváltozatok (2026-12-22, nincsenek élesben)
+
+Gépen, nem git (kivéve wish-en): `~/Projects/namenstag-de` (német, Wikipedia-alapú névnaplista, Ausztria), `~/Projects/fete-fr` (francia „Fête du jour”), `~/Projects/wish-en` (angol „Wishes”, nem névnap-alapú; privát repó Menyuswin/wish-en, élesben Cloudflare Pages: wish-en.pages.dev, noindex). Mindhárom anyanyelvi átnézésre vár. Döntés: a magyar oldalon valódi használati adat nélkül ne bővítsük (egy közönség, egy termék, egy csatorna).

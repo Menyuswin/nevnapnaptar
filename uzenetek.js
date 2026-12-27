@@ -53,7 +53,7 @@ window.KalendariumUzenetek = {
    ],
    "vicces": [
     "Boldog névnapot, {nev}. A válasszal nem kell sietned, ennek nincs határideje.",
-    "Névnapodra egy olyan kávészünetet kívánok, {nev}, amelyikben még melegen megihatod a kávét.",
+    "Névnapodra egy olyan kávészünetet kívánok, {nev}, amelyben még melegen megihatod a kávét.",
     "{nevnak} ma névnapja van. A köszöntés nálam ma elsőbbséget élvez."
    ],
    "unnepelyes": [
@@ -131,7 +131,7 @@ window.KalendariumUzenetek = {
    ],
    "rovid": [
     "Boldog születésnapot, {nev}. Ma jusson időd egy jó sétára.",
-    "Születésnapodra egy új kedvenc helyet kívánok.",
+    "Születésnapodra azt kívánom, hogy idén találj egy helyet, amit igazán megszeretsz.",
     "Boldog születésnapot. Hívjon fel valaki, akivel rég beszéltél."
    ]
   },
@@ -181,7 +181,7 @@ window.KalendariumUzenetek = {
   }
  },
  "feliratok": {
-  "bevezeto": "A Kalendárium emlékeztet a névnapokra és a felírt születésnapokra, évfordulókra. Köszöntőt ajánl, amit személyre szabhatsz, mielőtt elküldöd. Az adataid a készülékeden maradnak.",
+  "bevezeto": "A Kalendárium emlékeztet a névnapokra és a felírt születésnapokra, évfordulókra. Köszöntőt ajánl, amit személyre szabhatsz, mielőtt elküldöd. Az adataid a készülékeden maradnak. Ha értesítést kérsz, a követett nevek és a feliratkozás adatai a szerverre kerülnek.",
   "lablec_cel": "A Kalendárium emlékeztet az alkalmakra, és segít személyes jókívánságot írni.",
   "kapcsolat_cimke": "Kinek írsz?",
   "kapcsolat": {
@@ -358,7 +358,7 @@ window.KalendariumUzenetek = {
   "gomb_torol": "Találkozó törlése",
   "gomb_mentes": "Mentés",
   "gomb_megse": "Mégse",
-  "betoltve": "{db} találkozót olvastam be, ebből {n} résztvevőt ismertem fel keresztnévről.",
+  "betoltve": "{db} találkozót olvastunk be, és {n} résztvevőt ismertünk fel keresztnév alapján.",
   "nincs_talalkozo": "A fájlban nincs találkozó a következő 14 napra.",
   "hiba_fajl": "A fájlt nem sikerült beolvasni. Válassz egy .ics naptárfájlt.",
   "nincs_nev": "Nem ismertük fel a résztvevő keresztnevét, ezért ehhez a találkozóhoz nem ajánlunk üzenetet.",
@@ -405,7 +405,7 @@ window.KalendariumUzenetek = {
    },
    {
     "cim": "Adataid",
-    "szoveg": "Az adataid a készülékeden maradnak."
+    "szoveg": "Az adataid a készülékeden maradnak. Ha értesítést kérsz, a követett nevek és a feliratkozás adatai a szerverre kerülnek."
    }
   ],
   "gomb_ertem": "Értem",
